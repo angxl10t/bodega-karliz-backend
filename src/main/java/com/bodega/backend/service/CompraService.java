@@ -74,9 +74,9 @@ public class CompraService {
         
         BigDecimal totalCompra = BigDecimal.ZERO;
         
-        // 2. Consolidación atómica: fusionar cantidades repetidas del mismo idProducto
+        // 2. Consolidación atómica: fusionar cantidades y valores reales por idProducto (costo promedio ponderado exacto)
         Map<Long, BigDecimal> cantidadesConsolidadas = new LinkedHashMap<>();
-        Map<Long, BigDecimal> preciosPorProducto = new LinkedHashMap<>();
+        Map<Long, BigDecimal> valoresPorProducto = new LinkedHashMap<>();
 
         for (CompraDetalleDTO detDto : dto.getDetalles()) {
             if (detDto.getIdProducto() == null) {
@@ -88,8 +88,9 @@ public class CompraService {
             if (detDto.getPrecioUnitario() == null || detDto.getPrecioUnitario().compareTo(BigDecimal.ZERO) <= 0) {
                 throw new RuntimeException("El costo unitario para cada producto en la compra debe ser mayor a cero.");
             }
+            BigDecimal subtotalLinea = detDto.getCantidad().multiply(detDto.getPrecioUnitario());
             cantidadesConsolidadas.merge(detDto.getIdProducto(), detDto.getCantidad(), BigDecimal::add);
-            preciosPorProducto.putIfAbsent(detDto.getIdProducto(), detDto.getPrecioUnitario());
+            valoresPorProducto.merge(detDto.getIdProducto(), subtotalLinea, BigDecimal::add);
         }
 
         if (cantidadesConsolidadas.isEmpty()) {
@@ -114,7 +115,8 @@ public class CompraService {
 
         for (Long idProd : idsProductosOrdenados) {
             BigDecimal cantidadTotal = cantidadesConsolidadas.get(idProd).setScale(3, java.math.RoundingMode.HALF_UP);
-            BigDecimal precioUnitario = preciosPorProducto.get(idProd).setScale(2, java.math.RoundingMode.HALF_UP);
+            BigDecimal valorTotalItem = valoresPorProducto.get(idProd);
+            BigDecimal precioUnitario = valorTotalItem.divide(cantidadTotal, 2, java.math.RoundingMode.HALF_UP);
 
             if (precioUnitario.compareTo(BigDecimal.ZERO) <= 0) {
                 throw new RuntimeException("El precio unitario de compra debe ser mayor a cero.");
@@ -131,8 +133,8 @@ public class CompraService {
                 throw new RuntimeException("No se puede registrar compra para el producto dado de baja o inactivo: " + producto.getNombre());
             }
 
-            // Backend calcula el subtotal con redondeo comercial exacto
-            BigDecimal subtotal = cantidadTotal.multiply(precioUnitario).setScale(2, java.math.RoundingMode.HALF_UP);
+            // Backend calcula el subtotal real conservando la suma de líneas múltiples
+            BigDecimal subtotal = valorTotalItem.setScale(2, java.math.RoundingMode.HALF_UP);
             totalCompra = totalCompra.add(subtotal);
 
             CompraDetalle detalle = new CompraDetalle();
@@ -155,8 +157,7 @@ public class CompraService {
             BigDecimal nuevoCostoPromedio;
             if (stockPrevio.compareTo(BigDecimal.ZERO) > 0 && nuevoStock.compareTo(BigDecimal.ZERO) > 0) {
                 BigDecimal valorInventarioPrevio = stockPrevio.multiply(costoPrevio);
-                BigDecimal valorNuevaCompra = cantidadTotal.multiply(precioUnitario);
-                nuevoCostoPromedio = valorInventarioPrevio.add(valorNuevaCompra)
+                nuevoCostoPromedio = valorInventarioPrevio.add(valorTotalItem)
                         .divide(nuevoStock, 2, java.math.RoundingMode.HALF_UP);
             } else {
                 nuevoCostoPromedio = precioUnitario;

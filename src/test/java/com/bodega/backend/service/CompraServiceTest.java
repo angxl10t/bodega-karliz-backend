@@ -316,4 +316,57 @@ public class CompraServiceTest {
             return count == 2;
         }));
     }
+
+    @Test
+    void testRegistrarCompra_ProductoDuplicadoEnLineas_PonderaCostoYStockCorrectamente() {
+        Bodega bodega = new Bodega();
+        bodega.setIdBodega(1L);
+
+        Proveedor prov = new Proveedor();
+        prov.setIdProveedor(10L);
+        prov.setBodega(bodega);
+
+        Producto p10 = new Producto();
+        p10.setIdProducto(10L);
+        p10.setNombre("Arroz Costeño 1kg");
+        p10.setBodega(bodega);
+        p10.setStockActual(BigDecimal.ZERO);
+        p10.setPrecioCosto(BigDecimal.ZERO);
+
+        CompraDetalleDTO l1 = new CompraDetalleDTO();
+        l1.setIdProducto(10L);
+        l1.setCantidad(new BigDecimal("2.000"));
+        l1.setPrecioUnitario(new BigDecimal("10.00"));
+
+        CompraDetalleDTO l2 = new CompraDetalleDTO();
+        l2.setIdProducto(10L);
+        l2.setCantidad(new BigDecimal("3.000"));
+        l2.setPrecioUnitario(new BigDecimal("20.00"));
+
+        CompraDTO dto = new CompraDTO();
+        dto.setIdProveedor(10L);
+        dto.setComprobante("F003-888");
+        dto.setDetalles(List.of(l1, l2));
+
+        when(proveedorRepository.findByIdProveedorAndBodega_IdBodega(10L, 1L)).thenReturn(Optional.of(prov));
+        when(tenantService.getCurrentBodega()).thenReturn(bodega);
+        when(compraRepository.existsByBodega_IdBodegaAndProveedor_IdProveedorAndComprobanteIgnoreCase(1L, 10L, "F003-888"))
+                .thenReturn(false);
+        when(productoRepository.findAllByIdForUpdateAndBodega(List.of(10L), 1L))
+                .thenReturn(List.of(p10));
+        when(compraRepository.save(any(Compra.class))).thenAnswer(i -> {
+            Compra c = i.getArgument(0);
+            c.setIdCompra(103L);
+            return c;
+        });
+
+        CompraDTO resultado = compraService.registrarCompra(dto);
+
+        assertEquals(0, new BigDecimal("80.00").compareTo(resultado.getTotal()));
+        assertEquals(0, new BigDecimal("5.000").compareTo(p10.getStockActual()));
+        assertEquals(0, new BigDecimal("16.00").compareTo(p10.getPrecioCosto()));
+        assertEquals(1, resultado.getDetalles().size());
+        assertEquals(0, new BigDecimal("16.00").compareTo(resultado.getDetalles().get(0).getPrecioUnitario()));
+        assertEquals(0, new BigDecimal("80.00").compareTo(resultado.getDetalles().get(0).getSubtotal()));
+    }
 }

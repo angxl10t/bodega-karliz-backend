@@ -21,4 +21,10 @@ public class VentaDetalleDTO {
     // Estos campos no los envía el cliente, los devuelve el servidor calculados
     private BigDecimal precioUnitario; 
     private BigDecimal subtotal;
+
+    @jakarta.validation.constraints.Size(max = 120)
+    private String variante;
+
+    @jakarta.validation.constraints.Size(max = 200)
+    private String notas;
 }

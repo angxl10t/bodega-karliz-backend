@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 public class PedidoWebService {
 
     private static final Logger log = LoggerFactory.getLogger(PedidoWebService.class);
+    private static final tools.jackson.databind.ObjectMapper JSON_MAPPER = new tools.jackson.databind.ObjectMapper();
 
     private final PedidoWebRepository pedidoWebRepository;
     private final ProductoRepository productoRepository;
@@ -82,14 +83,22 @@ public class PedidoWebService {
         if (bodega == null) {
             throw new IllegalArgumentException("Bodega no especificada");
         }
+        if (dto == null || dto.getItems() == null || dto.getItems().isEmpty()) {
+            throw new IllegalArgumentException("El pedido web debe incluir al menos un producto.");
+        }
+        if (dto.getItems().size() > 100) {
+            throw new IllegalArgumentException("El pedido web no puede exceder los 100 ítems.");
+        }
 
         String codigo = dto.getCodigoPedido();
         if (codigo == null || codigo.isBlank()) {
             codigo = dto.getIdPedido();
         }
-        if (codigo == null || codigo.isBlank()) {
+        if (codigo == null || codigo.isBlank() || !codigo.trim().matches("^[#A-Za-z0-9_-]{3,20}$")) {
             int numRandom = 1000 + random.nextInt(9000);
             codigo = "#W-" + numRandom;
+        } else {
+            codigo = codigo.trim();
         }
 
         String cliente = dto.getNombreCliente();
@@ -99,49 +108,92 @@ public class PedidoWebService {
 
         PedidoWeb pedido = PedidoWeb.builder()
                 .bodega(bodega)
-                .codigoPedido(codigo.trim())
+                .codigoPedido(codigo)
                 .nombreCliente(cliente.trim())
                 .telefonoCliente(dto.getTelefonoCliente() != null ? dto.getTelefonoCliente().trim() : null)
                 .notas(dto.getNotas() != null ? dto.getNotas().trim() : null)
-                .total(dto.getTotal() != null ? dto.getTotal() : BigDecimal.ZERO)
-                .ahorroPromociones(dto.getAhorroPromociones() != null ? dto.getAhorroPromociones() : BigDecimal.ZERO)
+                .total(BigDecimal.ZERO)
+                .ahorroPromociones(BigDecimal.ZERO)
                 .incluyeRetornables(dto.getIncluyeRetornables() != null && dto.getIncluyeRetornables())
                 .estado("PENDIENTE")
                 .detalles(new ArrayList<>())
                 .build();
 
-        if (dto.getItems() != null) {
-            Set<Long> productIds = dto.getItems().stream()
-                    .map(PedidoWebDetalleCreacionDTO::getIdProducto)
-                    .filter(id -> id != null && id > 0)
-                    .collect(Collectors.toSet());
-            Map<Long, Producto> productosPorId = new HashMap<>();
-            if (!productIds.isEmpty()) {
-                for (Producto p : productoRepository.findAllById(productIds)) {
-                    if (p != null && p.getIdProducto() != null
-                            && (p.getBodega() == null || bodega.getIdBodega().equals(p.getBodega().getIdBodega()))) {
-                        productosPorId.put(p.getIdProducto(), p);
-                    }
+        Set<Long> productIds = dto.getItems().stream()
+                .map(PedidoWebDetalleCreacionDTO::getIdProducto)
+                .filter(id -> id != null && id > 0)
+                .collect(Collectors.toSet());
+        Map<Long, Producto> productosPorId = new HashMap<>();
+        if (!productIds.isEmpty()) {
+            for (Producto p : productoRepository.findAllById(productIds)) {
+                if (p != null && p.getIdProducto() != null
+                        && (p.getBodega() == null || bodega.getIdBodega().equals(p.getBodega().getIdBodega()))) {
+                    productosPorId.put(p.getIdProducto(), p);
                 }
             }
-
-            for (PedidoWebDetalleCreacionDTO itemDto : dto.getItems()) {
-                Producto prod = (itemDto.getIdProducto() != null && itemDto.getIdProducto() > 0)
-                        ? productosPorId.get(itemDto.getIdProducto())
-                        : null;
-
-                PedidoWebDetalle det = PedidoWebDetalle.builder()
-                        .producto(prod)
-                        .nombreProducto(itemDto.getNombreFinal())
-                        .cantidad(itemDto.getCantidad() != null ? itemDto.getCantidad() : BigDecimal.ONE)
-                        .precioUnitario(itemDto.getPrecioUnitario() != null ? itemDto.getPrecioUnitario() : BigDecimal.ZERO)
-                        .subtotal(itemDto.getSubtotal() != null ? itemDto.getSubtotal() : BigDecimal.ZERO)
-                        .badge(itemDto.getBadge() != null ? itemDto.getBadge().trim() : null)
-                        .build();
-
-                pedido.agregarDetalle(det);
-            }
         }
+
+        BigDecimal totalRecalculado = BigDecimal.ZERO;
+        for (PedidoWebDetalleCreacionDTO itemDto : dto.getItems()) {
+            BigDecimal cantidad = itemDto.getCantidad() != null ? itemDto.getCantidad() : BigDecimal.ONE;
+            if (cantidad.compareTo(BigDecimal.ZERO) <= 0 || cantidad.compareTo(new BigDecimal("1000")) > 0) {
+                throw new IllegalArgumentException("Cada ítem del pedido debe tener una cantidad válida mayor a 0.");
+            }
+            cantidad = cantidad.setScale(3, java.math.RoundingMode.HALF_UP);
+
+            Producto prod = null;
+            BigDecimal precioUnitarioServidor;
+            String nombreFinal = itemDto.getNombreFinal();
+
+            if (itemDto.getIdProducto() != null && itemDto.getIdProducto() > 0) {
+                prod = productosPorId.get(itemDto.getIdProducto());
+                if (prod == null) {
+                    throw new IllegalArgumentException("Producto no disponible en esta tienda (ID: " + itemDto.getIdProducto() + ").");
+                }
+                if (Boolean.FALSE.equals(prod.getEstado())) {
+                    throw new IllegalArgumentException("El producto '" + prod.getNombre() + "' no está disponible actualmente.");
+                }
+                if (prod.getStockActual() != null && prod.getStockActual().compareTo(cantidad) < 0) {
+                    throw new IllegalArgumentException("Stock insuficiente para '" + prod.getNombre() + "'. Disponible: " + prod.getStockActual());
+                }
+                precioUnitarioServidor = prod.getPrecioVenta() != null
+                        ? prod.getPrecioVenta().setScale(2, java.math.RoundingMode.HALF_UP)
+                        : BigDecimal.ZERO;
+                if (nombreFinal == null || nombreFinal.isBlank()) {
+                    nombreFinal = prod.getNombre();
+                }
+            } else {
+                // Ítem sin producto (ej. garantía de envase retornable): validar monto positivo acotado
+                BigDecimal precioCliente = itemDto.getPrecioUnitario() != null ? itemDto.getPrecioUnitario() : BigDecimal.ZERO;
+                if (precioCliente.compareTo(BigDecimal.ZERO) <= 0 || precioCliente.compareTo(new BigDecimal("500.00")) > 0) {
+                    throw new IllegalArgumentException("Cada ítem del pedido debe referenciar un producto válido del catálogo.");
+                }
+                precioUnitarioServidor = precioCliente.setScale(2, java.math.RoundingMode.HALF_UP);
+            }
+
+            BigDecimal subtotalServidor = precioUnitarioServidor.multiply(cantidad).setScale(2, java.math.RoundingMode.HALF_UP);
+            totalRecalculado = totalRecalculado.add(subtotalServidor);
+
+            PedidoWebDetalle det = PedidoWebDetalle.builder()
+                    .producto(prod)
+                    .nombreProducto(nombreFinal)
+                    .cantidad(cantidad)
+                    .precioUnitario(precioUnitarioServidor)
+                    .subtotal(subtotalServidor)
+                    .badge(itemDto.getBadge() != null ? itemDto.getBadge().trim() : null)
+                    .build();
+
+            pedido.agregarDetalle(det);
+        }
+
+        // Respetar ahorro de promociones acotado sin permitir totales negativos o por debajo del 50% arbitrario desde el cliente
+        BigDecimal ahorroAplicado = BigDecimal.ZERO;
+        if (dto.getAhorroPromociones() != null && dto.getAhorroPromociones().compareTo(BigDecimal.ZERO) > 0) {
+            BigDecimal maxAhorro = totalRecalculado.multiply(new BigDecimal("0.60")).setScale(2, java.math.RoundingMode.HALF_UP);
+            ahorroAplicado = dto.getAhorroPromociones().setScale(2, java.math.RoundingMode.HALF_UP).min(maxAhorro);
+        }
+        pedido.setAhorroPromociones(ahorroAplicado);
+        pedido.setTotal(totalRecalculado.subtract(ahorroAplicado).max(BigDecimal.ZERO).setScale(2, java.math.RoundingMode.HALF_UP));
 
         PedidoWeb guardado = pedidoWebRepository.save(pedido);
 
@@ -150,14 +202,15 @@ public class PedidoWebService {
         revisionPorBodega.compute(idBodega, (k, v) -> v == null ? 1L : v + 1L);
         conteoPendientesPorBodega.compute(idBodega, (k, v) -> v == null ? 1L : v + 1L);
 
-        // Disparar notificación SSE en tiempo real a administradores y cajeros
+        // Disparar notificación SSE en tiempo real a administradores y cajeros con JSON seguro
         if (notificacionService != null) {
             try {
-                String meta = String.format("{\"idPedidoWeb\":%d,\"codigoPedido\":\"%s\",\"total\":%s,\"cliente\":\"%s\"}",
-                        guardado.getIdPedidoWeb(),
-                        guardado.getCodigoPedido(),
-                        guardado.getTotal() != null ? guardado.getTotal().toString() : "0.00",
-                        guardado.getNombreCliente() != null ? guardado.getNombreCliente().replace("\"", "\\\"") : "Cliente");
+                String meta = JSON_MAPPER.writeValueAsString(Map.of(
+                        "idPedidoWeb", guardado.getIdPedidoWeb(),
+                        "codigoPedido", guardado.getCodigoPedido() != null ? guardado.getCodigoPedido() : "",
+                        "total", guardado.getTotal() != null ? guardado.getTotal() : BigDecimal.ZERO,
+                        "cliente", guardado.getNombreCliente() != null ? guardado.getNombreCliente() : "Cliente"
+                ));
 
                 notificacionService.crearYNotificar(
                         bodega,
@@ -211,7 +264,10 @@ public class PedidoWebService {
                 .orElseThrow(() -> new IllegalArgumentException("Pedido web no encontrado para esta bodega"));
 
         String estadoAntiguo = pedido.getEstado();
-        String estadoLimpio = nuevoEstado != null ? nuevoEstado.toUpperCase(Locale.ROOT).trim() : "COMPLETADO";
+        String estadoLimpio = nuevoEstado != null ? nuevoEstado.toUpperCase(Locale.ROOT).trim() : "CARGADO_EN_POS";
+        if (!Set.of("PENDIENTE", "CARGADO_EN_POS", "COMPLETADO", "CANCELADO").contains(estadoLimpio)) {
+            throw new IllegalArgumentException("Estado de pedido inválido: " + estadoLimpio);
+        }
 
         pedido.setEstado(estadoLimpio);
         pedido.setFechaActualizacion(OffsetDateTime.now());

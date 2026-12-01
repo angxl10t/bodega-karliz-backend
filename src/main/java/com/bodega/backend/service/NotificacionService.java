@@ -13,10 +13,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @Service
 public class NotificacionService {
@@ -27,7 +29,12 @@ public class NotificacionService {
     private static final int MAX_SUSCRIPTORES_GLOBAL = 250;
 
     private final NotificacionRepository notificacionRepository;
-    private final List<SseSubscriber> suscriptores = new CopyOnWriteArrayList<>();
+    private final Map<Long, CopyOnWriteArrayList<SseSubscriber>> suscriptoresPorBodega = new ConcurrentHashMap<>();
+    private final ExecutorService sseDispatchExecutor = Executors.newFixedThreadPool(4, r -> {
+        Thread t = new Thread(r, "cajaya-sse-dispatch");
+        t.setDaemon(true);
+        return t;
+    });
 
     public NotificacionService(NotificacionRepository notificacionRepository) {
         this.notificacionRepository = notificacionRepository;
@@ -48,57 +55,77 @@ public class NotificacionService {
 
         public boolean coincideDestinatario(Long targetUsuarioId, String targetRol) {
             boolean coincideUsuario = (targetUsuarioId == null) || Objects.equals(this.idUsuario, targetUsuarioId);
-            boolean coincideRol = (targetRol == null) || "TODOS".equalsIgnoreCase(targetRol) || this.rol.equalsIgnoreCase(targetRol);
+            boolean coincideRol = (targetRol == null)
+                    || "TODOS".equalsIgnoreCase(targetRol)
+                    || this.rol.equalsIgnoreCase(targetRol)
+                    || ("ADMIN".equalsIgnoreCase(targetRol) && "SUPERADMIN".equalsIgnoreCase(this.rol));
             return coincideUsuario && coincideRol;
         }
     }
 
+    private long totalSuscriptoresGlobales() {
+        return suscriptoresPorBodega.values().stream().mapToLong(List::size).sum();
+    }
+
+    private void removerYSellar(SseSubscriber sub, Exception cause) {
+        if (sub == null) return;
+        CopyOnWriteArrayList<SseSubscriber> lista = suscriptoresPorBodega.get(sub.idBodega);
+        if (lista != null) {
+            lista.remove(sub);
+            if (lista.isEmpty()) {
+                suscriptoresPorBodega.remove(sub.idBodega, lista);
+            }
+        }
+        try {
+            if (cause != null) {
+                sub.emitter.completeWithError(cause);
+            } else {
+                sub.emitter.complete();
+            }
+        } catch (Exception ignored) {}
+    }
+
     /**
      * Suscribe un cliente HTTP vía Server-Sent Events (SSE).
-     * Incluye control de saturación DoS, límite por bodega y desalojo de conexiones huérfanas.
+     * Aisla cuotas por bodega para impedir desalojos cross-tenant.
      */
     public SseEmitter suscribir(Long idBodega, Long idUsuario, String rol) {
         if (idBodega == null) {
             throw new IllegalArgumentException("idBodega es requerido para la suscripción SSE");
         }
 
-        // Protección DoS: límite global de suscriptores para no agotar la memoria del contenedor
-        if (suscriptores.size() >= MAX_SUSCRIPTORES_GLOBAL) {
-            SseSubscriber masAntiguo = suscriptores.isEmpty() ? null : suscriptores.get(0);
-            if (masAntiguo != null) {
-                try {
-                    masAntiguo.emitter.complete();
-                } catch (Exception ignored) {}
-                suscriptores.remove(masAntiguo);
+        CopyOnWriteArrayList<SseSubscriber> listaBodega = suscriptoresPorBodega
+                .computeIfAbsent(idBodega, k -> new CopyOnWriteArrayList<>());
+
+        // Protección por Bodega (sin afectar otros tenants)
+        if (listaBodega.size() >= MAX_SUSCRIPTORES_POR_BODEGA) {
+            SseSubscriber viejo = listaBodega.stream()
+                    .filter(s -> idUsuario == null || Objects.equals(s.idUsuario, idUsuario))
+                    .findFirst()
+                    .orElse(listaBodega.isEmpty() ? null : listaBodega.get(0));
+            if (viejo != null) {
+                removerYSellar(viejo, null);
             }
         }
 
-        // Protección por Bodega: si se supera el máximo por inquilino, desalojar la conexión más antigua del mismo usuario/bodega
-        long activosBodega = suscriptores.stream().filter(s -> Objects.equals(s.idBodega, idBodega)).count();
-        if (activosBodega >= MAX_SUSCRIPTORES_POR_BODEGA) {
-            suscriptores.stream()
-                    .filter(s -> Objects.equals(s.idBodega, idBodega) && (idUsuario == null || Objects.equals(s.idUsuario, idUsuario)))
-                    .findFirst()
-                    .ifPresent(viejo -> {
-                        try {
-                            viejo.emitter.complete();
-                        } catch (Exception ignored) {}
-                        suscriptores.remove(viejo);
-                    });
+        // Protección global contra saturación total del contenedor
+        if (totalSuscriptoresGlobales() >= MAX_SUSCRIPTORES_GLOBAL && !listaBodega.isEmpty()) {
+            removerYSellar(listaBodega.get(0), null);
         }
 
         SseEmitter emitter = new SseEmitter(SSE_TIMEOUT_MS);
         SseSubscriber subscriber = new SseSubscriber(idBodega, idUsuario, rol, emitter);
-        suscriptores.add(subscriber);
+        listaBodega.add(subscriber);
 
         Runnable cleanup = () -> {
-            suscriptores.remove(subscriber);
-            log.debug("[SSE] Suscriptor removido [bodega={}, usuario={}, rol={}] Total activos: {}",
-                    idBodega, idUsuario, rol, suscriptores.size());
+            listaBodega.remove(subscriber);
+            if (listaBodega.isEmpty()) {
+                suscriptoresPorBodega.remove(idBodega, listaBodega);
+            }
         };
 
         emitter.onCompletion(cleanup);
-        emitter.onTimeout(cleanup);
+        emitter.onTimeout(() -> removerYSellar(subscriber, null));
         emitter.onError(e -> cleanup.run());
 
         // Enviar evento inicial de conexión con conteo de no leídas
@@ -112,11 +139,11 @@ public class NotificacionService {
                             "timestamp", System.currentTimeMillis()
                     )));
         } catch (Exception e) {
-            cleanup.run();
+            removerYSellar(subscriber, e);
         }
 
         log.info("[SSE] Nuevo suscriptor conectado [bodega={}, usuario={}, rol={}] Total activos: {}",
-                idBodega, idUsuario, rol, suscriptores.size());
+                idBodega, idUsuario, rol, totalSuscriptoresGlobales());
 
         return emitter;
     }
@@ -126,25 +153,22 @@ public class NotificacionService {
      */
     @Scheduled(fixedRate = 25000)
     public void enviarHeartbeat() {
-        if (suscriptores.isEmpty()) return;
+        if (suscriptoresPorBodega.isEmpty()) return;
 
-        List<SseSubscriber> desconectados = new ArrayList<>();
-        for (SseSubscriber sub : suscriptores) {
-            try {
-                sub.emitter.send(SseEmitter.event().comment("ping"));
-            } catch (Exception e) {
-                desconectados.add(sub);
+        for (CopyOnWriteArrayList<SseSubscriber> lista : suscriptoresPorBodega.values()) {
+            for (SseSubscriber sub : lista) {
+                try {
+                    sub.emitter.send(SseEmitter.event().comment("ping"));
+                } catch (Exception e) {
+                    removerYSellar(sub, e);
+                }
             }
-        }
-        if (!desconectados.isEmpty()) {
-            suscriptores.removeAll(desconectados);
-            log.debug("[SSE] Limpieza de {} suscriptores inactivos tras heartbeat", desconectados.size());
         }
     }
 
     /**
-     * Guarda la notificación en base de datos y la transmite inmediatamente vía SSE
-     * a todos los dispositivos conectados de la bodega que coincidan con el destinatario.
+     * Guarda la notificación en base de datos dentro de la transacción y despacha vía SSE
+     * DESPUÉS del commit (post-commit) de forma asíncrona para no retener conexiones HikariCP durante I/O de red.
      */
     @Transactional
     public NotificacionDTO crearYNotificar(Bodega bodega,
@@ -178,31 +202,46 @@ public class NotificacionService {
         Notificacion guardada = notificacionRepository.save(notif);
         NotificacionDTO dto = toDTO(guardada);
 
-        // Transmisión inmediata vía SSE en memoria
         Long idBodega = bodega.getIdBodega();
         Long idTargetUsuario = (usuarioDestinatario != null) ? usuarioDestinatario.getIdUsuario() : null;
 
-        List<SseSubscriber> aRemover = new ArrayList<>();
-        for (SseSubscriber sub : suscriptores) {
-            if (Objects.equals(sub.idBodega, idBodega) && sub.coincideDestinatario(idTargetUsuario, rolFinal)) {
+        Runnable dispatchTask = () -> emitirSseAInquilino(idBodega, idTargetUsuario, rolFinal, dto);
+
+        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
+            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
+                    new org.springframework.transaction.support.TransactionSynchronization() {
+                        @Override
+                        public void afterCommit() {
+                            sseDispatchExecutor.execute(dispatchTask);
+                        }
+                    });
+        } else {
+            dispatchTask.run();
+        }
+
+        return dto;
+    }
+
+    private void emitirSseAInquilino(Long idBodega, Long idTargetUsuario, String rolFinal, NotificacionDTO dto) {
+        CopyOnWriteArrayList<SseSubscriber> lista = suscriptoresPorBodega.get(idBodega);
+        if (lista == null || lista.isEmpty()) return;
+
+        int enviados = 0;
+        for (SseSubscriber sub : lista) {
+            if (sub.coincideDestinatario(idTargetUsuario, rolFinal)) {
                 try {
                     sub.emitter.send(SseEmitter.event()
                             .name("notificacion")
                             .id(String.valueOf(dto.getIdNotificacion()))
                             .data(dto));
+                    enviados++;
                 } catch (Exception e) {
-                    aRemover.add(sub);
+                    removerYSellar(sub, e);
                 }
             }
         }
-        if (!aRemover.isEmpty()) {
-            suscriptores.removeAll(aRemover);
-        }
-
         log.info("[Notificaciones] Notificación emitida [tipo={}, bodega={}, rol={}] despachada a {} clientes",
-                dto.getTipo(), idBodega, rolFinal, suscriptores.size() - aRemover.size());
-
-        return dto;
+                dto.getTipo(), idBodega, rolFinal, enviados);
     }
 
     @Transactional(readOnly = true)

@@ -676,21 +676,16 @@ public class BodegaService {
 
 
     @Transactional
-
-
-
     public BodegaDTO registrarPagoYape(com.bodega.backend.dto.PagoYapeDTO dto) {
+        Long idBodega = tenantService.getCurrentBodegaId();
+        java.util.Optional<Bodega> lockedOpt = (idBodega != null && idBodega > 0)
+                ? bodegaRepository.findByIdForUpdate(idBodega)
+                : java.util.Optional.empty();
+        Bodega bodega = lockedOpt.orElseGet(() -> tenantService.getCurrentBodega());
 
 
 
-        Bodega bodega = tenantService.getCurrentBodega();
-        if (bodega != null && bodega.getIdBodega() != null) {
-            bodega = bodegaRepository.findByIdForUpdate(bodega.getIdBodega()).orElse(bodega);
-        }
-
-
-
-        String codOp = dto.getCodigoOperacion() != null ? dto.getCodigoOperacion().trim() : "";
+        String codOp = dto.getCodigoOperacion() != null ? dto.getCodigoOperacion().trim().toUpperCase(java.util.Locale.ROOT) : "";
 
 
 
@@ -813,69 +808,26 @@ public class BodegaService {
             throw new RuntimeException("El comprobante con código de operación '" + codOp + "' ya fue validado y canjeado previamente.");
         }
 
-        if (tx.getMonto().compareTo(montoEsperado) < 0) {
-
-
-
-            throw new RuntimeException("El abono bancario recibido con la operación '" + codOp + 
-
-
-
-                    "' fue de S/ " + tx.getMonto() + ", monto insuficiente para el Plan " + planSolicitado + " (S/ " + montoEsperado + ").");
-
-
-
+        if (tx.getBilletera() != null && !tx.getBilletera().isBlank() && !tx.getBilletera().trim().equalsIgnoreCase(billetera)) {
+            throw new RuntimeException("El código de operación '" + codOp + "' pertenece a " + tx.getBilletera() + ", no a " + billetera + ".");
         }
 
+        if (tx.getMonto().compareTo(montoEsperado) < 0) {
+            throw new RuntimeException("El abono bancario recibido con la operación '" + codOp +
+                    "' fue de S/ " + tx.getMonto() + ", monto insuficiente para el Plan " + planSolicitado + " (S/ " + montoEsperado + ").");
+        }
 
-
-
-
-
+        // Calcular días y registrar contabilidad usando siempre el monto REAL verificado en tx (no dto.getMonto())
+        java.math.BigDecimal montoVerificado = tx.getMonto().setScale(2, RoundingMode.HALF_UP);
 
         // Marcar la transacción real como usada y asociarla a la bodega para auditoría inmutable
-
-
-
         tx.setUsado(true);
-
-
-
         tx.setIdBodegaAsignada(bodega.getIdBodega());
-
-
-
         tx.setFechaUso(java.time.OffsetDateTime.now());
-
-
-
         yapeTransaccionRecibidaRepository.save(tx);
 
-
-
-
-
-
-
-        // Extensión acumulativa: calcula días según modalidad (Mensual 30 días, Trimestral 90 días, Anual 365 días)
-        int diasExtension = 30;
-        if ("PRO".equals(planSolicitado)) {
-            if (dto.getMonto().compareTo(new java.math.BigDecimal("699.00")) >= 0) {
-                diasExtension = 365;
-            } else if (dto.getMonto().compareTo(new java.math.BigDecimal("199.00")) >= 0) {
-                diasExtension = 90;
-            } else {
-                diasExtension = 30;
-            }
-        } else {
-            if (dto.getMonto().compareTo(new java.math.BigDecimal("349.00")) >= 0) {
-                diasExtension = 365;
-            } else if (dto.getMonto().compareTo(new java.math.BigDecimal("99.00")) >= 0) {
-                diasExtension = 90;
-            } else {
-                diasExtension = 30;
-            }
-        }
+        // Extensión acumulativa: calcula días según modalidad usando el monto real recibido
+        int diasExtension = calcularDiasExtensionSuscripcion(planSolicitado, montoVerificado);
 
         java.time.OffsetDateTime baseTime = (bodega.getFechaVencimientoPlan() != null && bodega.getFechaVencimientoPlan().isAfter(java.time.OffsetDateTime.now()))
                 ? bodega.getFechaVencimientoPlan()
@@ -936,13 +888,7 @@ public class BodegaService {
 
 
         pago.setPlan(planSolicitado);
-
-
-
-        pago.setMonto(dto.getMonto());
-
-
-
+        pago.setMonto(montoVerificado);
         pago.setUsuarioRegistro(usuarioActual);
 
 
@@ -2069,6 +2015,10 @@ public class BodegaService {
         String estadoAnterior = pago.getEstado();
         String estadoNorm = (nuevoEstado != null && !nuevoEstado.isBlank()) ? nuevoEstado.trim().toUpperCase() : "CONFIRMADO";
 
+        if ("CONFIRMADO".equalsIgnoreCase(estadoAnterior) && !"CONFIRMADO".equalsIgnoreCase(estadoNorm)) {
+            throw new IllegalStateException("Un pago ya confirmado no puede revertirse directamente sin ajuste administrativo de vigencia.");
+        }
+
         pago.setEstado(estadoNorm);
 
         if ("CONFIRMADO".equalsIgnoreCase(estadoNorm) && !"CONFIRMADO".equalsIgnoreCase(estadoAnterior)) {
@@ -2077,12 +2027,16 @@ public class BodegaService {
                 if (b.getIdBodega() != null) {
                     b = bodegaRepository.findByIdForUpdate(b.getIdBodega()).orElse(b);
                 }
+                String planPago = (pago.getPlan() != null && !pago.getPlan().isBlank())
+                        ? pago.getPlan().trim().toUpperCase()
+                        : (b.getPlan() != null ? b.getPlan().trim().toUpperCase() : "BASICO");
+                int diasExtension = calcularDiasExtensionSuscripcion(planPago, pago.getMonto());
                 java.time.OffsetDateTime baseTime = (b.getFechaVencimientoPlan() != null && b.getFechaVencimientoPlan().isAfter(java.time.OffsetDateTime.now()))
                         ? b.getFechaVencimientoPlan()
                         : java.time.OffsetDateTime.now();
-                b.setFechaVencimientoPlan(baseTime.plusDays(30));
+                b.setFechaVencimientoPlan(baseTime.plusDays(diasExtension));
                 if (pago.getPlan() != null && !pago.getPlan().isBlank()) {
-                    b.setPlan(pago.getPlan().trim().toUpperCase());
+                    b.setPlan(planPago);
                 }
                 b.setEstado(true);
                 bodegaRepository.save(b);
@@ -2092,19 +2046,25 @@ public class BodegaService {
 
         com.bodega.backend.entity.PagoSuscripcion guardado = pagoSuscripcionRepository.save(pago);
 
-
-
         return mapPagoToDTO(guardado);
-
-
-
     }
 
-
-
-
-
-
+    private int calcularDiasExtensionSuscripcion(String plan, java.math.BigDecimal monto) {
+        if (monto == null) return 30;
+        if ("CORPORATIVO".equals(plan)) {
+            if (monto.compareTo(new java.math.BigDecimal("1299.00")) >= 0) return 365;
+            if (monto.compareTo(new java.math.BigDecimal("399.00")) >= 0) return 90;
+            return 30;
+        }
+        if ("PRO".equals(plan)) {
+            if (monto.compareTo(new java.math.BigDecimal("699.00")) >= 0) return 365;
+            if (monto.compareTo(new java.math.BigDecimal("199.00")) >= 0) return 90;
+            return 30;
+        }
+        if (monto.compareTo(new java.math.BigDecimal("349.00")) >= 0) return 365;
+        if (monto.compareTo(new java.math.BigDecimal("99.00")) >= 0) return 90;
+        return 30;
+    }
 
     public java.util.Map<String, Object> obtenerAnuncioGlobal() {
 
@@ -2310,7 +2270,7 @@ public class BodegaService {
     @Transactional
     public com.bodega.backend.dto.PagoSuscripcionDTO reportarPagoManual(com.bodega.backend.dto.PagoYapeDTO dto) {
         Bodega bodega = tenantService.getCurrentBodega();
-        String codOp = dto.getCodigoOperacion() != null ? dto.getCodigoOperacion().trim() : "";
+        String codOp = dto.getCodigoOperacion() != null ? dto.getCodigoOperacion().trim().toUpperCase(java.util.Locale.ROOT) : "";
         String billetera = dto.getBilletera() != null ? dto.getBilletera().trim().toUpperCase() : "YAPE";
         String planSolicitado = dto.getPlan() != null ? dto.getPlan().trim().toUpperCase() : "PRO";
 

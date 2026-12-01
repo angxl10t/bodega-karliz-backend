@@ -25,8 +25,8 @@ public class YapeWebhookService {
 
     public static final String DEFAULT_DEV_SECRET = "CajayaYapeSecretKey2026Secure";
 
-    // Patrones regex para parsing resiliente de notificaciones oficiales de Yape y Plin
-    private static final Pattern PATTERN_MONTO = Pattern.compile("(?:S/\\.?|S/|PEN|monto:?\\s*S/?)\\s*([0-9]+(?:\\.[0-9]{1,2})?)", Pattern.CASE_INSENSITIVE);
+    // Patrones regex para parsing resiliente de notificaciones oficiales de Yape y Plin (incluye comas de miles)
+    private static final Pattern PATTERN_MONTO = Pattern.compile("(?:S/\\.?|S/|PEN|monto:?\\s*S/?)\\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\\.[0-9]{1,2})?|[0-9]+(?:\\.[0-9]{1,2})?)", Pattern.CASE_INSENSITIVE);
     private static final Pattern PATTERN_COD_OP = Pattern.compile("(?:operaci[oó]n|op|nro|c[oó]digo|cod|ref)[\\s.:#]*([0-9]{4,15})", Pattern.CASE_INSENSITIVE);
     private static final Pattern PATTERN_REMITENTE = Pattern.compile("de\\s+([A-Za-zÁÉÍÓÚñáéíóú\\s]{3,35})(?:\\.|\\s+Nro|\\s+Op|\\s+operaci|\\s+por|\\s+con|$)", Pattern.CASE_INSENSITIVE);
 
@@ -80,17 +80,18 @@ public class YapeWebhookService {
             throw new org.springframework.security.access.AccessDeniedException("Acceso no autorizado: Token secreto X-Yape-Secret inválido o ausente.");
         }
 
-        String raw = dto.getTextoNotificacion() != null ? dto.getTextoNotificacion() : "";
-        String codOp = dto.getCodigoOperacion();
+        String raw = dto.getTextoNotificacion() != null ? dto.getTextoNotificacion().trim() : "";
+        if (raw.length() > 1000) raw = raw.substring(0, 1000);
+        String codOp = dto.getCodigoOperacion() != null ? dto.getCodigoOperacion().trim().toUpperCase(java.util.Locale.ROOT) : null;
         BigDecimal monto = dto.getMonto();
         String billetera = dto.getBilletera() != null ? dto.getBilletera().toUpperCase().trim() : "";
-        String remitente = dto.getNombreRemitente();
+        String remitente = dto.getNombreRemitente() != null ? dto.getNombreRemitente().trim() : null;
 
         // Si faltan datos estructurados pero vino el texto de la notificación push, parsear con regex
         if ((codOp == null || codOp.isBlank()) && !raw.isBlank()) {
             Matcher mOp = PATTERN_COD_OP.matcher(raw);
             if (mOp.find()) {
-                codOp = mOp.group(1).trim();
+                codOp = mOp.group(1).trim().toUpperCase(java.util.Locale.ROOT);
             }
         }
 
@@ -98,7 +99,7 @@ public class YapeWebhookService {
             Matcher mMonto = PATTERN_MONTO.matcher(raw);
             if (mMonto.find()) {
                 try {
-                    monto = new BigDecimal(mMonto.group(1).trim());
+                    monto = new BigDecimal(mMonto.group(1).trim().replace(",", ""));
                 } catch (Exception ignored) {}
             }
         }
@@ -117,10 +118,14 @@ public class YapeWebhookService {
         if (codOp == null || codOp.isBlank()) {
             throw new IllegalArgumentException("No se pudo identificar el código de operación en la notificación recibida.");
         }
+        if (codOp.length() > 50) codOp = codOp.substring(0, 50);
+        if (billetera.length() > 20) billetera = billetera.substring(0, 20);
+        if (remitente != null && remitente.length() > 120) remitente = remitente.substring(0, 120);
 
         if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("No se pudo identificar un monto válido en la notificación recibida.");
         }
+        monto = monto.setScale(2, java.math.RoundingMode.HALF_UP);
 
         // Idempotencia: Si ya se recibió antes esta misma notificación, retornar la existente sin duplicar
         var existenteOpt = yapeTransaccionRecibidaRepository.findFirstByCodigoOperacion(codOp);

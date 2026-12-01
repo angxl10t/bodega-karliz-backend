@@ -83,19 +83,20 @@ public class AnalyticsService {
             }
         }
 
-        // Control de suscripción SaaS: Exclusivo Plan PRO
-        Bodega bodegaActual = null;
-        try {
-            bodegaActual = tenantService.getCurrentBodega();
-        } catch (Exception ignored) {}
+        // Control de suscripción SaaS: Exclusivo Plan PRO / CORPORATIVO vigente
+        Bodega bodegaActual = tenantService.getCurrentBodega();
 
         if (bodegaActual != null) {
             String plan = (bodegaActual.getPlan() != null) ? bodegaActual.getPlan().trim().toUpperCase() : "BASICO";
             boolean esPro = "PRO".equals(plan) || "CORPORATIVO".equals(plan);
-            if (!esPro) {
+            boolean vencido = bodegaActual.getFechaVencimientoPlan() != null
+                    && bodegaActual.getFechaVencimientoPlan().isBefore(OffsetDateTime.now(ZoneId.of("America/Lima")));
+            if (!esPro || vencido) {
                 biCache.remove(cacheKey);
                 throw new org.springframework.security.access.AccessDeniedException(
-                        "El módulo de Business Intelligence (BI) y analítica avanzada es exclusivo del Plan Minimarket PRO."
+                        vencido
+                                ? "Tu suscripción PRO ha vencido. Renuévala para seguir accediendo a Business Intelligence."
+                                : "El módulo de Business Intelligence (BI) y analítica avanzada es exclusivo del Plan Minimarket PRO."
                 );
             }
         }

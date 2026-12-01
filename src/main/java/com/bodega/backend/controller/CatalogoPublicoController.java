@@ -373,19 +373,6 @@ public class CatalogoPublicoController {
             }
         }
 
-        for (Bodega b : bodegas) {
-            if (b.getSlug() != null && !b.getSlug().isBlank()) {
-                String bCustomSlug = normalizarSlug(b.getSlug());
-                if (bCustomSlug.contains(targetSlug) || targetSlug.contains(bCustomSlug)) {
-                    return b;
-                }
-            }
-            String bSlug = normalizarSlug(b.getNombreComercial());
-            if (bSlug.contains(targetSlug) || targetSlug.contains(bSlug)) {
-                return b;
-            }
-        }
-
         return null;
     }
 

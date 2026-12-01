@@ -84,6 +84,8 @@ public class PromocionService {
         Bodega bodega = tenantService.getCurrentBodega();
         validarAccesoPro(bodega);
 
+        validarReglasPromocion(dto);
+
         Promocion p = Promocion.builder()
                 .bodega(bodega)
                 .titulo(dto.getTitulo() != null ? dto.getTitulo().trim() : "Promoción Especial")
@@ -115,6 +117,7 @@ public class PromocionService {
     public PromocionDTO actualizarPromocion(Long id, PromocionDTO dto) {
         Bodega bodega = tenantService.getCurrentBodega();
         validarAccesoPro(bodega);
+        validarReglasPromocion(dto);
 
         Promocion p = promocionRepository.findByIdPromocionAndBodega_IdBodega(id, bodega.getIdBodega())
                 .orElseThrow(() -> new NoSuchElementException("Promoción no encontrada o no pertenece a su bodega"));
@@ -295,12 +298,15 @@ public class PromocionService {
             }
 
             if (mejorEstrella != null) {
-                String clavePar = Math.min(hueso.id, mejorEstrella.id) + "-" + Math.max(hueso.id, mejorEstrella.id);
-                paresProcesados.add(clavePar);
-
                 BigDecimal precioRegEstrella = mejorEstrella.precioRegular;
                 BigDecimal precioRegHueso = hueso.precioRegular;
                 BigDecimal totalReg = precioRegEstrella.add(precioRegHueso);
+                if (totalReg.compareTo(BigDecimal.ZERO) <= 0) {
+                    continue;
+                }
+
+                String clavePar = Math.min(hueso.id, mejorEstrella.id) + "-" + Math.max(hueso.id, mejorEstrella.id);
+                paresProcesados.add(clavePar);
 
                 // Descuento del 25% al producto hueso para mover stock, respetando piso de costo + 5%
                 BigDecimal precioHuesoRebajado = precioRegHueso.multiply(new BigDecimal("0.75")).setScale(2, RoundingMode.HALF_UP);
@@ -314,12 +320,12 @@ public class PromocionService {
                 if (precioCombo.compareTo(totalReg) >= 0) {
                     precioCombo = totalReg.multiply(new BigDecimal("0.90")).setScale(1, RoundingMode.HALF_UP);
                 }
-                BigDecimal ahorro = totalReg.subtract(precioCombo);
+                BigDecimal ahorro = totalReg.subtract(precioCombo).max(BigDecimal.ZERO);
                 BigDecimal pctDescuento = ahorro.divide(totalReg, 4, RoundingMode.HALF_UP).multiply(BigDecimal.valueOf(100)).setScale(0, RoundingMode.HALF_UP);
 
                 String etiquetaAfinidad = CategoriaAfinidadUtil.obtenerEtiquetaAfinidad(hueso.familia, mejorEstrella.familia);
                 String razon = String.format(Locale.US, "Libera S/ %.2f inmovilizados combinando este producto de baja rotación (%s) con el producto de alta demanda (%s).",
-                        hueso.capitalInmovilizado.doubleValue(), hueso.nombre, mejorEstrella.nombre);
+                        hueso.capitalInmovilizado.setScale(2, RoundingMode.HALF_UP), hueso.nombre, mejorEstrella.nombre);
 
                 String impacto = String.format(Locale.US, "Margen de %s (estrella) protegido al 100%%. Descuento aplicado únicamente a %s para recuperar capital sin pérdidas.",
                         mejorEstrella.nombre, hueso.nombre);
@@ -437,17 +443,21 @@ public class PromocionService {
                 paresProcesados.add(clavePar);
 
                 BigDecimal totalReg = h1.precioRegular.add(h2.precioRegular);
+                if (totalReg.compareTo(BigDecimal.ZERO) <= 0) continue;
                 BigDecimal pisoCosto = h1.costo.add(h2.costo).multiply(new BigDecimal("1.05")).setScale(2, RoundingMode.HALF_UP);
                 BigDecimal precioCombo = totalReg.multiply(new BigDecimal("0.80")).setScale(1, RoundingMode.HALF_UP);
                 if (precioCombo.compareTo(pisoCosto) < 0) {
                     precioCombo = pisoCosto;
                 }
-                BigDecimal ahorro = totalReg.subtract(precioCombo);
+                if (precioCombo.compareTo(totalReg) >= 0) {
+                    continue;
+                }
+                BigDecimal ahorro = totalReg.subtract(precioCombo).max(BigDecimal.ZERO);
                 BigDecimal pctDescuento = ahorro.divide(totalReg, 4, RoundingMode.HALF_UP).multiply(BigDecimal.valueOf(100)).setScale(0, RoundingMode.HALF_UP);
 
                 String etiquetaAfinidad = CategoriaAfinidadUtil.obtenerEtiquetaAfinidad(h1.familia, h2.familia);
                 BigDecimal totalInmov = h1.capitalInmovilizado.add(h2.capitalInmovilizado);
-                String razon = String.format(Locale.US, "Desbloquea hasta S/ %.2f de capital estancado en este pack liquidación dúo.", totalInmov.doubleValue());
+                String razon = String.format(Locale.US, "Desbloquea hasta S/ %.2f de capital estancado en este pack liquidación dúo.", totalInmov.setScale(2, RoundingMode.HALF_UP));
                 String impacto = "Liquidación conjunta de 2 productos dormidos afines para recuperar capital inmovilizado sin afectar productos estrella.";
 
                 sugerencias.add(SugerenciaComboHuesoDTO.builder()
@@ -509,6 +519,26 @@ public class PromocionService {
             this.precioRegular = precioRegular;
             this.capitalInmovilizado = capitalInmovilizado;
             this.familia = familia;
+        }
+    }
+
+    private void validarReglasPromocion(PromocionDTO dto) {
+        if (dto == null) return;
+        String tipo = dto.getTipoPromocion() != null ? dto.getTipoPromocion().trim().toUpperCase() : "PORCENTAJE";
+        if (dto.getValorDescuento() != null) {
+            if (dto.getValorDescuento().compareTo(BigDecimal.ZERO) < 0) {
+                throw new IllegalArgumentException("El valor del descuento no puede ser negativo.");
+            }
+            if ("PORCENTAJE".equals(tipo) && dto.getValorDescuento().compareTo(new BigDecimal("99")) > 0) {
+                throw new IllegalArgumentException("El porcentaje de descuento debe estar entre 0 y 99%.");
+            }
+        }
+        if (dto.getFechaInicio() != null && dto.getFechaFin() != null
+                && dto.getFechaFin().isBefore(dto.getFechaInicio())) {
+            throw new IllegalArgumentException("La fecha de fin de la promoción no puede ser anterior a la fecha de inicio.");
+        }
+        if (dto.getPrecioCombo() != null && dto.getPrecioCombo().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("El precio del combo debe ser mayor a cero.");
         }
     }
 

@@ -5,6 +5,7 @@ import com.bodega.backend.dto.RevisionPedidosDTO;
 import com.bodega.backend.service.PedidoWebService;
 import com.bodega.backend.service.TenantService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,6 +30,7 @@ public class PedidoWebController {
      * sin consumir conexiones del pool de PostgreSQL ni saturar la CPU.
      */
     @GetMapping("/revision")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CAJERO', 'SUPERADMIN')")
     public ResponseEntity<RevisionPedidosDTO> consultarRevision(@RequestParam(required = false) Long ultimaRevision) {
         Long idBodega = tenantService.getCurrentBodegaId();
         RevisionPedidosDTO dto = pedidoWebService.verificarRevision(idBodega, ultimaRevision);
@@ -39,6 +41,7 @@ public class PedidoWebController {
      * Lista los pedidos web recibidos (por defecto los PENDIENTES o todos).
      */
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN', 'CAJERO', 'SUPERADMIN')")
     public ResponseEntity<List<PedidoWebDTO>> listarPedidos(
             @RequestParam(required = false, defaultValue = "TODOS") String estado,
             @RequestParam(required = false, defaultValue = "50") int limite) {
@@ -51,6 +54,7 @@ public class PedidoWebController {
      * Búsqueda rápida por código corto (#W-XXXX), nombre o teléfono del cliente.
      */
     @GetMapping("/buscar")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CAJERO', 'SUPERADMIN')")
     public ResponseEntity<List<PedidoWebDTO>> buscarPedidos(
             @RequestParam(required = false, defaultValue = "") String query,
             @RequestParam(required = false, defaultValue = "20") int limite) {
@@ -63,6 +67,7 @@ public class PedidoWebController {
      * Actualiza el estado de un pedido (ej. de PENDIENTE a CARGADO_EN_POS o COMPLETADO).
      */
     @PutMapping("/{id}/estado")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CAJERO', 'SUPERADMIN')")
     public ResponseEntity<PedidoWebDTO> actualizarEstado(
             @PathVariable Long id,
             @RequestParam(required = false, defaultValue = "CARGADO_EN_POS") String nuevoEstado) {
@@ -72,9 +77,10 @@ public class PedidoWebController {
     }
 
     /**
-     * Elimina un pedido web descartado o erróneo.
+     * Elimina un pedido web descartado o erróneo. Restringido a administradores.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPERADMIN')")
     public ResponseEntity<Map<String, Object>> eliminarPedido(@PathVariable Long id) {
         Long idBodega = tenantService.getCurrentBodegaId();
         pedidoWebService.eliminarPedido(idBodega, id);

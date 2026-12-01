@@ -16,7 +16,7 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Long
 
     @Query("SELECT n FROM Notificacion n WHERE n.bodega.idBodega = :idBodega " +
            "AND (n.usuarioDestinatario.idUsuario = :idUsuario OR n.usuarioDestinatario IS NULL) " +
-           "AND (n.rolDestinatario = 'TODOS' OR n.rolDestinatario = :rol OR n.rolDestinatario IS NULL) " +
+           "AND (n.rolDestinatario = 'TODOS' OR n.rolDestinatario = :rol OR (:rol = 'SUPERADMIN' AND n.rolDestinatario = 'ADMIN') OR n.rolDestinatario IS NULL) " +
            "ORDER BY n.fechaCreacion DESC")
     List<Notificacion> listarPorBodegaYDestinatario(
             @Param("idBodega") Long idBodega,
@@ -28,7 +28,7 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Long
     @Query("SELECT COUNT(n) FROM Notificacion n WHERE n.bodega.idBodega = :idBodega " +
            "AND n.leido = false " +
            "AND (n.usuarioDestinatario.idUsuario = :idUsuario OR n.usuarioDestinatario IS NULL) " +
-           "AND (n.rolDestinatario = 'TODOS' OR n.rolDestinatario = :rol OR n.rolDestinatario IS NULL)")
+           "AND (n.rolDestinatario = 'TODOS' OR n.rolDestinatario = :rol OR (:rol = 'SUPERADMIN' AND n.rolDestinatario = 'ADMIN') OR n.rolDestinatario IS NULL)")
     long contarNoLeidas(
             @Param("idBodega") Long idBodega,
             @Param("idUsuario") Long idUsuario,
@@ -40,7 +40,7 @@ public interface NotificacionRepository extends JpaRepository<Notificacion, Long
            "WHERE n.bodega.idBodega = :idBodega " +
            "AND n.leido = false " +
            "AND (n.usuarioDestinatario.idUsuario = :idUsuario OR n.usuarioDestinatario IS NULL) " +
-           "AND (n.rolDestinatario = 'TODOS' OR n.rolDestinatario = :rol OR n.rolDestinatario IS NULL)")
+           "AND (n.rolDestinatario = 'TODOS' OR n.rolDestinatario = :rol OR (:rol = 'SUPERADMIN' AND n.rolDestinatario = 'ADMIN') OR n.rolDestinatario IS NULL)")
     int marcarTodasComoLeidas(
             @Param("idBodega") Long idBodega,
             @Param("idUsuario") Long idUsuario,

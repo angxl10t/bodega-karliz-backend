@@ -131,7 +131,11 @@ public class GarantiaBotellaService {
 
         BigDecimal montoAEntregar;
         if (dto != null && dto.getMontoEntregado() != null && dto.getMontoEntregado().compareTo(BigDecimal.ZERO) > 0) {
-            montoAEntregar = dto.getMontoEntregado().min(montoRestante);
+            BigDecimal solicitado = dto.getMontoEntregado().setScale(2, RoundingMode.HALF_UP);
+            if (solicitado.compareTo(montoRestante) > 0) {
+                throw new IllegalArgumentException("El monto a devolver (S/ " + solicitado + ") supera el saldo pendiente en custodia (S/ " + montoRestante + ").");
+            }
+            montoAEntregar = solicitado;
         } else if (pendientes > 0) {
             if (aDevolver >= pendientes) {
                 montoAEntregar = montoRestante;
@@ -144,16 +148,20 @@ public class GarantiaBotellaService {
         }
 
         g.setBotellasDevueltas(devueltasActuales + aDevolver);
-        g.setMontoDevuelto(devueltoActual.add(montoAEntregar));
-        g.setFechaDevolucion(OffsetDateTime.now());
+        g.setMontoDevuelto(devueltoActual.add(montoAEntregar).setScale(2, RoundingMode.HALF_UP));
+        g.setFechaDevolucion(OffsetDateTime.now(java.time.ZoneId.of("America/Lima")));
 
-        if (g.getBotellasDevueltas() >= totalBotellas || g.getMontoDevuelto().compareTo(totalGarantia) >= 0) {
+        if (g.getBotellasDevueltas() >= totalBotellas && g.getMontoDevuelto().compareTo(totalGarantia) >= 0) {
             g.setEstado("DEVUELTO");
         }
 
         if (dto != null && dto.getNotas() != null && !dto.getNotas().isBlank()) {
             String notaAnterior = g.getNotas() != null ? g.getNotas() + " | " : "";
-            g.setNotas(notaAnterior + "Devolución: " + dto.getNotas().trim());
+            String combinada = notaAnterior + "Devolución: " + dto.getNotas().trim();
+            if (combinada.length() > 255) {
+                combinada = combinada.substring(0, 255);
+            }
+            g.setNotas(combinada);
         }
 
         g = garantiaRepository.save(g);

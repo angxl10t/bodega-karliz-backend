@@ -28,6 +28,7 @@ import java.util.stream.Collectors;
 public class VentaService {
 
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(VentaService.class);
+    private static final tools.jackson.databind.ObjectMapper JSON_MAPPER = new tools.jackson.databind.ObjectMapper();
 
     private final VentaRepository ventaRepository;
     private final VentaDetalleRepository ventaDetalleRepository;
@@ -90,7 +91,9 @@ public class VentaService {
             }
         }
 
-        Bodega bodega = tenantService.getCurrentBodega();
+        // Adquirir bloqueo pesimista sobre Bodega ANTES de cargar entidad en L1 Cache para evitar lecturas obsoletas de correlativos
+        java.util.Optional<Bodega> bodegaLockedOpt = bodegaRepository.findByIdForUpdate(idBodega);
+        Bodega bodega = bodegaLockedOpt.orElseGet(() -> tenantService.getCurrentBodega());
         Venta venta = new Venta();
         venta.setBodega(bodega);
         if (dto.getIdempotencyKey() != null && !dto.getIdempotencyKey().isBlank()) {
@@ -99,9 +102,18 @@ public class VentaService {
         String docCliente = sanitizarTextoImpresion(dto.getClienteDocumento(), 20, null);
         String nomCliente = sanitizarTextoImpresion(dto.getClienteNombre(), 150, "Público General");
 
+        boolean esCredito = "Crédito".equalsIgnoreCase(dto.getMetodoPago()) ||
+                            "Credito".equalsIgnoreCase(dto.getMetodoPago()) ||
+                            "Fiado".equalsIgnoreCase(dto.getMetodoPago());
+
+        Cliente clienteBloqueado = null;
         if (dto.getIdCliente() != null) {
-            Cliente c = clienteRepository.findByIdClienteAndBodega_IdBodega(dto.getIdCliente(), idBodega)
-                    .orElseThrow(() -> new RuntimeException("Cliente no encontrado con ID: " + dto.getIdCliente()));
+            Cliente c = esCredito
+                    ? clienteRepository.findByIdForUpdateAndBodega(dto.getIdCliente(), idBodega)
+                            .orElseThrow(() -> new RuntimeException("Cliente no encontrado con ID: " + dto.getIdCliente()))
+                    : clienteRepository.findByIdClienteAndBodega_IdBodega(dto.getIdCliente(), idBodega)
+                            .orElseThrow(() -> new RuntimeException("Cliente no encontrado con ID: " + dto.getIdCliente()));
+            clienteBloqueado = c;
             venta.setCliente(c);
             if (nomCliente == null || "Público General".equals(nomCliente)) {
                 nomCliente = c.getNombreCompleto();
@@ -208,23 +220,44 @@ public class VentaService {
             movimientoInventarioRepository.saveAll(movimientosAGuardar);
         }
 
+        // Aplicar descuento comercial (promociones o descuento autorizado) distribuyéndolo en detalles para mantener cuadre contable exacto
+        if (dto.getDescuentoTotal() != null && dto.getDescuentoTotal().compareTo(BigDecimal.ZERO) > 0) {
+            BigDecimal desc = dto.getDescuentoTotal().setScale(2, java.math.RoundingMode.HALF_UP);
+            if (desc.compareTo(totalVenta) >= 0) {
+                throw new RuntimeException("El descuento total no puede ser igual o mayor al importe bruto de la venta.");
+            }
+            BigDecimal restanteDesc = desc;
+            for (int i = 0; i < detallesGuardados.size() && restanteDesc.compareTo(BigDecimal.ZERO) > 0; i++) {
+                VentaDetalle det = detallesGuardados.get(i);
+                BigDecimal maxRebaja = det.getSubtotal().subtract(new BigDecimal("0.01"));
+                if (maxRebaja.compareTo(BigDecimal.ZERO) <= 0) continue;
+                BigDecimal rebaja = restanteDesc.min(maxRebaja);
+                det.setSubtotal(det.getSubtotal().subtract(rebaja).setScale(2, java.math.RoundingMode.HALF_UP));
+                if (det.getCantidad() != null && det.getCantidad().compareTo(BigDecimal.ZERO) > 0) {
+                    det.setPrecioUnitario(det.getSubtotal().divide(det.getCantidad(), 2, java.math.RoundingMode.HALF_UP));
+                }
+                restanteDesc = restanteDesc.subtract(rebaja);
+            }
+            BigDecimal aplicado = desc.subtract(restanteDesc);
+            totalVenta = totalVenta.subtract(aplicado).setScale(2, java.math.RoundingMode.HALF_UP);
+        }
+
         if (totalVenta.compareTo(BigDecimal.ZERO) <= 0) {
             throw new RuntimeException("El importe total de la venta debe ser mayor a cero.");
         }
 
         venta.setTotal(totalVenta);
 
-        boolean esCredito = "Crédito".equalsIgnoreCase(dto.getMetodoPago()) ||
-                            "Credito".equalsIgnoreCase(dto.getMetodoPago()) ||
-                            "Fiado".equalsIgnoreCase(dto.getMetodoPago());
         if (esCredito) {
             if (venta.getCliente() == null && dto.getIdCliente() == null) {
                 throw new RuntimeException("Para registrar una venta al Crédito (Fiado) es obligatorio seleccionar o registrar un Cliente.");
             }
-            Long idCliente = dto.getIdCliente() != null ? dto.getIdCliente() : venta.getCliente().getIdCliente();
-            // Bloqueo pesimista exclusivo (SELECT ... FOR UPDATE) para garantizar consistencia atómica del saldo y límite de crédito
-            Cliente cliente = clienteRepository.findByIdForUpdateAndBodega(idCliente, idBodega)
-                    .orElseThrow(() -> new RuntimeException("Cliente no encontrado para crédito con ID: " + idCliente));
+            Cliente cliente = clienteBloqueado;
+            if (cliente == null) {
+                Long idCliente = dto.getIdCliente() != null ? dto.getIdCliente() : venta.getCliente().getIdCliente();
+                cliente = clienteRepository.findByIdForUpdateAndBodega(idCliente, idBodega)
+                        .orElseThrow(() -> new RuntimeException("Cliente no encontrado para crédito con ID: " + idCliente));
+            }
             venta.setCliente(cliente);
 
             BigDecimal saldoActual = cliente.getSaldoDeudor() != null ? cliente.getSaldoDeudor() : BigDecimal.ZERO;
@@ -240,13 +273,14 @@ public class VentaService {
         }
 
         // Auditoría de Caja: Monto recibido en efectivo y vuelto entregado
-        if (dto.getMontoRecibido() != null && dto.getMontoRecibido().compareTo(BigDecimal.ZERO) > 0) {
-            venta.setMontoRecibido(dto.getMontoRecibido());
-            if (dto.getMontoRecibido().compareTo(totalVenta) >= 0) {
-                venta.setVuelto(dto.getMontoRecibido().subtract(totalVenta));
-            } else {
-                venta.setVuelto(BigDecimal.ZERO);
+        boolean esEfectivo = venta.getMetodoPago() == null || "Efectivo".equalsIgnoreCase(venta.getMetodoPago());
+        if (esEfectivo && dto.getMontoRecibido() != null && dto.getMontoRecibido().compareTo(BigDecimal.ZERO) > 0) {
+            BigDecimal recibido = dto.getMontoRecibido().setScale(2, java.math.RoundingMode.HALF_UP);
+            if (recibido.compareTo(totalVenta) < 0) {
+                throw new RuntimeException("El monto recibido en efectivo (S/ " + recibido + ") es menor al total de la venta (S/ " + totalVenta + ").");
             }
+            venta.setMontoRecibido(recibido);
+            venta.setVuelto(recibido.subtract(totalVenta).setScale(2, java.math.RoundingMode.HALF_UP));
         }
 
         // Módulo SUNAT: Reglas de Negocio Tributarias
@@ -263,17 +297,21 @@ public class VentaService {
             throw new RuntimeException("La emisión de facturas se encuentra deshabilitada en CajaYa POS. La plataforma está configurada exclusivamente para el Régimen Nuevo RUS (Boletas de Venta electrónicas y Tickets comerciales).");
         }
 
-        // 2. Identificación Obligatoria: Boletas de Venta >= S/ 700.00 requieren DNI obligatorio
+        // 2. Identificación Obligatoria: Boletas de Venta >= S/ 700.00 requieren DNI/RUC válido
         boolean esBoleta = !esFactura && (sunatActivo || "BOLETA_ELECTRONICA".equals(tipoSolicitado) || "BOLETA".equals(tipoSolicitado));
         if (esBoleta && totalVenta.compareTo(new BigDecimal("700.00")) >= 0) {
-            if (docCliente == null || docCliente.trim().isBlank() || "00000000".equals(docCliente.trim()) || docCliente.trim().length() < 8) {
-                throw new RuntimeException("Normativa SUNAT: Para Boletas de Venta con importe igual o mayor a S/ 700.00 es obligatorio identificar al cliente con su DNI (8 dígitos) o documento oficial.");
+            String cleanDoc = docCliente != null ? docCliente.trim() : "";
+            boolean docInvalido = cleanDoc.isBlank()
+                    || cleanDoc.matches("^(.)\\1+$")
+                    || !cleanDoc.matches("^(?:[0-9]{8}|[0-9]{11}|[A-Za-z0-9]{8,12})$");
+            if (docInvalido) {
+                throw new RuntimeException("Normativa SUNAT: Para Boletas de Venta con importe igual o mayor a S/ 700.00 es obligatorio identificar al cliente con su DNI (8 dígitos), RUC (11 dígitos) o CE válido.");
             }
         }
 
-        // 3. Generación atómica de serie y correlativo con bloqueo pesimista
+        // 3. Generación atómica de serie y correlativo usando la Bodega ya bloqueada con FOR UPDATE
         if (sunatActivo) {
-            Bodega bodegaLocked = bodegaRepository.findByIdForUpdate(idBodega).orElse(bodega);
+            Bodega bodegaLocked = bodegaLockedOpt.orElse(bodega);
             String tipo = esFactura ? "FACTURA_ELECTRONICA" : "BOLETA_ELECTRONICA";
             String serie = esFactura 
                     ? (bodegaLocked.getSerieFactura() != null ? bodegaLocked.getSerieFactura() : "F001")
@@ -330,11 +368,12 @@ public class VentaService {
                         // Deduplicación inteligente: evitar saturar base de datos y alertas si ya existe una alerta activa sin leer para este producto
                         boolean yaExiste = notificacionService.existeAlertaStockPendiente(idBodegaProd, prod.getIdProducto(), agotado);
                         if (!yaExiste) {
-                            String meta = String.format("{\"idProducto\":%d,\"nombre\":\"%s\",\"stockActual\":%s,\"stockMinimo\":%s}",
-                                    prod.getIdProducto(),
-                                    prod.getNombre() != null ? prod.getNombre().replace("\"", "\\\"") : "Producto",
-                                    stockActual,
-                                    stockMin);
+                            String meta = JSON_MAPPER.writeValueAsString(java.util.Map.of(
+                                    "idProducto", prod.getIdProducto(),
+                                    "nombre", prod.getNombre() != null ? prod.getNombre() : "Producto",
+                                    "stockActual", stockActual,
+                                    "stockMinimo", stockMin
+                            ));
                             String titulo = agotado
                                     ? "🔴 Stock Agotado: " + prod.getNombre()
                                     : "⚠️ Stock Crítico: " + prod.getNombre();
@@ -607,7 +646,7 @@ public class VentaService {
 
         // 3. Soft-delete contable: Marcar como ANULADA conservando el comprobante para auditoría
         venta.setEstado("ANULADA");
-        venta.setFechaAnulacion(OffsetDateTime.now());
+        venta.setFechaAnulacion(OffsetDateTime.now(java.time.ZoneId.of("America/Lima")));
         venta.setUsuarioAnulacion(usuarioActual);
         venta.setMotivoAnulacion(motivoLimpio);
 
@@ -665,8 +704,10 @@ public class VentaService {
             throw new RuntimeException("No se puede reenviar a SUNAT la venta #" + idVenta + " porque ha sido anulada.");
         }
 
-        if ("ACEPTADO".equalsIgnoreCase(venta.getEstadoSunat())) {
-            throw new RuntimeException("El comprobante " + (venta.getSerieCorrelativo() != null ? venta.getSerieCorrelativo() : ("#" + idVenta)) + " ya fue aceptado previamente por SUNAT.");
+        if ("ACEPTADO".equalsIgnoreCase(venta.getEstadoSunat())
+                || "ACEPTADO_BETA".equalsIgnoreCase(venta.getEstadoSunat())
+                || "ANULADA_LOCAL".equalsIgnoreCase(venta.getEstadoSunat())) {
+            throw new RuntimeException("El comprobante " + (venta.getSerieCorrelativo() != null ? venta.getSerieCorrelativo() : ("#" + idVenta)) + " ya fue procesado o aceptado previamente por SUNAT.");
         }
 
         if (!"BOLETA_ELECTRONICA".equalsIgnoreCase(venta.getTipoComprobante()) &&

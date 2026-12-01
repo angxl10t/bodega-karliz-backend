@@ -51,6 +51,12 @@ public class VentaDTO {
     @Size(max = 64, message = "La clave de idempotencia no puede exceder los 64 caracteres")
     private String idempotencyKey;
 
+    @jakarta.validation.constraints.DecimalMin(value = "0.00", message = "El descuento no puede ser negativo")
+    private BigDecimal descuentoTotal;
+
+    @Size(max = 200, message = "El motivo de descuento no puede exceder 200 caracteres")
+    private String motivoDescuento;
+
     @NotEmpty(message = "La venta debe tener al menos un producto")
     @Size(max = 100, message = "La venta no puede contener más de 100 productos diferentes")
     @Valid

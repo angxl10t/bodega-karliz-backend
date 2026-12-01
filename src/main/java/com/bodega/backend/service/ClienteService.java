@@ -144,14 +144,20 @@ public class ClienteService {
             throw new RuntimeException("El cliente se encuentra inactivo.");
         }
 
-        BigDecimal monto = dto.getMonto();
-        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+        BigDecimal montoRaw = dto.getMonto();
+        if (montoRaw == null || montoRaw.compareTo(BigDecimal.ZERO) <= 0) {
             throw new RuntimeException("El monto a abonar debe ser mayor a cero.");
         }
+        BigDecimal monto = montoRaw.setScale(2, java.math.RoundingMode.HALF_UP);
 
-        BigDecimal saldoAnterior = c.getSaldoDeudor() != null ? c.getSaldoDeudor() : BigDecimal.ZERO;
+        BigDecimal saldoAnterior = c.getSaldoDeudor() != null
+                ? c.getSaldoDeudor().setScale(2, java.math.RoundingMode.HALF_UP)
+                : BigDecimal.ZERO;
         if (saldoAnterior.compareTo(BigDecimal.ZERO) <= 0) {
             throw new RuntimeException("El cliente no tiene deuda pendiente para abonar.");
+        }
+        if (monto.compareTo(saldoAnterior) > 0) {
+            throw new IllegalArgumentException("El monto a abonar (S/ " + monto + ") supera el saldo deudor pendiente (S/ " + saldoAnterior + ").");
         }
 
         BigDecimal saldoRestante = saldoAnterior.subtract(monto);
@@ -160,7 +166,7 @@ public class ClienteService {
         }
 
         c.setSaldoDeudor(saldoRestante);
-        c.setFechaUltimoPago(OffsetDateTime.now());
+        c.setFechaUltimoPago(OffsetDateTime.now(java.time.ZoneId.of("America/Lima")));
         clienteRepository.save(c);
 
         AbonoCredito abono = new AbonoCredito();

@@ -180,4 +180,36 @@ public class GarantiaBotellaServiceTest {
 
         assertThrows(ResourceNotFoundException.class, () -> garantiaService.obtenerPorId(999L));
     }
+
+    @Test
+    void testDevolver_BotellasCompletasConMontoPendiente_MantienePendiente() {
+        when(tenantService.getCurrentBodegaId()).thenReturn(1L);
+        when(garantiaRepository.findByIdForUpdateAndBodega(10L, 1L))
+                .thenReturn(Optional.of(garantiaTest));
+        when(garantiaRepository.save(any(GarantiaBotella.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        DevolverGarantiaDTO dto = new DevolverGarantiaDTO();
+        dto.setCantidadDevolver(3);
+        dto.setMontoEntregado(new BigDecimal("4.00"));
+
+        GarantiaBotellaDTO res = garantiaService.devolver(10L, dto);
+
+        assertEquals("PENDIENTE", res.getEstado());
+        assertEquals(3, res.getBotellasDevueltas());
+        assertEquals(new BigDecimal("4.00"), res.getMontoDevuelto());
+    }
+
+    @Test
+    void testDevolver_MontoExcedeRestante_LanzaExcepcion() {
+        when(tenantService.getCurrentBodegaId()).thenReturn(1L);
+        when(garantiaRepository.findByIdForUpdateAndBodega(10L, 1L))
+                .thenReturn(Optional.of(garantiaTest));
+
+        DevolverGarantiaDTO dto = new DevolverGarantiaDTO();
+        dto.setCantidadDevolver(1);
+        dto.setMontoEntregado(new BigDecimal("10.00"));
+
+        assertThrows(IllegalArgumentException.class, () -> garantiaService.devolver(10L, dto));
+        verify(garantiaRepository, never()).save(any());
+    }
 }

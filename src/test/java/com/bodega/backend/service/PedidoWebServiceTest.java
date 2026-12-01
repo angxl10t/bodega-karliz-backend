@@ -192,7 +192,7 @@ class PedidoWebServiceTest {
     }
 
     @Test
-    void testRegistrarPedidoWebPublicoIgnoraProductoDeOtraBodega() {
+    void testRegistrarPedidoWebPublicoRechazaProductoDeOtraBodega() {
         Bodega bodegaAjena = new Bodega();
         bodegaAjena.setIdBodega(99L);
 
@@ -200,6 +200,9 @@ class PedidoWebServiceTest {
         productoAjeno.setIdProducto(777L);
         productoAjeno.setNombre("Arroz Costeño 1kg");
         productoAjeno.setBodega(bodegaAjena);
+        productoAjeno.setEstado(true);
+        productoAjeno.setStockActual(new BigDecimal("10.000"));
+        productoAjeno.setPrecioVenta(new BigDecimal("5.00"));
 
         PedidoWebCreacionDTO dto = PedidoWebCreacionDTO.builder()
                 .nombreCliente("Carlos Diaz")
@@ -217,19 +220,48 @@ class PedidoWebServiceTest {
                 .build();
 
         when(productoRepository.findAllById(anyIterable())).thenReturn(List.of(productoAjeno));
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.registrarPedidoWebPublico(bodega, dto));
+        assertTrue(ex.getMessage().contains("777"));
+        verify(pedidoWebRepository, never()).save(any(PedidoWeb.class));
+    }
+
+    @Test
+    void testRegistrarPedidoWebPublicoRecalculaPreciosServidorYAhorroMaximo() {
+        producto.setBodega(bodega);
+        producto.setEstado(true);
+        producto.setStockActual(new BigDecimal("20.000"));
+        producto.setPrecioVenta(new BigDecimal("3.50"));
+
+        PedidoWebCreacionDTO dto = PedidoWebCreacionDTO.builder()
+                .nombreCliente("Lucia Gomez")
+                .telefonoCliente("987654321")
+                .total(new BigDecimal("0.01"))
+                .ahorroPromociones(new BigDecimal("100.00"))
+                .items(List.of(
+                        PedidoWebDetalleCreacionDTO.builder()
+                                .idProducto(100L)
+                                .nombre("Inca Kola 500ml")
+                                .cantidad(new BigDecimal("2"))
+                                .precioUnitario(new BigDecimal("0.01"))
+                                .subtotal(new BigDecimal("0.02"))
+                                .build()
+                ))
+                .build();
+
+        when(productoRepository.findAllById(anyIterable())).thenReturn(List.of(producto));
         when(pedidoWebRepository.save(any(PedidoWeb.class))).thenAnswer(inv -> {
             PedidoWeb saved = inv.getArgument(0);
-            saved.setIdPedidoWeb(60L);
+            saved.setIdPedidoWeb(61L);
             return saved;
         });
 
-        service.registrarPedidoWebPublico(bodega, dto);
+        PedidoWebDTO res = service.registrarPedidoWebPublico(bodega, dto);
 
-        var captor = org.mockito.ArgumentCaptor.forClass(PedidoWeb.class);
-        verify(pedidoWebRepository).save(captor.capture());
-        PedidoWeb persisted = captor.getValue();
-        assertEquals(1, persisted.getDetalles().size());
-        assertNull(persisted.getDetalles().get(0).getProducto(),
-                "Un producto de otra bodega nunca debe asociarse como entidad del pedido web");
+        assertEquals(new BigDecimal("4.20"), res.getAhorroPromociones());
+        assertEquals(new BigDecimal("2.80"), res.getTotal());
+        assertEquals(new BigDecimal("3.50"), res.getItems().get(0).getPrecioUnitario());
+        assertEquals(new BigDecimal("7.00"), res.getItems().get(0).getSubtotal());
     }
 }

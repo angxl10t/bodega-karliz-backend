@@ -121,4 +121,21 @@ class ClienteServiceTest {
         assertTrue(ex.getMessage().contains("87654321"));
         verify(clienteRepository, never()).save(any());
     }
+
+    @Test
+    void testRegistrarAbono_ExcedeSaldoDeudor_LanzaExcepcion() {
+        when(tenantService.getCurrentBodegaId()).thenReturn(1L);
+        when(clienteRepository.findByIdForUpdateAndBodega(10L, 1L))
+                .thenReturn(Optional.of(cliente));
+
+        com.bodega.backend.dto.RegistrarAbonoDTO abonoDto = new com.bodega.backend.dto.RegistrarAbonoDTO();
+        abonoDto.setMonto(new BigDecimal("150.00"));
+        abonoDto.setMetodoPago("EFECTIVO");
+        abonoDto.setNotas("Exceso");
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> clienteService.registrarAbono(10L, abonoDto));
+        assertTrue(ex.getMessage().toLowerCase().contains("supera"));
+        verify(abonoCreditoRepository, never()).save(any());
+    }
 }

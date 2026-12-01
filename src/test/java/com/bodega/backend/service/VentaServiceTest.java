@@ -176,7 +176,6 @@ public class VentaServiceTest {
         bodega.setSerieBoleta("B001");
         bodega.setUltimoCorrelativoBoleta(15L);
 
-        when(tenantService.getCurrentBodega()).thenReturn(bodega);
         when(bodegaRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(bodega));
 
         Producto prod = new Producto();

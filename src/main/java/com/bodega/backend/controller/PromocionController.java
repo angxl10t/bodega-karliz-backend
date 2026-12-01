@@ -3,6 +3,7 @@ package com.bodega.backend.controller;
 import com.bodega.backend.dto.PromocionDTO;
 import com.bodega.backend.dto.SugerenciaComboHuesoDTO;
 import com.bodega.backend.service.PromocionService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -34,13 +35,13 @@ public class PromocionController {
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPERADMIN')")
-    public ResponseEntity<PromocionDTO> crear(@RequestBody PromocionDTO dto) {
+    public ResponseEntity<PromocionDTO> crear(@Valid @RequestBody PromocionDTO dto) {
         return ResponseEntity.ok(promocionService.crearPromocion(dto));
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPERADMIN')")
-    public ResponseEntity<PromocionDTO> actualizar(@PathVariable Long id, @RequestBody PromocionDTO dto) {
+    public ResponseEntity<PromocionDTO> actualizar(@PathVariable Long id, @Valid @RequestBody PromocionDTO dto) {
         return ResponseEntity.ok(promocionService.actualizarPromocion(id, dto));
     }
 

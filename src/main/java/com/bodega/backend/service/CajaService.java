@@ -143,22 +143,49 @@ public class CajaService {
         Bodega bodega = bodegaRepository.findById(idBodega)
                 .orElseThrow(() -> new RuntimeException("Bodega no encontrada con ID: " + idBodega));
 
-        LocalDate targetFecha = (dto.getFecha() != null) ? dto.getFecha() : LocalDate.now(ZONE_PERU);
+        LocalDate hoy = LocalDate.now(ZONE_PERU);
+        LocalDate targetFecha = (dto.getFecha() != null) ? dto.getFecha() : hoy;
 
-        FondoCaja fondo = fondoCajaRepository.findByBodega_IdBodegaAndFecha(idBodega, targetFecha)
-                .orElseGet(() -> {
-                    FondoCaja f = new FondoCaja();
-                    f.setBodega(bodega);
-                    f.setFecha(targetFecha);
-                    return f;
-                });
+        if (targetFecha.isAfter(hoy)) {
+            throw new IllegalArgumentException("No se puede registrar un fondo inicial para una fecha futura.");
+        }
 
-        fondo.setMontoInicial(dto.getMontoInicial());
+        boolean esAdmin = esUsuarioAdmin();
+        if (targetFecha.isBefore(hoy) && !esAdmin) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Solo un administrador puede modificar o registrar el fondo inicial de días anteriores."
+            );
+        }
+
+        var fondoOpt = fondoCajaRepository.findByBodega_IdBodegaAndFecha(idBodega, targetFecha);
+        if (fondoOpt.isPresent() && !esAdmin) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "El fondo inicial de hoy ya fue aperturado. Solo un administrador puede modificarlo."
+            );
+        }
+
+        FondoCaja fondo = fondoOpt.orElseGet(() -> {
+            FondoCaja f = new FondoCaja();
+            f.setBodega(bodega);
+            f.setFecha(targetFecha);
+            return f;
+        });
+
+        fondo.setMontoInicial(dto.getMontoInicial().setScale(2, java.math.RoundingMode.HALF_UP));
         fondo.setUsuarioRegistro(getUsuarioActual());
-        fondo.setFechaRegistro(OffsetDateTime.now(ZONE_PERU));
+        if (fondo.getFechaRegistro() == null) {
+            fondo.setFechaRegistro(OffsetDateTime.now(ZONE_PERU));
+        }
 
         FondoCaja guardado = fondoCajaRepository.save(fondo);
         return mapToFondoDTO(guardado);
+    }
+
+    private boolean esUsuarioAdmin() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || auth.getAuthorities() == null) return false;
+        return auth.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()) || "ROLE_SUPERADMIN".equals(a.getAuthority()));
     }
 
     @Transactional(readOnly = true)
