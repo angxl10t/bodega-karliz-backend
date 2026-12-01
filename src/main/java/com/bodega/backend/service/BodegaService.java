@@ -1491,12 +1491,20 @@ public class BodegaService {
         Map<String, Object> resp = new LinkedHashMap<>();
         resp.put("totalBodegas", totalBodegas);
         resp.put("bodegasActivas", activas);
+        resp.put("activas", activas);
         resp.put("bodegasPro", proCount);
+        resp.put("proCount", proCount);
         resp.put("bodegasCorporativo", corporativoCount);
+        resp.put("corporativoCount", corporativoCount);
         resp.put("bodegasBasico", basicoCount);
+        resp.put("basicoCount", basicoCount);
+        resp.put("mrrPro", mrrPro);
+        resp.put("mrrCorp", mrrCorp);
         resp.put("mrrTotal", mrrTotal);
         resp.put("bodegasPorVencer", porVencer);
+        resp.put("porVencer", porVencer);
         resp.put("bodegasVencidas", vencidas);
+        resp.put("vencidas", vencidas);
         return resp;
     }
 
@@ -1648,15 +1656,21 @@ public class BodegaService {
 
         metricas.put("totalPagos", totalPagos);
 
-
-
         metricas.put("totalRecaudado", totalRecaudado);
 
-
-
-
-
-
+        Runtime runtime = Runtime.getRuntime();
+        long maxMemMb = runtime.maxMemory() / (1024 * 1024);
+        long totalMemMb = runtime.totalMemory() / (1024 * 1024);
+        long freeMemMb = runtime.freeMemory() / (1024 * 1024);
+        long usedMemMb = Math.max(0, totalMemMb - freeMemMb);
+        long uptimeSeconds = java.lang.management.ManagementFactory.getRuntimeMXBean().getUptime() / 1000;
+        java.util.Map<String, Object> jvmStats = new java.util.HashMap<>();
+        jvmStats.put("used_memory_mb", usedMemMb);
+        jvmStats.put("total_memory_mb", totalMemMb);
+        jvmStats.put("max_memory_mb", maxMemMb);
+        jvmStats.put("uptime_seconds", uptimeSeconds);
+        jvmStats.put("active_threads", Thread.activeCount());
+        metricas.put("jvm", jvmStats);
 
         return metricas;
 

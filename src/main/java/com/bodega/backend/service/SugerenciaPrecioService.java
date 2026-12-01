@@ -119,12 +119,17 @@ public class SugerenciaPrecioService {
                 ? (double) aceptadas / (aceptadas + rechazadas) * 100.0
                 : 0.0;
 
+        double tasaRounded = Math.round(tasaAceptacion * 10.0) / 10.0;
         Map<String, Object> stats = new LinkedHashMap<>();
         stats.put("totalSugerencias", total);
         stats.put("totalPendientes", pendientes);
+        stats.put("pendientes", pendientes);
         stats.put("totalAceptadas", aceptadas);
+        stats.put("aceptadas", aceptadas);
         stats.put("totalRechazadas", rechazadas);
-        stats.put("tasaAceptacion", Math.round(tasaAceptacion * 10.0) / 10.0);
+        stats.put("rechazadas", rechazadas);
+        stats.put("tasaAceptacion", tasaRounded);
+        stats.put("tasaAceptacionPorcentaje", tasaRounded);
         return stats;
     }
 

@@ -226,9 +226,13 @@ class SugerenciaPrecioServiceTest {
 
         assertEquals(10L, stats.get("totalSugerencias"));
         assertEquals(3L, stats.get("totalPendientes"));
+        assertEquals(3L, stats.get("pendientes"));
         assertEquals(5L, stats.get("totalAceptadas"));
+        assertEquals(5L, stats.get("aceptadas"));
         assertEquals(2L, stats.get("totalRechazadas"));
+        assertEquals(2L, stats.get("rechazadas"));
         // 5 / (5 + 2) * 100 = 71.4%
         assertEquals(71.4, (Double) stats.get("tasaAceptacion"), 0.1);
+        assertEquals(71.4, (Double) stats.get("tasaAceptacionPorcentaje"), 0.1);
     }
 }

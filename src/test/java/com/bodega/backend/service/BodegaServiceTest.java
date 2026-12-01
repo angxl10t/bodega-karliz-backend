@@ -1255,6 +1255,44 @@ public class BodegaServiceTest {
         verify(pagoSuscripcionRepository, never()).save(any());
         verify(bodegaRepository, never()).save(any());
     }
+
+    @Test
+    void testMonitorFinancieroYMetricasSistema_IncluyeAliasYTelemetriaJvm() {
+        Bodega b1 = new Bodega();
+        b1.setIdBodega(1L);
+        b1.setNombreComercial("Tienda Pro");
+        b1.setPlan("PRO");
+        b1.setEstado(true);
+
+        Bodega b2 = new Bodega();
+        b2.setIdBodega(2L);
+        b2.setNombreComercial("Tienda Basica");
+        b2.setPlan("BASICO");
+        b2.setEstado(true);
+
+        when(bodegaRepository.findAll()).thenReturn(List.of(b1, b2));
+        when(bodegaRepository.count()).thenReturn(2L);
+        when(bodegaRepository.countByEstadoTrue()).thenReturn(2L);
+        when(bodegaRepository.countByPlanIgnoreCase("PRO")).thenReturn(1L);
+
+        java.util.Map<String, Object> finanzas = bodegaService.obtenerMonitorFinancieroSaaS();
+        assertEquals(2L, finanzas.get("activas"));
+        assertEquals(2L, finanzas.get("bodegasActivas"));
+        assertEquals(1L, finanzas.get("proCount"));
+        assertEquals(1L, finanzas.get("basicoCount"));
+        assertEquals(0, new BigDecimal("49.90").compareTo((BigDecimal) finanzas.get("mrrPro")));
+        assertEquals(0, new BigDecimal("49.90").compareTo((BigDecimal) finanzas.get("mrrTotal")));
+        assertNotNull(finanzas.get("porVencer"));
+        assertNotNull(finanzas.get("vencidas"));
+
+        java.util.Map<String, Object> metricas = bodegaService.obtenerMetricasSistema();
+        assertTrue(metricas.get("jvm") instanceof java.util.Map);
+        @SuppressWarnings("unchecked")
+        java.util.Map<String, Object> jvm = (java.util.Map<String, Object>) metricas.get("jvm");
+        assertTrue(jvm.containsKey("used_memory_mb"));
+        assertTrue(jvm.containsKey("uptime_seconds"));
+        assertTrue(jvm.containsKey("active_threads"));
+    }
 }
 
 
