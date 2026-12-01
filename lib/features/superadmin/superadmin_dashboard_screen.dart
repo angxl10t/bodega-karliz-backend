@@ -1614,6 +1614,7 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen>
     if (confirmar == true) {
       await _authService.logout();
       if (mounted) {
+        ScaffoldMessenger.of(context).clearSnackBars();
         context.go('/login');
       }
     }
@@ -3656,7 +3657,10 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen>
   // ===========================================================================
 
   Widget _buildTabInfraestructura(bool isDark) {
-    final jvm = _healthInfo['jvm'] as Map<String, dynamic>? ?? {};
+    final jvmRaw = _healthInfo['jvm'] ?? _metricasSistema['jvm'];
+    final jvm = jvmRaw is Map
+        ? Map<String, dynamic>.from(jvmRaw)
+        : <String, dynamic>{};
     final usedMem = jvm['used_memory_mb'] ?? 0;
     final totalMem = jvm['total_memory_mb'] ?? 0;
     final maxMem = jvm['max_memory_mb'] ?? 0;
@@ -5984,24 +5988,52 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen>
   // ===========================================================================
 
   Widget _buildTabFinanzasSaaS(bool isDark) {
-    final mrrTotal = (_finanzasSaaS['mrrTotal'] != null)
-        ? _finanzasSaaS['mrrTotal'].toString()
-        : '0.00';
-    final mrrPro = (_finanzasSaaS['mrrPro'] != null)
-        ? _finanzasSaaS['mrrPro'].toString()
-        : '0.00';
-    final mrrCorp = (_finanzasSaaS['mrrCorp'] != null)
-        ? _finanzasSaaS['mrrCorp'].toString()
-        : '0.00';
+    int parseCount(dynamic v) =>
+        v is num ? v.toInt() : (int.tryParse(v?.toString() ?? '') ?? 0);
+    double parseMoney(dynamic v) =>
+        v is num ? v.toDouble() : (double.tryParse(v?.toString() ?? '') ?? 0.0);
 
-    final totalBodegas = _finanzasSaaS['totalBodegas']?.toString() ?? '0';
-    final activas = _finanzasSaaS['activas']?.toString() ?? '0';
-    final proCount = _finanzasSaaS['proCount']?.toString() ?? '0';
-    final corpCount = _finanzasSaaS['corporativoCount']?.toString() ?? '0';
-    final basicoCount = _finanzasSaaS['basicoCount']?.toString() ?? '0';
+    final totalBodegas = (_finanzasSaaS['totalBodegas'] ?? '0').toString();
+    final activasInt = parseCount(
+      _finanzasSaaS['activas'] ?? _finanzasSaaS['bodegasActivas'],
+    );
+    final proInt = parseCount(
+      _finanzasSaaS['proCount'] ?? _finanzasSaaS['bodegasPro'],
+    );
+    final corpInt = parseCount(
+      _finanzasSaaS['corporativoCount'] ?? _finanzasSaaS['bodegasCorporativo'],
+    );
+    final basicoInt = parseCount(
+      _finanzasSaaS['basicoCount'] ?? _finanzasSaaS['bodegasBasico'],
+    );
 
-    final porVencer = (_finanzasSaaS['porVencer'] as List<dynamic>?) ?? [];
-    final vencidas = (_finanzasSaaS['vencidas'] as List<dynamic>?) ?? [];
+    final double mrrProNum = _finanzasSaaS['mrrPro'] != null
+        ? parseMoney(_finanzasSaaS['mrrPro'])
+        : (proInt * 49.90);
+    final double mrrCorpNum = _finanzasSaaS['mrrCorp'] != null
+        ? parseMoney(_finanzasSaaS['mrrCorp'])
+        : (corpInt * 149.00);
+    final double mrrTotalNum = _finanzasSaaS['mrrTotal'] != null
+        ? parseMoney(_finanzasSaaS['mrrTotal'])
+        : (mrrProNum + mrrCorpNum);
+
+    final mrrTotal = mrrTotalNum.toStringAsFixed(2);
+    final mrrPro = mrrProNum.toStringAsFixed(2);
+    final mrrCorp = mrrCorpNum.toStringAsFixed(2);
+
+    final activas = activasInt.toString();
+    final proCount = proInt.toString();
+    final corpCount = corpInt.toString();
+    final basicoCount = basicoInt.toString();
+
+    final porVencer =
+        (_finanzasSaaS['porVencer'] ?? _finanzasSaaS['bodegasPorVencer'])
+            as List<dynamic>? ??
+        [];
+    final vencidas =
+        (_finanzasSaaS['vencidas'] ?? _finanzasSaaS['bodegasVencidas'])
+            as List<dynamic>? ??
+        [];
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -6405,13 +6437,24 @@ class _SuperAdminDashboardScreenState extends State<SuperAdminDashboardScreen>
     final total =
         _estadisticasSugerencias['totalSugerencias']?.toString() ?? '0';
     final pendientes =
-        _estadisticasSugerencias['pendientes']?.toString() ?? '0';
-    final aceptadas = _estadisticasSugerencias['aceptadas']?.toString() ?? '0';
+        (_estadisticasSugerencias['pendientes'] ??
+                _estadisticasSugerencias['totalPendientes'])
+            ?.toString() ??
+        '0';
+    final aceptadas =
+        (_estadisticasSugerencias['aceptadas'] ??
+                _estadisticasSugerencias['totalAceptadas'])
+            ?.toString() ??
+        '0';
     final rechazadas =
-        _estadisticasSugerencias['rechazadas']?.toString() ?? '0';
-    final tasa = _estadisticasSugerencias['tasaAceptacionPorcentaje'] != null
-        ? '${_estadisticasSugerencias['tasaAceptacionPorcentaje']}%'
-        : '0%';
+        (_estadisticasSugerencias['rechazadas'] ??
+                _estadisticasSugerencias['totalRechazadas'])
+            ?.toString() ??
+        '0';
+    final tasaVal =
+        _estadisticasSugerencias['tasaAceptacionPorcentaje'] ??
+        _estadisticasSugerencias['tasaAceptacion'];
+    final tasa = tasaVal != null ? '$tasaVal%' : '0%';
 
     final filtradas = _sugerenciasSuperadmin.where((s) {
       if (_filtroEstadoSugerenciaSuperadmin != 'TODOS') {

@@ -260,8 +260,12 @@ class _HomeScreenState extends State<HomeScreen> {
       },
       onLogout: () async {
         _inactivityTimer?.cancel();
+        InAppNotificationBanner.dismiss();
         await AuthService().logout();
-        if (mounted) context.go('/login');
+        if (mounted) {
+          ScaffoldMessenger.of(context).clearSnackBars();
+          context.go('/login');
+        }
       },
     );
   }
@@ -1836,8 +1840,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (confirmar == true) {
       _inactivityTimer?.cancel();
+      InAppNotificationBanner.dismiss();
       await AuthService().logout();
       if (mounted) {
+        ScaffoldMessenger.of(context).clearSnackBars();
         context.go('/login');
       }
     }
@@ -4054,7 +4060,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           const SizedBox(height: 4),
           Text(
-            _railCollapsed ? 'v1.0.23' : 'CajaYa POS • v1.0.23',
+            _railCollapsed ? 'v2.4.0' : 'CajaYa POS • v2.4.0',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 9.5,
               fontWeight: FontWeight.w500,

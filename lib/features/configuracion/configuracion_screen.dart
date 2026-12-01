@@ -3432,6 +3432,15 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
           );
   }
 
+  String _formatearFechaPlan(String raw) {
+    final dt = DateTime.tryParse(raw.trim());
+    if (dt == null) return raw;
+    final local = dt.toLocal();
+    final d = local.day.toString().padLeft(2, '0');
+    final m = local.month.toString().padLeft(2, '0');
+    return '$d/$m/${local.year}';
+  }
+
   // --- TAB 5: PLAN & FACTURACIÓN ---
   Widget _buildTabPlan(bool isDark, Color primaryColor, bool isDesktop) {
     final isPro =
@@ -3498,7 +3507,7 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
                     ),
                     Text(
                       _bodegaInfo?.fechaVencimientoPlan != null
-                          ? 'Vigente hasta el ${_bodegaInfo!.fechaVencimientoPlan}'
+                          ? 'Vigente hasta el ${_formatearFechaPlan(_bodegaInfo!.fechaVencimientoPlan!)}'
                           : 'Suscripción mensual activa con renovación por Yape',
                       style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,

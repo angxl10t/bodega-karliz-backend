@@ -214,6 +214,12 @@ class NotificacionService {
         await SecureStorageService.clearAuth();
         ApiClient.onSessionExpired?.call();
         return;
+      } else if (response.statusCode == 404 || response.statusCode == 410) {
+        // Endpoint SSE aún no disponible en el servidor: detener bucle de reconexión sin cerrar sesión
+        isConnectedNotifier.value = false;
+        _isActive = false;
+        _connectionEpoch++;
+        return;
       } else {
         isConnectedNotifier.value = false;
       }

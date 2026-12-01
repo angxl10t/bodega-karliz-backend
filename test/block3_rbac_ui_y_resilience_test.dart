@@ -15,6 +15,7 @@ import 'package:bodega_mobile/core/offline/offline_sync_manager.dart';
 import 'package:bodega_mobile/core/permisos_cajero_service.dart';
 import 'package:bodega_mobile/core/theme_provider.dart';
 import 'package:bodega_mobile/features/dashboard/dashboard_screen.dart';
+import 'package:bodega_mobile/features/configuracion/configuracion_screen.dart';
 import 'package:bodega_mobile/features/fiscal/monitor_nuevo_rus_modal.dart';
 import 'package:bodega_mobile/features/home/bodega_service.dart';
 import 'package:bodega_mobile/features/home/home_screen.dart';
@@ -183,6 +184,47 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(find.text('Frente Fiscal & Tributario'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'ConfiguracionScreen Tab Plan formatea fechaVencimientoPlan ISO como dd/MM/yyyy',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        FlutterSecureStorage.setMockInitialValues({
+          'jwt_token': 'admin_token',
+          'user_rol': 'ADMIN',
+          'id_bodega': '1',
+          'plan_bodega': 'PRO',
+        });
+        SharedPreferences.setMockInitialValues({'id_bodega': '1'});
+        BodegaService.setMockMiBodega(
+          BodegaInfo(
+            idBodega: 1,
+            nombreComercial: 'Bodega KARLIZ',
+            colorPrimario: '#2563EB',
+            plan: 'PRO',
+            estado: true,
+            fechaVencimientoPlan: '2026-12-12T10:56:37.208292-05:00',
+          ),
+        );
+        addTearDown(BodegaService.clearCache);
+
+        await tester.pumpWidget(
+          ChangeNotifierProvider<ThemeProvider>(
+            create: (_) => ThemeProvider(),
+            child: const MaterialApp(
+              home: ConfiguracionScreen(tabInicial: ConfiguracionTab.plan),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Vigente hasta el 12/12/2026'), findsOneWidget);
       },
     );
   });
