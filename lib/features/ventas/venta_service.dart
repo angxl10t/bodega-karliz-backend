@@ -10,8 +10,14 @@ class RegistroVentaResult {
   final bool success;
   final String? errorMessage;
   final VentaRegistro? venta;
+  final bool isNetworkError;
 
-  RegistroVentaResult({required this.success, this.errorMessage, this.venta});
+  RegistroVentaResult({
+    required this.success,
+    this.errorMessage,
+    this.venta,
+    this.isNetworkError = false,
+  });
 }
 
 class VentaService {
@@ -44,11 +50,17 @@ class VentaService {
         response,
         'Error al procesar la venta en el servidor',
       );
-      return RegistroVentaResult(success: false, errorMessage: errorMsg);
+      return RegistroVentaResult(
+        success: false,
+        errorMessage: errorMsg,
+        isNetworkError:
+            response.statusCode >= 502 && response.statusCode <= 504,
+      );
     } catch (e) {
       return RegistroVentaResult(
         success: false,
         errorMessage: 'Error de conexión con el servidor. Verifica tu conexión a internet.',
+        isNetworkError: true,
       );
     }
   }

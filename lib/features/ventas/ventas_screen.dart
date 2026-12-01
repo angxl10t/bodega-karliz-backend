@@ -6513,23 +6513,6 @@ class _VentasScreenState extends State<VentasScreen>
     });
   }
 
-  bool _esErrorDeRed(String? error) {
-    if (error == null) return false;
-    final e = error.toLowerCase();
-    return e.contains('conexión') ||
-        e.contains('conexion') ||
-        e.contains('internet') ||
-        e.contains('servidor') ||
-        e.contains('timeout') ||
-        e.contains('socket') ||
-        e.contains('failed host lookup') ||
-        e.contains('network') ||
-        e.contains('clientexception') ||
-        e.contains('502') ||
-        e.contains('503') ||
-        e.contains('504');
-  }
-
   Future<RegistroVentaResult> _firmarVentaOffline(
     VentaEnvio envio,
     String uuid,
@@ -6985,6 +6968,9 @@ class _VentasScreenState extends State<VentasScreen>
       }
     }
 
+    final double totalDescuentoAplicado =
+        _totalDescuentoPromociones + _descuentoManualCarrito;
+
     final venta = VentaEnvio(
       idCliente: _metodoPago == 'Crédito'
           ? _clienteSeleccionado?.idCliente
@@ -6997,10 +6983,20 @@ class _VentasScreenState extends State<VentasScreen>
       montoRecibido: _metodoPago == 'Efectivo'
           ? (_montoRecibido > 0 ? _montoRecibido : _totalVenta)
           : null,
+      descuentoTotal: totalDescuentoAplicado > 0
+          ? totalDescuentoAplicado
+          : null,
+      motivoDescuento: totalDescuentoAplicado > 0
+          ? (_descuentoManualCarrito > 0
+                ? 'Descuento POS / Promociones'
+                : 'Promociones activas')
+          : null,
       detalles: _carrito.map((item) {
         return VentaDetalleEnvio(
           idProducto: item.producto.idProducto!,
           cantidad: item.cantidad,
+          variante: item.variante,
+          notas: item.notas,
         );
       }).toList(),
     );
@@ -7014,8 +7010,8 @@ class _VentasScreenState extends State<VentasScreen>
       result = await _firmarVentaOffline(venta, idempotencyKey);
     } else {
       result = await _ventaService.registrarVentaCompleta(venta);
-      // Fallback resiliente automático: si falla la red, guardar localmente
-      if (!result.success && _esErrorDeRed(result.errorMessage)) {
+      // Fallback resiliente automático: solo si ocurre fallo real de red/transporte (no rechazos HTTP de negocio)
+      if (!result.success && result.isNetworkError) {
         esOffline = true;
         result = await _firmarVentaOffline(venta, idempotencyKey);
       }
@@ -7029,7 +7025,10 @@ class _VentasScreenState extends State<VentasScreen>
         final pagadoCon = _montoRecibido > 0 ? _montoRecibido : totalCobrado;
         final itemsVendidos = List<CartItem>.from(_carrito);
         final clienteFiado = _clienteSeleccionado;
-        final ahorroPromos = _totalDescuentoPromociones;
+        final ahorroPromos = totalDescuentoAplicado;
+        final String clienteNombreSnapshot = finalNomCliente;
+        final String? clienteDocSnapshot = finalDocCliente;
+        final String tipoComprobanteSnapshot = _tipoComprobante;
 
         _vaciarCarrito();
 
@@ -7068,6 +7067,9 @@ class _VentasScreenState extends State<VentasScreen>
             vuelto: cambio,
             ventaGenerada: result.venta,
             descuento: ahorroPromos,
+            clienteNombre: clienteNombreSnapshot,
+            clienteDocumento: clienteDocSnapshot,
+            tipoComprobante: tipoComprobanteSnapshot,
             silencioso: true,
           );
         }
@@ -7081,6 +7083,9 @@ class _VentasScreenState extends State<VentasScreen>
           ventaGenerada: result.venta,
           clienteCredito: clienteFiado,
           descuento: ahorroPromos,
+          clienteNombre: clienteNombreSnapshot,
+          clienteDocumento: clienteDocSnapshot,
+          tipoComprobante: tipoComprobanteSnapshot,
         );
       } else {
         KarlizSoundService.instance.playErrorBeep();
@@ -7125,6 +7130,9 @@ class _VentasScreenState extends State<VentasScreen>
     VentaRegistro? ventaGenerada,
     Cliente? clienteCredito,
     double? descuento,
+    String? clienteNombre,
+    String? clienteDocumento,
+    String? tipoComprobante,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bool esCredito = metodo == 'Crédito' || clienteCredito != null;
@@ -7638,6 +7646,9 @@ class _VentasScreenState extends State<VentasScreen>
                     metodo: metodo,
                     ventaGenerada: ventaGenerada,
                     clienteCredito: clienteCredito,
+                    clienteNombre: clienteNombre,
+                    clienteDocumento: clienteDocumento,
+                    tipoComprobante: tipoComprobante,
                   );
                 },
               ),
@@ -7676,6 +7687,9 @@ class _VentasScreenState extends State<VentasScreen>
                           vuelto: vuelto,
                           ventaGenerada: ventaGenerada,
                           descuento: descuento,
+                          clienteNombre: clienteNombre,
+                          clienteDocumento: clienteDocumento,
+                          tipoComprobante: tipoComprobante,
                         );
                       },
                     ),
@@ -7707,6 +7721,9 @@ class _VentasScreenState extends State<VentasScreen>
                       vuelto: vuelto,
                       ventaGenerada: ventaGenerada,
                       descuento: descuento,
+                      clienteNombre: clienteNombre,
+                      clienteDocumento: clienteDocumento,
+                      tipoComprobante: tipoComprobante,
                     );
                   },
                 ),
@@ -7748,9 +7765,25 @@ class _VentasScreenState extends State<VentasScreen>
     required double vuelto,
     VentaRegistro? ventaGenerada,
     double? descuento,
+    String? clienteNombre,
+    String? clienteDocumento,
+    String? tipoComprobante,
     bool silencioso = false,
   }) async {
     final cfg = ConfiguracionTicketService.actual;
+    final String finalNomTicket =
+        (clienteNombre != null && clienteNombre.trim().isNotEmpty)
+        ? clienteNombre.trim()
+        : ((!_identificarCliente ||
+                  _clienteNombreController.text.trim().isEmpty)
+              ? 'Público General'
+              : _clienteNombreController.text.trim());
+    final String? finalDocTicket =
+        (clienteDocumento != null && clienteDocumento.trim().isNotEmpty)
+        ? clienteDocumento.trim()
+        : ((!_identificarCliente || _clienteDocController.text.trim().isEmpty)
+              ? null
+              : _clienteDocController.text.trim());
     final ticketItems = items.map((it) {
       final nombreConVariante = it.variante != null
           ? '${it.producto.nombre} (${it.variante})'
@@ -7767,14 +7800,8 @@ class _VentasScreenState extends State<VentasScreen>
 
     final escPosBytes = ThermalTicketService.generateEscPosBytes(
       ticketId: ventaGenerada?.idVenta,
-      clienteNombre:
-          (!_identificarCliente || _clienteNombreController.text.trim().isEmpty)
-          ? 'Público General'
-          : _clienteNombreController.text.trim(),
-      clienteDocumento:
-          (!_identificarCliente || _clienteDocController.text.trim().isEmpty)
-          ? null
-          : _clienteDocController.text.trim(),
+      clienteNombre: finalNomTicket,
+      clienteDocumento: finalDocTicket,
       metodoPago: metodo,
       items: ticketItems,
       total: total,
@@ -7786,7 +7813,8 @@ class _VentasScreenState extends State<VentasScreen>
       direccion: _direccionBodega,
       telefono: _telefonoBodega,
       lemaComercial: _lemaBodega,
-      tipoComprobante: ventaGenerada?.tipoComprobante ?? _tipoComprobante,
+      tipoComprobante:
+          ventaGenerada?.tipoComprobante ?? tipoComprobante ?? _tipoComprobante,
       serieCorrelativo: ventaGenerada?.serieCorrelativo,
       estadoSunat: ventaGenerada?.estadoSunat,
       sunatHash: ventaGenerada?.sunatHash,
@@ -7798,14 +7826,8 @@ class _VentasScreenState extends State<VentasScreen>
 
     final receiptText = ThermalTicketService.generateReceiptText(
       ticketId: ventaGenerada?.idVenta,
-      clienteNombre:
-          (!_identificarCliente || _clienteNombreController.text.trim().isEmpty)
-          ? 'Público General'
-          : _clienteNombreController.text.trim(),
-      clienteDocumento:
-          (!_identificarCliente || _clienteDocController.text.trim().isEmpty)
-          ? null
-          : _clienteDocController.text.trim(),
+      clienteNombre: finalNomTicket,
+      clienteDocumento: finalDocTicket,
       metodoPago: metodo,
       items: ticketItems,
       total: total,
@@ -7818,7 +7840,8 @@ class _VentasScreenState extends State<VentasScreen>
       direccion: _direccionBodega,
       telefono: _telefonoBodega,
       lemaComercial: _lemaBodega,
-      tipoComprobante: ventaGenerada?.tipoComprobante ?? _tipoComprobante,
+      tipoComprobante:
+          ventaGenerada?.tipoComprobante ?? tipoComprobante ?? _tipoComprobante,
       serieCorrelativo: ventaGenerada?.serieCorrelativo,
       estadoSunat: ventaGenerada?.estadoSunat,
       sunatHash: ventaGenerada?.sunatHash,
@@ -7853,7 +7876,23 @@ class _VentasScreenState extends State<VentasScreen>
     required double vuelto,
     VentaRegistro? ventaGenerada,
     double? descuento,
+    String? clienteNombre,
+    String? clienteDocumento,
+    String? tipoComprobante,
   }) {
+    final String finalNomTicket =
+        (clienteNombre != null && clienteNombre.trim().isNotEmpty)
+        ? clienteNombre.trim()
+        : ((!_identificarCliente ||
+                  _clienteNombreController.text.trim().isEmpty)
+              ? 'Público General'
+              : _clienteNombreController.text.trim());
+    final String? finalDocTicket =
+        (clienteDocumento != null && clienteDocumento.trim().isNotEmpty)
+        ? clienteDocumento.trim()
+        : ((!_identificarCliente || _clienteDocController.text.trim().isEmpty)
+              ? null
+              : _clienteDocController.text.trim());
     final ticketItems = items.map((it) {
       final nombreConVariante = it.variante != null
           ? '${it.producto.nombre} (${it.variante})'
@@ -7875,17 +7914,13 @@ class _VentasScreenState extends State<VentasScreen>
       metodo: metodo,
       pagadoCon: pagadoCon > 0 ? pagadoCon : null,
       vuelto: vuelto > 0 ? vuelto : null,
-      descuento: descuento ?? _totalDescuentoPromociones,
+      descuento:
+          descuento ?? (_totalDescuentoPromociones + _descuentoManualCarrito),
       ticketId: ventaGenerada?.idVenta,
-      clienteNombre:
-          (!_identificarCliente || _clienteNombreController.text.trim().isEmpty)
-          ? 'Público General'
-          : _clienteNombreController.text.trim(),
-      clienteDocumento:
-          (!_identificarCliente || _clienteDocController.text.trim().isEmpty)
-          ? null
-          : _clienteDocController.text.trim(),
-      tipoComprobante: ventaGenerada?.tipoComprobante ?? _tipoComprobante,
+      clienteNombre: finalNomTicket,
+      clienteDocumento: finalDocTicket,
+      tipoComprobante:
+          ventaGenerada?.tipoComprobante ?? tipoComprobante ?? _tipoComprobante,
       serieCorrelativo: ventaGenerada?.serieCorrelativo,
       estadoSunat: ventaGenerada?.estadoSunat,
       sunatHash: ventaGenerada?.sunatHash,
@@ -13292,15 +13327,21 @@ class _VentasScreenState extends State<VentasScreen>
     required String metodo,
     VentaRegistro? ventaGenerada,
     Cliente? clienteCredito,
+    String? clienteNombre,
+    String? clienteDocumento,
+    String? tipoComprobante,
   }) async {
-    final doc =
-        (_identificarCliente && _clienteDocController.text.trim().isNotEmpty)
-        ? _clienteDocController.text.trim()
-        : (clienteCredito?.documento ?? '');
-    final nom =
-        (_identificarCliente && _clienteNombreController.text.trim().isNotEmpty)
-        ? _clienteNombreController.text.trim()
-        : (clienteCredito?.nombreCompleto ?? 'Público General');
+    final doc = (clienteDocumento != null && clienteDocumento.trim().isNotEmpty)
+        ? clienteDocumento.trim()
+        : ((_identificarCliente && _clienteDocController.text.trim().isNotEmpty)
+              ? _clienteDocController.text.trim()
+              : (clienteCredito?.documento ?? ''));
+    final nom = (clienteNombre != null && clienteNombre.trim().isNotEmpty)
+        ? clienteNombre.trim()
+        : ((_identificarCliente &&
+                  _clienteNombreController.text.trim().isNotEmpty)
+              ? _clienteNombreController.text.trim()
+              : (clienteCredito?.nombreCompleto ?? 'Público General'));
 
     String numTelf = '';
     if (clienteCredito?.telefono != null &&
@@ -13315,10 +13356,11 @@ class _VentasScreenState extends State<VentasScreen>
       numTelf = '51$doc';
     }
 
+    final effTipo = tipoComprobante ?? _tipoComprobante;
     final comprobanteStr =
         ventaGenerada != null && ventaGenerada.etiquetaComprobante.isNotEmpty
         ? ventaGenerada.etiquetaComprobante
-        : (_tipoComprobante == 'BOLETA_ELECTRONICA'
+        : (effTipo == 'BOLETA_ELECTRONICA'
               ? 'Boleta de Venta'
               : 'Ticket de Venta');
 

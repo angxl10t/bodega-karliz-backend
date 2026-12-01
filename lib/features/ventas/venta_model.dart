@@ -3,12 +3,21 @@ import '../productos/producto_model.dart';
 class VentaDetalleEnvio {
   final int idProducto;
   final double cantidad;
+  final String? variante;
+  final String? notas;
 
-  VentaDetalleEnvio({required this.idProducto, required this.cantidad});
+  VentaDetalleEnvio({
+    required this.idProducto,
+    required this.cantidad,
+    this.variante,
+    this.notas,
+  });
 
   Map<String, dynamic> toJson() => {
     'idProducto': idProducto,
     'cantidad': cantidad,
+    if (variante != null && variante!.isNotEmpty) 'variante': variante,
+    if (notas != null && notas!.isNotEmpty) 'notas': notas,
   };
 }
 
@@ -21,6 +30,8 @@ class VentaEnvio {
   final String? tipoComprobante;
   final String? idempotencyKey;
   final double? montoRecibido;
+  final double? descuentoTotal;
+  final String? motivoDescuento;
 
   VentaEnvio({
     this.idCliente,
@@ -31,6 +42,8 @@ class VentaEnvio {
     this.tipoComprobante,
     this.idempotencyKey,
     this.montoRecibido,
+    this.descuentoTotal,
+    this.motivoDescuento,
   });
 
   Map<String, dynamic> toJson() => {
@@ -42,6 +55,10 @@ class VentaEnvio {
     if (tipoComprobante != null) 'tipoComprobante': tipoComprobante,
     if (idempotencyKey != null) 'idempotencyKey': idempotencyKey,
     if (montoRecibido != null) 'montoRecibido': montoRecibido,
+    if (descuentoTotal != null && descuentoTotal! > 0)
+      'descuentoTotal': double.parse(descuentoTotal!.toStringAsFixed(2)),
+    if (motivoDescuento != null && motivoDescuento!.isNotEmpty)
+      'motivoDescuento': motivoDescuento,
   };
 }
 
