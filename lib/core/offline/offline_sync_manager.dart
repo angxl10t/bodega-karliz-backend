@@ -45,7 +45,8 @@ class OfflineSyncManager {
   static const String _keyForceOffline = 'cajaya_pos_force_offline_mode';
 
   final List<OfflineVenta> _queue = [];
-  bool _isInitialized = false;
+  Future<void>? _initFuture;
+  int _sessionEpoch = 0;
   bool _isSyncing = false;
   bool _forceOffline = false;
   Timer? _autoSyncTimer;
@@ -83,12 +84,27 @@ class OfflineSyncManager {
     }
   }
 
-  /// Inicializa el SyncManager y carga la cola persistente desde disco
+  /// Inicializa el SyncManager y carga la cola persistente desde disco evitando carreras concurrentes
   Future<void> init() async {
-    if (_isInitialized) return;
-    _isInitialized = true;
-    await _loadQueue();
-    startAutoSync();
+    if (_initFuture != null) {
+      return _initFuture;
+    }
+    final epoch = _sessionEpoch;
+    final future = () async {
+      await _loadQueue(expectedEpoch: epoch);
+      if (_sessionEpoch == epoch) {
+        startAutoSync();
+      }
+    }();
+    _initFuture = future;
+    try {
+      await future;
+    } catch (_) {
+      if (_sessionEpoch == epoch && _initFuture == future) {
+        _initFuture = null;
+      }
+      rethrow;
+    }
   }
 
   Future<String> _getTenantId() async {
@@ -97,10 +113,13 @@ class OfflineSyncManager {
   }
 
   /// Carga las ventas pendientes guardadas localmente
-  Future<void> _loadQueue() async {
+  Future<void> _loadQueue({int? expectedEpoch}) async {
+    final epoch = expectedEpoch ?? _sessionEpoch;
     try {
       final tenant = await _getTenantId();
       final prefs = await SharedPreferences.getInstance();
+      if (_sessionEpoch != epoch) return;
+
       _forceOffline = prefs.getBool(_keyForceOffline) ?? false;
       forceOfflineNotifier.value = _forceOffline;
       if (_forceOffline) {
@@ -108,11 +127,11 @@ class OfflineSyncManager {
       }
       final key = '$_keyPrefixQueue$tenant';
 
+      _queue.clear();
       if (prefs.containsKey(key)) {
         final jsonString = prefs.getString(key);
         if (jsonString != null && jsonString.isNotEmpty) {
           final List<dynamic> list = jsonDecode(jsonString);
-          _queue.clear();
           for (final item in list) {
             try {
               _queue.add(OfflineVenta.fromJson(item as Map<String, dynamic>));
@@ -134,12 +153,14 @@ class OfflineSyncManager {
   }
 
   /// Guarda la cola actualizada en el almacenamiento local persistente
-  Future<void> _saveQueue() async {
+  Future<void> _saveQueue({int? expectedEpoch}) async {
+    final epoch = expectedEpoch ?? _sessionEpoch;
     try {
       final tenant = await _getTenantId();
       final prefs = await SharedPreferences.getInstance();
-      final key = '$_keyPrefixQueue$tenant';
+      if (_sessionEpoch != epoch) return;
 
+      final key = '$_keyPrefixQueue$tenant';
       final jsonList = _queue.map((v) => v.toJson()).toList();
       await prefs.setString(key, jsonEncode(jsonList));
       _notifyQueueChanged();
@@ -215,6 +236,7 @@ class OfflineSyncManager {
 
     _isSyncing = true;
     isSyncingNotifier.value = true;
+    final epoch = _sessionEpoch;
 
     try {
       int sincronizadas = 0;
@@ -243,6 +265,15 @@ class OfflineSyncManager {
       }
 
       for (final venta in copias) {
+        if (_sessionEpoch != epoch) {
+          return SyncBatchResult(
+            totalPendientes: 0,
+            sincronizadas: sincronizadas,
+            fallidas: fallidas,
+            mensaje: 'Sesión reiniciada durante la sincronización.',
+          );
+        }
+
         venta.estadoSync = 'SINCRONIZANDO';
         venta.intentosSync++;
         venta.fechaUltimoIntento = DateTime.now();
@@ -251,6 +282,14 @@ class OfflineSyncManager {
           final res = await _ventaService.registrarVentaCompleta(
             venta.toVentaEnvio(),
           );
+          if (_sessionEpoch != epoch) {
+            return SyncBatchResult(
+              totalPendientes: 0,
+              sincronizadas: sincronizadas,
+              fallidas: fallidas,
+              mensaje: 'Sesión reiniciada durante la sincronización.',
+            );
+          }
 
           if (res.success) {
             // El servidor procesó o validó la idempotencia exitosamente
@@ -263,10 +302,7 @@ class OfflineSyncManager {
             final err = res.errorMessage ?? 'Error desconocido del servidor';
             venta.ultimoError = err;
 
-            // Si el error es de conexión o timeout, el servidor sigue inaccesible
-            if (err.toLowerCase().contains('conexión') ||
-                err.toLowerCase().contains('red') ||
-                err.toLowerCase().contains('timeout')) {
+            if (res.isNetworkError) {
               venta.estadoSync = 'PENDIENTE';
               fallidas++;
               isOfflineNotifier.value = true;
@@ -284,6 +320,14 @@ class OfflineSyncManager {
             }
           }
         } catch (e) {
+          if (_sessionEpoch != epoch) {
+            return SyncBatchResult(
+              totalPendientes: 0,
+              sincronizadas: sincronizadas,
+              fallidas: fallidas,
+              mensaje: 'Sesión reiniciada durante la sincronización.',
+            );
+          }
           venta.estadoSync = 'PENDIENTE';
           venta.ultimoError = e.toString();
           fallidas++;
@@ -295,9 +339,11 @@ class OfflineSyncManager {
         }
       }
 
-      await _saveQueue();
+      if (_sessionEpoch == epoch) {
+        await _saveQueue(expectedEpoch: epoch);
+      }
 
-      if (sincronizadas > 0) {
+      if (_sessionEpoch == epoch && sincronizadas > 0) {
         lastSyncSuccessNotifier.value = DateTime.now();
         isOfflineNotifier.value = false;
 
@@ -318,8 +364,10 @@ class OfflineSyncManager {
 
       return resumen;
     } finally {
-      _isSyncing = false;
-      isSyncingNotifier.value = false;
+      if (_sessionEpoch == epoch) {
+        _isSyncing = false;
+        isSyncingNotifier.value = false;
+      }
     }
   }
 
@@ -336,10 +384,12 @@ class OfflineSyncManager {
 
   /// Reinicia el estado en memoria y detiene la auto-sincronización al cerrar sesión o cambiar de bodega.
   void resetSession() {
+    _sessionEpoch++;
     _autoSyncTimer?.cancel();
     _autoSyncTimer = null;
-    _isInitialized = false;
+    _initFuture = null;
     _isSyncing = false;
+    isSyncingNotifier.value = false;
     final hadQueue = _queue.isNotEmpty;
     _queue.clear();
     if (hadQueue ||

@@ -111,6 +111,7 @@ class NotificacionService {
   static Timer? _reconnectTimer;
   static bool _isActive = false;
   static int _reconnectDelaySeconds = 3;
+  static int _connectionEpoch = 0;
   static bool _cleanupRegistered = false;
   static ApiClient _apiClient = ApiClient();
 
@@ -131,25 +132,29 @@ class NotificacionService {
     if (_isActive) return;
     _isActive = true;
     _reconnectDelaySeconds = 3;
+    final epoch = ++_connectionEpoch;
 
     // Cargar historial inicial y conteo de no leídas
     await sincronizarHistorial();
+    if (!_isActive || _connectionEpoch != epoch) return;
 
-    _conectarSSE();
+    _conectarSSE(epoch);
   }
 
   /// Conecta o reconecta el canal SSE
-  static Future<void> _conectarSSE() async {
-    if (!_isActive) return;
+  static Future<void> _conectarSSE([int? expectedEpoch]) async {
+    final epoch = expectedEpoch ?? _connectionEpoch;
+    if (!_isActive || _connectionEpoch != epoch) return;
 
     _sseClient?.close();
     _sseClient = http.Client();
 
     try {
       final token = await SecureStorageService.read('jwt_token');
+      if (!_isActive || _connectionEpoch != epoch) return;
       if (token == null || token.isEmpty) {
         isConnectedNotifier.value = false;
-        _programarReconexion();
+        _programarReconexion(epoch);
         return;
       }
 
@@ -163,6 +168,7 @@ class NotificacionService {
         ..headers['Cache-Control'] = 'no-cache';
 
       final response = await _sseClient!.send(request);
+      if (!_isActive || _connectionEpoch != epoch) return;
 
       if (response.statusCode == 200) {
         isConnectedNotifier.value = true;
@@ -172,7 +178,7 @@ class NotificacionService {
         String currentEvent = 'message';
 
         await for (final chunk in response.stream.transform(utf8.decoder)) {
-          if (!_isActive) break;
+          if (!_isActive || _connectionEpoch != epoch) break;
 
           buffer += chunk;
           while (buffer.contains('\n')) {
@@ -194,7 +200,9 @@ class NotificacionService {
               currentEvent = line.substring(6).trim();
             } else if (line.startsWith('data:')) {
               final rawData = line.substring(5).trim();
-              _procesarMensajeSSE(currentEvent, rawData);
+              if (_isActive && _connectionEpoch == epoch) {
+                _procesarMensajeSSE(currentEvent, rawData);
+              }
             }
           }
         }
@@ -202,6 +210,7 @@ class NotificacionService {
         // Sesión expirada o token revocado: no realizar reintentos infinitos
         isConnectedNotifier.value = false;
         _isActive = false;
+        _connectionEpoch++;
         await SecureStorageService.clearAuth();
         ApiClient.onSessionExpired?.call();
         return;
@@ -209,10 +218,12 @@ class NotificacionService {
         isConnectedNotifier.value = false;
       }
     } catch (_) {
-      isConnectedNotifier.value = false;
+      if (_connectionEpoch == epoch) {
+        isConnectedNotifier.value = false;
+      }
     }
 
-    _programarReconexion();
+    _programarReconexion(epoch);
   }
 
   static void _procesarMensajeSSE(String eventName, String rawData) {
@@ -254,19 +265,23 @@ class NotificacionService {
     } catch (_) {}
   }
 
-  static void _programarReconexion() {
-    if (!_isActive) return;
+  static void _programarReconexion([int? expectedEpoch]) {
+    final epoch = expectedEpoch ?? _connectionEpoch;
+    if (!_isActive || _connectionEpoch != epoch) return;
     _reconnectTimer?.cancel();
     _reconnectTimer = Timer(Duration(seconds: _reconnectDelaySeconds), () {
+      if (!_isActive || _connectionEpoch != epoch) return;
       _reconnectDelaySeconds = (_reconnectDelaySeconds * 2).clamp(3, 30);
-      _conectarSSE();
+      _conectarSSE(epoch);
     });
   }
 
   /// Carga el historial de notificaciones desde el backend REST
   static Future<void> sincronizarHistorial({int limite = 30}) async {
+    final epoch = _connectionEpoch;
     try {
       final res = await _apiClient.get('/notificaciones?limite=$limite');
+      if (_connectionEpoch != epoch) return;
       if (res.statusCode == 200) {
         final List<dynamic> data =
             jsonDecode(utf8.decode(res.bodyBytes)) as List<dynamic>;
@@ -316,6 +331,7 @@ class NotificacionService {
   /// Detiene el canal SSE al cerrar sesión
   static void detenerStream() {
     _isActive = false;
+    _connectionEpoch++;
     _reconnectTimer?.cancel();
     _reconnectTimer = null;
     _sseClient?.close();

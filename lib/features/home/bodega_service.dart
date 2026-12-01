@@ -169,6 +169,7 @@ class BodegaService {
 
   static const Duration _cacheTtl = Duration(seconds: 30);
   static bool _cleanupRegistered = false;
+  static bool _mockMode = false;
   static BodegaInfo? _cachedMiBodega;
   static DateTime? _cachedAt;
   static Future<BodegaInfo?>? _inFlightMiBodega;
@@ -187,6 +188,7 @@ class BodegaService {
 
   /// Limpia caché en memoria de la bodega activa (ej. al cerrar sesión o en tests).
   static void clearCache() {
+    _mockMode = false;
     _cachedMiBodega = null;
     _cachedAt = null;
     _inFlightMiBodega = null;
@@ -195,6 +197,7 @@ class BodegaService {
   /// Permite inyectar información de bodega en tests sin llamadas HTTP
   @visibleForTesting
   static void setMockMiBodega(BodegaInfo info) {
+    _mockMode = true;
     _actualizarCacheLocal(info);
   }
 
@@ -314,36 +317,7 @@ class BodegaService {
       body['slug'] = slug.trim();
     }
 
-    try {
-      final response = await _client.put('/bodegas/configuracion', body);
-      if (response.statusCode == 200) {
-        final data = jsonDecode(utf8.decode(response.bodyBytes));
-        final info = BodegaInfo.fromJson(data);
-        _actualizarCacheLocal(info);
-        await _persistirBodegaEnStorage(info);
-        return info;
-      }
-    } catch (_) {
-      if (_cachedMiBodega != null) {
-        final updated = _cachedMiBodega!.copyWith(
-          nombreComercial: nombreComercial,
-          rucDni: rucDni,
-          direccion: direccion,
-          telefono: telefono,
-          lemaComercial: lemaComercial,
-          colorPrimario: colorPrimario,
-          logoUrl: logoUrl,
-          catalogoAbierto: catalogoAbierto,
-          deliveryActivo: deliveryActivo,
-          slug: slug,
-        );
-        _actualizarCacheLocal(updated);
-        return updated;
-      }
-      rethrow;
-    }
-
-    if (_cachedMiBodega != null) {
+    if (_mockMode && _cachedMiBodega != null) {
       final updated = _cachedMiBodega!.copyWith(
         nombreComercial: nombreComercial,
         rucDni: rucDni,
@@ -354,12 +328,26 @@ class BodegaService {
         logoUrl: logoUrl,
         catalogoAbierto: catalogoAbierto,
         deliveryActivo: deliveryActivo,
+        slug: slug,
       );
       _actualizarCacheLocal(updated);
       return updated;
     }
 
-    throw Exception('No se pudo guardar la configuración de la tienda');
+    final response = await _client.put('/bodegas/configuracion', body);
+    if (response.statusCode == 200) {
+      final data = jsonDecode(utf8.decode(response.bodyBytes));
+      final info = BodegaInfo.fromJson(data);
+      _actualizarCacheLocal(info);
+      await _persistirBodegaEnStorage(info);
+      return info;
+    }
+
+    final errorMsg = ApiClient.extractErrorMessage(
+      response,
+      'No se pudo guardar la configuración de la tienda',
+    );
+    throw Exception(errorMsg);
   }
 
   /// Solución 1: Registrar y confirmar pago directo vía Yape / Plin (0% comisiones)

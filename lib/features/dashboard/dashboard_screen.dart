@@ -9,6 +9,7 @@ import '../../core/cajaya_vectors.dart';
 import '../../core/offline/offline_models.dart';
 import '../../core/offline/offline_queue_sheet.dart';
 import '../../core/offline/offline_sync_manager.dart';
+import '../../core/permisos_cajero_service.dart';
 import '../../core/responsive_layout.dart';
 import '../../core/secure_storage_service.dart';
 import '../../core/theme.dart';
@@ -111,7 +112,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   ResumenCreditos? _resumenCreditos;
   String _nombreBodega = 'CajaYa POS';
   String _username = 'Usuario';
-  String _userRol = 'ADMIN';
+  String _userRol = 'CAJERO';
   String _plan = 'BASICO';
   String _telefono = '';
   String _giroNegocio = 'BODEGA';
@@ -455,6 +456,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       auth.getPlanBodega(),
       auth.getTelefonoBodega(),
       _clienteService.obtenerResumenCreditos(),
+      PermisosCajeroService.obtenerPermisos(),
     ]);
     if (mounted) {
       setState(() {
@@ -462,7 +464,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         _cierreHoy = results[1] as CierreCaja?;
         _nombreBodega = (results[2] as String?) ?? 'CajaYa POS';
         _username = (results[3] as String?) ?? 'Usuario';
-        _userRol = (results[4] as String?) ?? 'ADMIN';
+        _userRol = (results[4] as String?) ?? 'CAJERO';
         _plan = (results[5] as String?) ?? 'BASICO';
         _telefono = (results[6] as String?) ?? '';
         _resumenCreditos = results[7] as ResumenCreditos?;
@@ -805,6 +807,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         icon: LucideIcons.globe,
         color: const Color(0xFF10B981),
         isLocked: !esPro,
+        requiresAdmin: true,
         onTap: () {
           if (!esPro) {
             PlanUpgradeModal.show(
@@ -835,6 +838,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         icon: LucideIcons.tag,
         color: const Color(0xFFF59E0B),
         isLocked: !esPro,
+        requiresAdmin: true,
         onTap: () {
           if (!esPro) {
             PlanUpgradeModal.show(
@@ -866,6 +870,8 @@ class _DashboardScreenState extends State<DashboardScreen>
         icon: LucideIcons.trendingUp,
         color: const Color(0xFF8B5CF6),
         isLocked: !esPro,
+        requiresAdmin:
+            !PermisosCajeroService.currentPermisos.verReportesFinanzas,
         onTap: () {
           if (!esPro) {
             PlanUpgradeModal.show(
@@ -3020,10 +3026,16 @@ class _DashboardScreenState extends State<DashboardScreen>
       _buildKpiTile(
         isDark: isDark,
         title: _esGastronomico ? 'Valor en Insumos' : 'Valor en Mercadería',
-        value: 'S/ ${valorInventario.toStringAsFixed(2)}',
-        subtitle: _esGastronomico
-            ? '$unidadesStr u. en cocina'
-            : '$unidadesStr u. en almacén',
+        value:
+            (_esAdmin || PermisosCajeroService.currentPermisos.verCostosYMargen)
+            ? 'S/ ${valorInventario.toStringAsFixed(2)}'
+            : 'Protegido',
+        subtitle:
+            (_esAdmin || PermisosCajeroService.currentPermisos.verCostosYMargen)
+            ? (_esGastronomico
+                  ? '$unidadesStr u. en cocina'
+                  : '$unidadesStr u. en almacén')
+            : 'Solo Administrador',
         subtitleColor: isDark
             ? AppTheme.textDarkSecondary
             : const Color(0xFF64748B),

@@ -3408,87 +3408,89 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   ),
 
-                  const SizedBox(height: 10),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: _railCollapsed ? 10 : 16,
-                    ),
-                    child: Divider(
-                      height: 1,
-                      thickness: 1,
-                      color: isDark
-                          ? AppTheme.borderDark
-                          : AppTheme.borderLight,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-
-                  if (!_railCollapsed) ...[
+                  if (_userRol != 'CAJERO') ...[
+                    const SizedBox(height: 10),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
-                      child: Text(
-                        'ADMINISTRACIÓN',
-                        style: GoogleFonts.outfit(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
-                          color: isDark
-                              ? AppTheme.textDarkSecondary
-                              : const Color(0xFF94A3B8),
-                        ),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: _railCollapsed ? 10 : 16,
+                      ),
+                      child: Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: isDark
+                            ? AppTheme.borderDark
+                            : AppTheme.borderLight,
                       ),
                     ),
-                  ],
-                  _buildSidebarActionTile(
-                    icon: LucideIcons.globe,
-                    label: _esGastronomico
-                        ? 'Mi Carta Web'
-                        : 'Mi Bodega Online',
-                    color: const Color(0xFF10B981),
-                    isDark: isDark,
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      ConfiguracionScreen.abrir(
-                        context,
-                        tabInicial: ConfiguracionTab.online,
-                        onConfigSaved: _cargarDatosUsuario,
-                      );
-                    },
-                  ),
-                  _buildSidebarActionTile(
-                    icon: LucideIcons.tag,
-                    label: 'Promociones & Ofertas',
-                    color: const Color(0xFF8B5CF6),
-                    isDark: isDark,
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => PromocionesScreen(
-                            isPro:
-                                _plan.toUpperCase() == 'PRO' ||
-                                _plan.toUpperCase() == 'CORPORATIVO',
-                            nombreBodega: _nombreBodega,
-                            onPlanUpdated: _cargarDatosUsuario,
+                    const SizedBox(height: 8),
+
+                    if (!_railCollapsed) ...[
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
+                        child: Text(
+                          'ADMINISTRACIÓN',
+                          style: GoogleFonts.outfit(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.8,
+                            color: isDark
+                                ? AppTheme.textDarkSecondary
+                                : const Color(0xFF94A3B8),
                           ),
                         ),
-                      );
-                    },
-                  ),
-                  _buildSidebarActionTile(
-                    icon: LucideIcons.slidersHorizontal,
-                    label: 'Panel & Configuración',
-                    color: const Color(0xFF64748B),
-                    isDark: isDark,
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      ConfiguracionScreen.abrir(
-                        context,
-                        onConfigSaved: _cargarDatosUsuario,
-                      );
-                    },
-                  ),
+                      ),
+                    ],
+                    _buildSidebarActionTile(
+                      icon: LucideIcons.globe,
+                      label: _esGastronomico
+                          ? 'Mi Carta Web'
+                          : 'Mi Bodega Online',
+                      color: const Color(0xFF10B981),
+                      isDark: isDark,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        ConfiguracionScreen.abrir(
+                          context,
+                          tabInicial: ConfiguracionTab.online,
+                          onConfigSaved: _cargarDatosUsuario,
+                        );
+                      },
+                    ),
+                    _buildSidebarActionTile(
+                      icon: LucideIcons.tag,
+                      label: 'Promociones & Ofertas',
+                      color: const Color(0xFF8B5CF6),
+                      isDark: isDark,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => PromocionesScreen(
+                              isPro:
+                                  _plan.toUpperCase() == 'PRO' ||
+                                  _plan.toUpperCase() == 'CORPORATIVO',
+                              nombreBodega: _nombreBodega,
+                              onPlanUpdated: _cargarDatosUsuario,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                    _buildSidebarActionTile(
+                      icon: LucideIcons.slidersHorizontal,
+                      label: 'Panel & Configuración',
+                      color: const Color(0xFF64748B),
+                      isDark: isDark,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        ConfiguracionScreen.abrir(
+                          context,
+                          onConfigSaved: _cargarDatosUsuario,
+                        );
+                      },
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -16,6 +16,7 @@ import '../../core/theme_provider.dart';
 import '../../core/thermal_ticket_service.dart';
 import '../auth/auth_service.dart';
 import '../home/bodega_service.dart';
+import '../home/mi_suscripcion_modal.dart';
 import '../home/usuarios_service.dart';
 import '../marketing/kit_marketing_barrio_modal.dart';
 import 'modal_generar_codigo_terminal.dart';
@@ -3509,12 +3510,18 @@ class _ConfiguracionScreenState extends State<ConfiguracionScreen> {
               ),
               ElevatedButton.icon(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Abriendo canal de soporte y pagos Yape...',
-                      ),
-                    ),
+                  MiSuscripcionModal.show(
+                    context,
+                    nombreBodega:
+                        _bodegaInfo?.nombreComercial ??
+                        (_nombreCtrl.text.trim().isNotEmpty
+                            ? _nombreCtrl.text.trim()
+                            : 'Mi Bodega'),
+                    planActual: _planActual,
+                    onPlanUpdated: () {
+                      _cargarDatosGlobales();
+                      widget.onConfigSaved?.call();
+                    },
                   );
                 },
                 icon: const Icon(LucideIcons.refreshCw, size: 16),

@@ -134,6 +134,13 @@ class PedidoWeb {
   }
 }
 
+class PedidoWebBusinessException implements Exception {
+  final String message;
+  const PedidoWebBusinessException(this.message);
+  @override
+  String toString() => message;
+}
+
 class PedidoWebService {
   static const String _storageKeyPrefix = 'cajaya_pedidos_web_guardados_v1';
   static final List<PedidoWeb> _pedidos = [];
@@ -300,8 +307,9 @@ class PedidoWebService {
     }
   }
 
-  /// Registra el pedido en memoria local y en la nube pública de CajaYa.
-  static Future<void> registrarPedido(
+  /// Registra el pedido en memoria local y lo sincroniza con la nube pública de CajaYa.
+  /// Si el backend rechaza el pedido por regla de negocio (4xx), revierte el registro local y lanza [PedidoWebBusinessException].
+  static Future<PedidoWeb> registrarPedido(
     PedidoWeb pedido, {
     String? slugOrIdBodega,
   }) async {
@@ -310,11 +318,13 @@ class PedidoWebService {
     _actualizarConteo();
     await _persistir();
 
-    // Enviar a la nube en segundo plano
-    unawaited(_enviarPedidoCloud(pedido, slugOrIdBodega));
+    if (slugOrIdBodega != null && slugOrIdBodega.trim().isNotEmpty) {
+      return _enviarPedidoCloud(pedido, slugOrIdBodega);
+    }
+    return pedido;
   }
 
-  static Future<void> _enviarPedidoCloud(
+  static Future<PedidoWeb> _enviarPedidoCloud(
     PedidoWeb pedido,
     String? slugOrId,
   ) async {
@@ -344,6 +354,8 @@ class PedidoWebService {
                 'precioUnitario': it.precioUnitario,
                 'subtotal': it.subtotal,
                 if (it.badge != null) 'badge': it.badge,
+                if (it.variante != null) 'variante': it.variante,
+                if (it.notas != null) 'notas': it.notas,
               },
             )
             .toList(),
@@ -361,33 +373,51 @@ class PedidoWebService {
         final data =
             jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
         final idRemoto = (data['idPedidoWeb'] as num?)?.toInt();
-        if (idRemoto != null) {
-          final idx = _pedidos.indexWhere(
-            (p) => p.codigoDisplay == pedido.codigoDisplay,
-          );
-          if (idx != -1) {
-            _pedidos[idx] = PedidoWeb(
-              idPedidoWeb: idRemoto,
-              idPedido: data['codigoPedido']?.toString() ?? pedido.idPedido,
-              codigoPedido:
-                  data['codigoPedido']?.toString() ?? pedido.codigoDisplay,
-              fecha: pedido.fecha,
-              nombreCliente: pedido.nombreCliente,
-              telefonoCliente: pedido.telefonoCliente,
-              notas: pedido.notas,
-              items: pedido.items,
-              total: pedido.total,
-              ahorroPromociones: pedido.ahorroPromociones,
-              incluyeRetornables: pedido.incluyeRetornables,
-              estado: pedido.estado,
-            );
-            await _persistir();
-          }
+        final serverCodigo = data['codigoPedido']?.toString();
+        final actualizado = PedidoWeb(
+          idPedidoWeb: idRemoto ?? pedido.idPedidoWeb,
+          idPedido: (serverCodigo != null && serverCodigo.isNotEmpty)
+              ? serverCodigo
+              : pedido.idPedido,
+          codigoPedido: (serverCodigo != null && serverCodigo.isNotEmpty)
+              ? serverCodigo
+              : pedido.codigoDisplay,
+          fecha: pedido.fecha,
+          nombreCliente: pedido.nombreCliente,
+          telefonoCliente: pedido.telefonoCliente,
+          notas: pedido.notas,
+          items: pedido.items,
+          total: (data['total'] as num?)?.toDouble() ?? pedido.total,
+          ahorroPromociones:
+              (data['ahorroPromociones'] as num?)?.toDouble() ??
+              pedido.ahorroPromociones,
+          incluyeRetornables: pedido.incluyeRetornables,
+          estado: pedido.estado,
+        );
+        final idx = _pedidos.indexWhere(
+          (p) => p.codigoDisplay == pedido.codigoDisplay,
+        );
+        if (idx != -1) {
+          _pedidos[idx] = actualizado;
+          await _persistir();
         }
+        return actualizado;
+      } else if (res.statusCode >= 400 && res.statusCode < 500) {
+        // Rechazo explícito de negocio (ej: tienda cerrada, stock agotado): revertir optimismo local
+        _pedidos.removeWhere((p) => p.codigoDisplay == pedido.codigoDisplay);
+        _actualizarConteo();
+        await _persistir();
+        final msg = ApiClient.extractErrorMessage(
+          res,
+          'No se pudo registrar tu pedido en la tienda',
+        );
+        throw PedidoWebBusinessException(msg);
       }
-    } catch (_) {
-      // Se mantiene en almacenamiento local como respaldo seguro
+    } catch (e) {
+      if (e is PedidoWebBusinessException) rethrow;
+      // Error de red/timeout: se mantiene en almacenamiento local como respaldo seguro
     }
+    return pedido;
   }
 
   static Future<void> marcarComoCargadoEnPos(

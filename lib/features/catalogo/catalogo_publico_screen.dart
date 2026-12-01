@@ -738,19 +738,13 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         telefonoFinal = limpio.startsWith('51') ? limpio : '51$limpio';
       }
 
-      final String codigoShort =
+      final String codigoShortPrelim =
           '#W-${(DateTime.now().millisecondsSinceEpoch % 9000) + 1000}';
       final String codigoPedido =
           'WEB-${(DateTime.now().millisecondsSinceEpoch % 90000) + 10000}';
 
-      final buffer = StringBuffer();
-      buffer.writeln('*$_tituloOrdenWhatsApp $codigoShort - $nombreBodega*');
-      if (notas != null && notas.trim().isNotEmpty) {
-        buffer.writeln('Cliente: ${notas.trim()}');
-      }
-      buffer.writeln('--------------------------------');
-
       final List<PedidoWebItem> itemsParaBandeja = [];
+      final List<String> lineasItems = [];
 
       for (final item in _carrito.values) {
         final prod =
@@ -789,34 +783,69 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         );
 
         if (tienePromo) {
-          buffer.writeln(
+          lineasItems.add(
             '• ${item.cantidad}x $nombreDetallado - S/ ${subtotal.toStringAsFixed(2)} ($badge)',
           );
         } else {
-          buffer.writeln(
+          lineasItems.add(
             '• ${item.cantidad}x $nombreDetallado - S/ ${subtotal.toStringAsFixed(2)}',
           );
         }
         if (item.notas != null && item.notas!.isNotEmpty) {
-          buffer.writeln('  ↳ Detalle: ${item.notas}');
+          lineasItems.add('  ↳ Detalle: ${item.notas}');
         }
       }
 
-      buffer.writeln('--------------------------------');
-      buffer.writeln(
-        '*Total a Pagar: S/ ${_totalMontoFinalConGarantia.toStringAsFixed(2)}*',
-      );
-      if (_totalAhorroCarrito > 0) {
-        buffer.writeln(
-          'Descuento web aplicado: -S/ ${_totalAhorroCarrito.toStringAsFixed(2)}',
-        );
-      }
       final bool incluyeRetornables = _carrito.values.any((item) {
         final p =
             _productosPorId[item.idProducto.toString()] ??
             const <String, dynamic>{};
         return _esProductoRetornable(p);
       });
+
+      // Registrar primero en la nube de CajaYa antes de abrir WhatsApp o vaciar el carrito
+      final slugOrId = _bodega['idBodega']?.toString() ?? widget.tiendaSlug;
+      final nuevoPedido = PedidoWeb(
+        idPedido: codigoPedido,
+        codigoPedido: codigoShortPrelim,
+        fecha: DateTime.now(),
+        nombreCliente: (notas != null && notas.trim().isNotEmpty)
+            ? notas.trim()
+            : 'Cliente Web',
+        telefonoCliente: limpio,
+        notas: notas,
+        items: itemsParaBandeja,
+        total: _totalMontoFinalConGarantia,
+        ahorroPromociones: _totalAhorroCarrito,
+        incluyeRetornables: incluyeRetornables,
+        estado: 'PENDIENTE',
+      );
+      final PedidoWeb pedidoConfirmado = await PedidoWebService.registrarPedido(
+        nuevoPedido,
+        slugOrIdBodega: slugOrId,
+      );
+
+      final String codigoShort = pedidoConfirmado.codigoDisplay;
+      final double totalFinal = pedidoConfirmado.total > 0
+          ? pedidoConfirmado.total
+          : _totalMontoFinalConGarantia;
+
+      final buffer = StringBuffer();
+      buffer.writeln('*$_tituloOrdenWhatsApp $codigoShort - $nombreBodega*');
+      if (notas != null && notas.trim().isNotEmpty) {
+        buffer.writeln('Cliente: ${notas.trim()}');
+      }
+      buffer.writeln('--------------------------------');
+      for (final linea in lineasItems) {
+        buffer.writeln(linea);
+      }
+      buffer.writeln('--------------------------------');
+      buffer.writeln('*Total a Pagar: S/ ${totalFinal.toStringAsFixed(2)}*');
+      if (pedidoConfirmado.ahorroPromociones > 0) {
+        buffer.writeln(
+          'Descuento web aplicado: -S/ ${pedidoConfirmado.ahorroPromociones.toStringAsFixed(2)}',
+        );
+      }
       if (incluyeRetornables) {
         if (_dejarGarantiaBotellas) {
           buffer.writeln(
@@ -856,25 +885,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         }
       }
 
-      // Registrar en la bandeja de pedidos web de CajaYa y sincronizar en la nube
-      final slugOrId = _bodega['idBodega']?.toString() ?? widget.tiendaSlug;
-      final nuevoPedido = PedidoWeb(
-        idPedido: codigoPedido,
-        codigoPedido: codigoShort,
-        fecha: DateTime.now(),
-        nombreCliente: (notas != null && notas.trim().isNotEmpty)
-            ? notas.trim()
-            : 'Cliente Web',
-        telefonoCliente: limpio,
-        notas: notas,
-        items: itemsParaBandeja,
-        total: _totalMontoFinalConGarantia,
-        ahorroPromociones: _totalAhorroCarrito,
-        incluyeRetornables: incluyeRetornables,
-        estado: 'PENDIENTE',
-      );
-      PedidoWebService.registrarPedido(nuevoPedido, slugOrIdBodega: slugOrId);
-
       final encoded = Uri.encodeComponent(buffer.toString());
       final urlStr = telefonoFinal.isNotEmpty
           ? 'https://wa.me/$telefonoFinal?text=$encoded'
@@ -911,6 +921,17 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
           _carrito.clear();
           _isEnviandoPedido = false;
         });
+      }
+    } on PedidoWebBusinessException catch (e) {
+      if (mounted) {
+        setState(() => _isEnviandoPedido = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.message),
+            backgroundColor: AppTheme.alertRed,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
       }
     } catch (_) {
       if (mounted) {

@@ -743,6 +743,7 @@ class _MonitorNuevoRusModalState extends State<MonitorNuevoRusModal> {
                     gradient: LinearGradient(
                       colors: [
                         AppTheme.accentGreen,
+                        if (progresoCat2 <= 0.62) const Color(0xFF16A34A),
                         if (progresoCat2 > 0.62) const Color(0xFFF59E0B),
                         if (progresoCat2 > 0.90) AppTheme.alertRed,
                       ],
