@@ -86,6 +86,26 @@ public class DataInitializerSecurityTest {
     }
 
     @Test
+    void inicializarUsuarios_enProduccionAdminExistenteConClave123456SinSuperadminPassword_lanzaError() {
+        ReflectionTestUtils.setField(dataInitializer, "activeProfile", "prod");
+        ReflectionTestUtils.setField(dataInitializer, "configuredSuperadminPassword", "");
+
+        Usuario existingAdmin = new Usuario();
+        existingAdmin.setUsername("admin");
+        existingAdmin.setPassword("$2a$10$default123456Hash");
+        existingAdmin.setRol("ADMIN");
+
+        when(usuarioRepository.findByUsernameIgnoreCase("admin")).thenReturn(Optional.of(existingAdmin));
+        when(passwordEncoder.matches("123456", "$2a$10$default123456Hash")).thenReturn(true);
+
+        IllegalStateException ex = assertThrows(IllegalStateException.class, () ->
+                ReflectionTestUtils.invokeMethod(dataInitializer, "inicializarUsuarios", bodega));
+
+        assertTrue(ex.getMessage().contains("SUPERADMIN_PASSWORD"));
+        verify(usuarioRepository, never()).save(any());
+    }
+
+    @Test
     void inicializarUsuarios_enProduccionRotaClavePorDefectoSiSuperadminPasswordEstaConfigurada() {
         ReflectionTestUtils.setField(dataInitializer, "activeProfile", "prod");
         ReflectionTestUtils.setField(dataInitializer, "configuredSuperadminPassword", "SuperClaveSegura_2026!");

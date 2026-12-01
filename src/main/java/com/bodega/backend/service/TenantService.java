@@ -1,9 +1,11 @@
 package com.bodega.backend.service;
 
 import com.bodega.backend.entity.Bodega;
+import com.bodega.backend.exception.ResourceNotFoundException;
 import com.bodega.backend.repository.BodegaRepository;
 import com.bodega.backend.security.UserSecurityCacheService;
 import com.bodega.backend.security.UserSecurityProfile;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -12,7 +14,7 @@ import java.util.Optional;
 
 /**
  * Servicio centralizado para la resolución segura del inquilino (Tenant/Bodega)
- * en el contexto de ejecución actual.
+ * en el contexto de ejecución actual. Opera fail-closed ante sesiones anónimas o sin tienda.
  */
 @Service
 public class TenantService {
@@ -28,26 +30,31 @@ public class TenantService {
 
     /**
      * Obtiene el ID de la bodega del usuario autenticado en la sesión.
-     * Si no hay sesión (ej. ejecuciones internas o tests), se asume Tenant 1 (Bodega KARLIZ).
+     * Falla cerrado con AccessDeniedException si no existe sesión autenticada
+     * o si un usuario no-SUPERADMIN carece de bodega asignada.
      */
     public Long getCurrentBodegaId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.isAuthenticated() && !"anonymousUser".equals(auth.getName())) {
-            Optional<UserSecurityProfile> profile = userSecurityCacheService.getSecurityProfile(auth.getName());
-            if (profile.isPresent()) {
-                if (profile.get().getIdBodega() != null) {
-                    return profile.get().getIdBodega();
-                }
-                if ("SUPERADMIN".equalsIgnoreCase(profile.get().getRol())) {
-                    return bodegaRepository.findFirstByOrderByIdBodegaAsc()
-                            .map(Bodega::getIdBodega)
-                            .orElse(1L);
-                }
-            }
+        if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getName())) {
+            throw new AccessDeniedException("Sesión no autenticada para operar sobre una tienda.");
         }
-        return bodegaRepository.findFirstByOrderByIdBodegaAsc()
-                .map(Bodega::getIdBodega)
-                .orElse(1L);
+
+        Optional<UserSecurityProfile> profile = userSecurityCacheService.getSecurityProfile(auth.getName());
+        if (profile.isEmpty()) {
+            throw new AccessDeniedException("No se pudo verificar el perfil de seguridad del usuario en sesión.");
+        }
+
+        if (profile.get().getIdBodega() != null) {
+            return profile.get().getIdBodega();
+        }
+
+        if ("SUPERADMIN".equalsIgnoreCase(profile.get().getRol())) {
+            return bodegaRepository.findFirstByOrderByIdBodegaAsc()
+                    .map(Bodega::getIdBodega)
+                    .orElseThrow(() -> new ResourceNotFoundException("No existe ninguna bodega configurada en el sistema."));
+        }
+
+        throw new AccessDeniedException("El usuario autenticado no tiene una bodega asignada.");
     }
 
     /**
@@ -56,7 +63,6 @@ public class TenantService {
     public Bodega getCurrentBodega() {
         Long idBodega = getCurrentBodegaId();
         return bodegaRepository.findById(idBodega)
-                .or(() -> bodegaRepository.findFirstByOrderByIdBodegaAsc())
-                .orElseThrow(() -> new RuntimeException("Bodega no configurada en el sistema"));
+                .orElseThrow(() -> new ResourceNotFoundException("Bodega no configurada en el sistema (ID: " + idBodega + ")."));
     }
 }

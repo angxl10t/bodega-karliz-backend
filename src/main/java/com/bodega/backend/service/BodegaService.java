@@ -590,7 +590,12 @@ public class BodegaService {
 
 
 
-            bodega.setLogoUrl(dto.getLogoUrl().trim());
+            String rawLogo = dto.getLogoUrl().trim();
+            String lowerLogo = rawLogo.toLowerCase();
+            if (!lowerLogo.startsWith("https://") && !lowerLogo.startsWith("http://")) {
+                throw new RuntimeException("La URL del logotipo debe iniciar con http:// o https://.");
+            }
+            bodega.setLogoUrl(rawLogo);
 
 
 
@@ -2395,7 +2400,7 @@ public class BodegaService {
     @Transactional(readOnly = true)
     public ResumenNuevoRusDTO obtenerResumenNuevoRus(Integer anioParam, Integer mesParam) {
         Long idBodega = tenantService.getCurrentBodegaId();
-        Bodega bodega = bodegaRepository.findByIdForUpdate(idBodega).or(() -> bodegaRepository.findById(idBodega))
+        Bodega bodega = bodegaRepository.findById(idBodega)
                 .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
                         org.springframework.http.HttpStatus.NOT_FOUND, "Bodega no encontrada"));
 
@@ -2529,7 +2534,7 @@ public class BodegaService {
     @Transactional
     public BodegaDTO actualizarRegimenTributario(String regimen) {
         Long idBodega = tenantService.getCurrentBodegaId();
-        Bodega bodega = bodegaRepository.findByIdForUpdate(idBodega).or(() -> bodegaRepository.findById(idBodega))
+        Bodega bodega = bodegaRepository.findById(idBodega)
                 .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
                         org.springframework.http.HttpStatus.NOT_FOUND, "Bodega no encontrada"));
 

@@ -84,7 +84,7 @@ public class TerminalServiceTest {
         pairing.setFechaExpiracion(OffsetDateTime.now().plusMinutes(5));
         pairing.setUsado(false);
 
-        when(pairingCodeRepository.findByCodigoAndUsadoFalse("123456"))
+        when(pairingCodeRepository.findFirstByCodigoAndUsadoFalseOrderByFechaCreacionDesc("123456"))
                 .thenReturn(Optional.of(pairing));
         when(terminalRepository.countByBodega_IdBodegaAndEstadoTrue(1L)).thenReturn(0L);
         when(terminalRepository.save(any(TerminalPOS.class))).thenAnswer(inv -> {
@@ -112,7 +112,7 @@ public class TerminalServiceTest {
 
     @Test
     void testVincularTerminal_CodigoInvalido() {
-        when(pairingCodeRepository.findByCodigoAndUsadoFalse("999999"))
+        when(pairingCodeRepository.findFirstByCodigoAndUsadoFalseOrderByFechaCreacionDesc("999999"))
                 .thenReturn(Optional.empty());
 
         VincularTerminalRequestDTO req = new VincularTerminalRequestDTO();
@@ -131,7 +131,7 @@ public class TerminalServiceTest {
         pairing.setFechaExpiracion(OffsetDateTime.now().minusMinutes(1)); // Expirado
         pairing.setUsado(false);
 
-        when(pairingCodeRepository.findByCodigoAndUsadoFalse("123456"))
+        when(pairingCodeRepository.findFirstByCodigoAndUsadoFalseOrderByFechaCreacionDesc("123456"))
                 .thenReturn(Optional.of(pairing));
 
         VincularTerminalRequestDTO req = new VincularTerminalRequestDTO();

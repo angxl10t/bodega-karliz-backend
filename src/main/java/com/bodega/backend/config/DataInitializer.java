@@ -112,6 +112,9 @@ public class DataInitializer implements ApplicationRunner {
             normalizarMarcasDeProductos();
 
             log.info("[DataInitializer] Inicialización multi-tenant completada exitosamente.");
+        } catch (IllegalStateException secEx) {
+            // Fallo crítico de configuración de seguridad (p. ej. SUPERADMIN_PASSWORD ausente o débil en producción): abortar arranque
+            throw secEx;
         } catch (Exception e) {
             log.warn("[DataInitializer] La inicialización de datos en arranque se difiere o no pudo completarse de inmediato: {}. La aplicación seguirá ejecutándose.", e.getMessage());
         }
@@ -293,12 +296,9 @@ public class DataInitializer implements ApplicationRunner {
                 }
             } else if (passwordVacia || usandoClaveDefault) {
                 if (isProduction) {
-                    if (passwordVacia) {
-                        throw new IllegalStateException(
-                                "CRITICAL SECURITY CONFIGURATION ERROR: El usuario 'admin' no tiene contraseña configurada y falta SUPERADMIN_PASSWORD en producción."
-                        );
-                    }
-                    log.error("[CRITICAL SECURITY ADVISORY] El usuario 'admin' en producción sigue usando la contraseña por defecto '123456'. Configura SUPERADMIN_PASSWORD o cámbiala de inmediato.");
+                    throw new IllegalStateException(
+                            "CRITICAL SECURITY CONFIGURATION ERROR: El usuario 'admin' tiene clave vacía o la contraseña por defecto '123456' en producción. Configura SUPERADMIN_PASSWORD de al menos 8 caracteres."
+                    );
                 } else if (passwordVacia) {
                     superadmin.setPassword(passwordEncoder.encode(superadminPass));
                     log.warn("[SECURITY ADVISORY] Usuario 'admin' sin contraseña inicializado con clave por defecto de desarrollo.");

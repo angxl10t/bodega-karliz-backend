@@ -17,18 +17,19 @@ import org.springframework.transaction.support.TransactionTemplate;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 
 @Service
 public class RecuperacionClaveService {
 
     private static final Logger log = LoggerFactory.getLogger(RecuperacionClaveService.class);
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private final UsuarioRepository usuarioRepository;
     private final RecuperacionClaveRepository recuperacionClaveRepository;
@@ -110,7 +111,7 @@ public class RecuperacionClaveService {
             recuperacionClaveRepository.saveAll(previos);
 
             // Generar código numérico criptográfico de 6 dígitos (100000 - 999999)
-            int randomCode = ThreadLocalRandom.current().nextInt(100000, 1000000);
+            int randomCode = 100000 + SECURE_RANDOM.nextInt(900000);
             String codigoStr = String.valueOf(randomCode);
             String hash = calcularSha256(codigoStr);
 
@@ -227,8 +228,17 @@ public class RecuperacionClaveService {
         String cleanId = (identificador != null) ? identificador.trim().toLowerCase() : "";
         String cleanCode = (codigo != null) ? codigo.trim() : "";
 
-        if (nuevaPassword == null || nuevaPassword.trim().length() < 4 || nuevaPassword.trim().length() > 72) {
-            throw new RuntimeException("La nueva contraseña debe tener entre 4 y 72 caracteres.");
+        if (cleanId.isBlank() || cleanCode.length() != 6) {
+            throw new RuntimeException("El identificador y el código de 6 dígitos son obligatorios.");
+        }
+
+        if (loginRateLimiterService.isBlocked(clientIp, cleanId)) {
+            long remaining = loginRateLimiterService.getRemainingBlockMinutes(clientIp, cleanId);
+            throw new RuntimeException("Demasiados intentos. Operación bloqueada por " + remaining + " minuto(s).");
+        }
+
+        if (nuevaPassword == null || nuevaPassword.trim().length() < 8 || nuevaPassword.trim().length() > 72) {
+            throw new RuntimeException("La nueva contraseña debe tener entre 8 y 72 caracteres.");
         }
 
         String encodedPassword = passwordEncoder.encode(nuevaPassword.trim());
@@ -236,13 +246,16 @@ public class RecuperacionClaveService {
 
         String username = executeInTransaction(() -> {
             Usuario usuario = usuarioRepository.findByUsernameOrEmailIgnoreCase(cleanId)
-                    .orElseThrow(() -> new RuntimeException("Código de verificación incorrecto o expirado."));
+                    .orElse(null);
+            if (usuario == null) {
+                return "__NOT_FOUND__";
+            }
 
             List<RecuperacionClave> activos = recuperacionClaveRepository
                     .findByUsuarioAndUsadoFalseAndExpiracionAfterOrderByFechaCreacionDesc(usuario, OffsetDateTime.now());
 
             if (activos.isEmpty()) {
-                throw new RuntimeException("El código ha expirado o ya no es válido. Solicita uno nuevo.");
+                return "__EXPIRED__";
             }
 
             RecuperacionClave token = activos.get(0);
@@ -256,6 +269,7 @@ public class RecuperacionClaveService {
             }
 
             usuario.setPassword(encodedPassword);
+            usuario.setPin(null);
             usuario.setFechaCambioClave(OffsetDateTime.now());
             usuarioRepository.save(usuario);
 
@@ -265,7 +279,16 @@ public class RecuperacionClaveService {
             return usuario.getUsername();
         });
 
+        if ("__NOT_FOUND__".equals(username)) {
+            loginRateLimiterService.registerFailedAttempt(clientIp, cleanId);
+            throw new RuntimeException("Código de verificación incorrecto o expirado.");
+        }
+        if ("__EXPIRED__".equals(username)) {
+            loginRateLimiterService.registerFailedAttempt(clientIp, cleanId);
+            throw new RuntimeException("El código ha expirado o ya no es válido. Solicita uno nuevo.");
+        }
         if (username == null) {
+            loginRateLimiterService.registerFailedAttempt(clientIp, cleanId);
             throw new RuntimeException("Código de verificación incorrecto.");
         }
 

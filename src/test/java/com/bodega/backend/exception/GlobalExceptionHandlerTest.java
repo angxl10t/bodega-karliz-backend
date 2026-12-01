@@ -118,6 +118,38 @@ public class GlobalExceptionHandlerTest {
     }
 
     @Test
+    void testHandleResponseStatusException_RespetaCodigo429() {
+        var ex = new org.springframework.web.server.ResponseStatusException(
+                HttpStatus.TOO_MANY_REQUESTS, "Demasiados intentos."
+        );
+
+        ResponseEntity<Map<String, String>> response = exceptionHandler.handleResponseStatusException(ex);
+
+        assertEquals(HttpStatus.TOO_MANY_REQUESTS, response.getStatusCode());
+        assertEquals("Demasiados intentos.", response.getBody().get("error"));
+    }
+
+    @Test
+    void testHandleResourceNotFound_Retorna404() {
+        ResourceNotFoundException ex = new ResourceNotFoundException("Producto no encontrado");
+
+        ResponseEntity<Map<String, String>> response = exceptionHandler.handleResourceNotFound(ex);
+
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+        assertEquals("Producto no encontrado", response.getBody().get("error"));
+    }
+
+    @Test
+    void testHandleSecurityException_Retorna403() {
+        SecurityException ex = new SecurityException("Sin permiso de terminal");
+
+        ResponseEntity<Map<String, String>> response = exceptionHandler.handleSecurityException(ex);
+
+        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
+        assertEquals("Sin permiso de terminal", response.getBody().get("error"));
+    }
+
+    @Test
     void testHandleGeneralException_Throwable() {
         Throwable ex = new Exception("Unexpected catastrophic failure");
 

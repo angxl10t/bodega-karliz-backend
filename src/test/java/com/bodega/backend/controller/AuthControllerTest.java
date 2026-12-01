@@ -267,6 +267,12 @@ public class AuthControllerTest {
         dto.setIdBodega(1L);
         dto.setPin("1234");
 
+        com.bodega.backend.entity.TerminalPOS term = new com.bodega.backend.entity.TerminalPOS();
+        term.setIdTerminal(10L);
+        term.setNombre("Caja 1");
+        term.setBodega(bodega);
+        term.setEstado(true);
+
         Usuario cajero = new Usuario();
         cajero.setIdUsuario(5L);
         cajero.setUsername("cajero_carlos");
@@ -277,8 +283,9 @@ public class AuthControllerTest {
         cajero.setBodega(bodega);
 
         when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+        lenient().when(request.getHeader("X-Terminal-Token")).thenReturn("term_valid_token");
+        when(terminalService.validarTerminalToken("term_valid_token")).thenReturn(term);
         when(loginRateLimiterService.isBlocked(anyString(), anyString())).thenReturn(false);
-        when(bodegaRepository.findById(1L)).thenReturn(Optional.of(bodega));
         when(usuarioRepository.findByBodega_IdBodegaAndEstadoTrue(1L)).thenReturn(java.util.List.of(cajero));
         when(passwordEncoder.matches("1234", "$2a$10$pinHashed")).thenReturn(true);
         when(jwtUtil.generateToken("cajero_carlos", "CAJERO", 1L, "PRO")).thenReturn("jwt.token.cajero.carlos");
@@ -294,21 +301,44 @@ public class AuthControllerTest {
     }
 
     @Test
+    void testLoginCajero_SinTerminalToken_RetornaUnauthorized() {
+        com.bodega.backend.dto.LoginCajeroPinDTO dto = new com.bodega.backend.dto.LoginCajeroPinDTO();
+        dto.setIdBodega(1L);
+        dto.setPin("1234");
+
+        when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+
+        ResponseEntity<Map<String, String>> response = authController.loginCajero(dto, request);
+
+        assertNotNull(response);
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertTrue(response.getBody().get("error").contains("terminal POS vinculada"));
+    }
+
+    @Test
     void testLoginCajero_ConPinIncorrecto_RetornaUnauthorized() {
         com.bodega.backend.dto.LoginCajeroPinDTO dto = new com.bodega.backend.dto.LoginCajeroPinDTO();
         dto.setIdBodega(1L);
         dto.setPin("9999");
 
+        com.bodega.backend.entity.TerminalPOS term = new com.bodega.backend.entity.TerminalPOS();
+        term.setIdTerminal(10L);
+        term.setNombre("Caja 1");
+        term.setBodega(bodega);
+        term.setEstado(true);
+
         Usuario cajero = new Usuario();
         cajero.setIdUsuario(5L);
         cajero.setUsername("cajero_carlos");
+        cajero.setRol("CAJERO");
         cajero.setPin("$2a$10$pinHashed");
         cajero.setEstado(true);
         cajero.setBodega(bodega);
 
         when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+        lenient().when(request.getHeader("X-Terminal-Token")).thenReturn("term_valid_token");
+        when(terminalService.validarTerminalToken("term_valid_token")).thenReturn(term);
         when(loginRateLimiterService.isBlocked(anyString(), anyString())).thenReturn(false);
-        when(bodegaRepository.findById(1L)).thenReturn(Optional.of(bodega));
         when(usuarioRepository.findByBodega_IdBodegaAndEstadoTrue(1L)).thenReturn(java.util.List.of(cajero));
         when(passwordEncoder.matches("9999", "$2a$10$pinHashed")).thenReturn(false);
 
@@ -353,5 +383,37 @@ public class AuthControllerTest {
         assertEquals("CM", body.get(0).getIniciales());
         assertEquals("Carlos Morales", body.get(0).getNombreCompleto());
         assertEquals("LR", body.get(1).getIniciales());
+    }
+
+    @Test
+    void testLoginCajero_NoAceptaAdminNiFallbackPassword() {
+        com.bodega.backend.dto.LoginCajeroPinDTO dto = new com.bodega.backend.dto.LoginCajeroPinDTO();
+        dto.setIdBodega(1L);
+        dto.setPin("1234");
+
+        com.bodega.backend.entity.TerminalPOS term = new com.bodega.backend.entity.TerminalPOS();
+        term.setIdTerminal(10L);
+        term.setBodega(bodega);
+        term.setEstado(true);
+
+        Usuario adminConPin = new Usuario();
+        adminConPin.setIdUsuario(1L);
+        adminConPin.setUsername("dueno");
+        adminConPin.setRol("ADMIN");
+        adminConPin.setEstado(true);
+        adminConPin.setPin("$2a$10$pinHashed");
+        adminConPin.setPassword("$2a$10$pinHashed");
+        adminConPin.setBodega(bodega);
+
+        when(request.getRemoteAddr()).thenReturn("127.0.0.1");
+        lenient().when(request.getHeader("X-Terminal-Token")).thenReturn("term_valid_token");
+        when(terminalService.validarTerminalToken("term_valid_token")).thenReturn(term);
+        when(loginRateLimiterService.isBlocked(anyString(), anyString())).thenReturn(false);
+        when(usuarioRepository.findByBodega_IdBodegaAndEstadoTrue(1L)).thenReturn(java.util.List.of(adminConPin));
+
+        ResponseEntity<Map<String, String>> response = authController.loginCajero(dto, request);
+
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        verify(passwordEncoder, never()).matches(anyString(), anyString());
     }
 }

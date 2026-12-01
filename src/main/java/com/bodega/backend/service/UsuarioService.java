@@ -72,14 +72,21 @@ public class UsuarioService {
             throw new RuntimeException("El rol asignado debe ser ADMIN o CAJERO.");
         }
 
+        if ("ADMIN".equals(normalizedRol) && dto.getPassword().trim().length() < 8) {
+            throw new RuntimeException("La contraseña para un administrador debe tener al menos 8 caracteres.");
+        }
+
         Usuario admin = obtenerUsuarioEnSesion();
-        com.bodega.backend.entity.Bodega bodega = (admin != null && admin.getBodega() != null) ? admin.getBodega() : null;
+        if (admin == null) {
+            throw new org.springframework.security.access.AccessDeniedException("Usuario no autenticado para crear usuarios.");
+        }
+        com.bodega.backend.entity.Bodega bodega = admin.getBodega();
         if (bodega == null) {
-            if (dto.getIdBodega() != null && dto.getIdBodega() > 0) {
+            if ("SUPERADMIN".equalsIgnoreCase(admin.getRol()) && dto.getIdBodega() != null && dto.getIdBodega() > 0) {
                 bodega = bodegaRepository.findById(dto.getIdBodega()).orElse(null);
             }
             if (bodega == null) {
-                bodega = bodegaRepository.findById(1L).orElse(null);
+                throw new org.springframework.security.access.AccessDeniedException("Debes pertenecer a una bodega o indicar una tienda válida como SUPERADMIN.");
             }
         }
 
@@ -106,12 +113,12 @@ public class UsuarioService {
                 if (!usuarioExistente.getEstado()) {
                     usuarioExistente.setEstado(true);
                     usuarioExistente.setPassword(passwordEncoder.encode(dto.getPassword().trim()));
-                    String pinExistente = dto.getPin() != null && !dto.getPin().isBlank()
-                            ? dto.getPin().trim()
-                            : (dto.getPassword().trim().matches("^[0-9]{4,6}$") ? dto.getPassword().trim() : null);
-                    if (pinExistente != null) {
-                        usuarioExistente.setPin(passwordEncoder.encode(pinExistente));
-                    }
+                    String pinExistente = "CAJERO".equals(normalizedRol)
+                            ? (dto.getPin() != null && !dto.getPin().isBlank()
+                                ? dto.getPin().trim()
+                                : (dto.getPassword().trim().matches("^[0-9]{4,6}$") ? dto.getPassword().trim() : null))
+                            : null;
+                    usuarioExistente.setPin(pinExistente != null ? passwordEncoder.encode(pinExistente) : null);
                     usuarioExistente.setRol(normalizedRol);
                     if (dto.getNombreCompleto() != null && !dto.getNombreCompleto().isBlank()) {
                         usuarioExistente.setNombreCompleto(dto.getNombreCompleto().trim());
@@ -144,9 +151,11 @@ public class UsuarioService {
             usuario.setNombreCompleto(dto.getNombreCompleto() != null && !dto.getNombreCompleto().isBlank() ? dto.getNombreCompleto().trim() : null);
             usuario.setEmail(dto.getEmail() != null && !dto.getEmail().isBlank() ? dto.getEmail().trim().toLowerCase() : null);
             usuario.setPassword(passwordEncoder.encode(dto.getPassword().trim()));
-            String pinNuevo = dto.getPin() != null && !dto.getPin().isBlank()
-                    ? dto.getPin().trim()
-                    : (dto.getPassword().trim().matches("^[0-9]{4,6}$") ? dto.getPassword().trim() : null);
+            String pinNuevo = "CAJERO".equals(normalizedRol)
+                    ? (dto.getPin() != null && !dto.getPin().isBlank()
+                        ? dto.getPin().trim()
+                        : (dto.getPassword().trim().matches("^[0-9]{4,6}$") ? dto.getPassword().trim() : null))
+                    : null;
             if (pinNuevo != null) {
                 usuario.setPin(passwordEncoder.encode(pinNuevo));
             }
@@ -169,6 +178,7 @@ public class UsuarioService {
 
         Usuario admin = obtenerUsuarioEnSesion();
         validarMismaBodega(admin, usuario);
+        validarPermisoModificacionAdmin(admin, usuario, adminActual);
 
         if (!nuevoEstado && usuario.getUsername().equalsIgnoreCase(adminActual)) {
             throw new RuntimeException("No puedes desactivar tu propia cuenta de administrador en sesión.");
@@ -230,15 +240,22 @@ public class UsuarioService {
 
         Usuario admin = obtenerUsuarioEnSesion();
         validarMismaBodega(admin, usuario);
+        validarPermisoModificacionAdmin(admin, usuario, adminActual);
 
         // Seguridad de cuenta raíz: solo 'admin' en persona puede restablecer la contraseña de 'admin'
         if ("admin".equalsIgnoreCase(usuario.getUsername()) && !"admin".equalsIgnoreCase(adminActual)) {
             throw new RuntimeException("Solo la cuenta administradora raíz puede restablecer su propia contraseña.");
         }
 
+        if ("ADMIN".equalsIgnoreCase(usuario.getRol()) && nuevaPassword.trim().length() < 8) {
+            throw new RuntimeException("La contraseña de un administrador debe tener al menos 8 caracteres.");
+        }
+
         usuario.setPassword(passwordEncoder.encode(nuevaPassword.trim()));
-        if (nuevaPassword.trim().matches("^[0-9]{4,6}$")) {
+        if ("CAJERO".equalsIgnoreCase(usuario.getRol()) && nuevaPassword.trim().matches("^[0-9]{4,6}$")) {
             usuario.setPin(passwordEncoder.encode(nuevaPassword.trim()));
+        } else {
+            usuario.setPin(null);
         }
         usuario.setFechaCambioClave(OffsetDateTime.now());
         usuarioRepository.save(usuario);
@@ -257,6 +274,7 @@ public class UsuarioService {
 
         Usuario admin = obtenerUsuarioEnSesion();
         validarMismaBodega(admin, usuario);
+        validarPermisoModificacionAdmin(admin, usuario, adminActual);
 
         if (nuevoNombre != null) {
             usuario.setNombreCompleto(nuevoNombre.trim().isEmpty() ? null : nuevoNombre.trim());
@@ -267,7 +285,7 @@ public class UsuarioService {
             if (cleanEmail.isEmpty()) {
                 usuario.setEmail(null);
             } else {
-                if (!cleanEmail.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+                if (!cleanEmail.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
                     throw new RuntimeException("El formato del correo electrónico no es válido.");
                 }
                 usuario.setEmail(cleanEmail);
@@ -275,7 +293,18 @@ public class UsuarioService {
         }
 
         Usuario guardado = usuarioRepository.save(usuario);
+        userSecurityCacheService.evict(usuario.getUsername());
         return mapToDTO(guardado);
+    }
+
+    private void validarPermisoModificacionAdmin(Usuario admin, Usuario target, String adminActual) {
+        if (target != null && "ADMIN".equalsIgnoreCase(target.getRol())
+                && admin != null && !"SUPERADMIN".equalsIgnoreCase(admin.getRol())
+                && !target.getUsername().equalsIgnoreCase(adminActual)) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "Solo un Superadministrador o el propio administrador puede modificar esta cuenta de administrador."
+            );
+        }
     }
 
     private Usuario obtenerUsuarioEnSesion() {

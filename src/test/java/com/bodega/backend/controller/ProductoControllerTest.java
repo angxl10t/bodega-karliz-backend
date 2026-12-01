@@ -106,4 +106,13 @@ public class ProductoControllerTest {
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
         verify(productoService).desactivar(10L);
     }
+
+    @Test
+    void testProxyImage_BloqueaMetadataYLocalhostSSRF() {
+        assertEquals(HttpStatus.FORBIDDEN, productoController.proxyImage("http://169.254.169.254/latest/meta-data/").getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN, productoController.proxyImage("http://127.0.0.1:8080/api/health").getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN, productoController.proxyImage("http://[::ffff:169.254.169.254]/").getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN, productoController.proxyImage("http://[fd00::1]/secret").getStatusCode());
+        assertEquals(HttpStatus.BAD_REQUEST, productoController.proxyImage("file:///etc/passwd").getStatusCode());
+    }
 }

@@ -3,6 +3,7 @@ package com.bodega.backend.controller;
 import com.bodega.backend.dto.*;
 import com.bodega.backend.entity.Usuario;
 import com.bodega.backend.repository.UsuarioRepository;
+import com.bodega.backend.security.ClientIpUtil;
 import com.bodega.backend.security.JwtUtil;
 import com.bodega.backend.security.LoginRateLimiterService;
 import com.bodega.backend.service.RecuperacionClaveService;
@@ -14,6 +15,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -62,7 +64,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> login(@Valid @RequestBody AuthDTO authDTO, HttpServletRequest request) {
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
         String username = authDTO.getUsername() != null ? authDTO.getUsername().trim() : "";
 
         // Mitigación de Fuerza Bruta: Rechazo inmediato si IP o usuario superaron 5 intentos fallidos
@@ -140,8 +142,9 @@ public class AuthController {
     }
 
     @PostMapping("/registrar-bodega")
+    @Transactional
     public ResponseEntity<Map<String, String>> registrarBodega(@Valid @RequestBody com.bodega.backend.dto.RegistroBodegaDTO dto, HttpServletRequest request) {
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
         String username = dto.getUsername() != null ? dto.getUsername().trim().toLowerCase() : "";
 
         if (loginRateLimiterService.isBlocked(clientIp, username)) {
@@ -152,12 +155,16 @@ public class AuthController {
         }
 
         if ("admin".equalsIgnoreCase(username) || "superadmin".equalsIgnoreCase(username)) {
+            loginRateLimiterService.registerWriteActionAttempt(clientIp);
             throw new RuntimeException("El nombre de usuario '" + username + "' está reservado por la plataforma. Por favor elija otro identificador (ej. admin_tubodega).");
         }
 
         if (usuarioRepository.existsByUsernameIgnoreCase(username)) {
+            loginRateLimiterService.registerWriteActionAttempt(clientIp);
             throw new RuntimeException("El nombre de usuario '" + username + "' ya está registrado. Por favor elija otro.");
         }
+
+        loginRateLimiterService.registerWriteActionAttempt(clientIp);
 
         // 1. Crear Bodega Tenant
         com.bodega.backend.entity.Bodega bodega = new com.bodega.backend.entity.Bodega();
@@ -231,10 +238,13 @@ public class AuthController {
     public ResponseEntity<?> vincularTerminal(
             @Valid @RequestBody com.bodega.backend.dto.VincularTerminalRequestDTO dto,
             HttpServletRequest request) {
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
         try {
             com.bodega.backend.dto.VincularTerminalResponseDTO res = terminalService.vincularTerminal(dto, clientIp);
             return ResponseEntity.ok(res);
+        } catch (org.springframework.web.server.ResponseStatusException ex) {
+            return ResponseEntity.status(ex.getStatusCode())
+                    .body(Map.of("error", ex.getReason() != null ? ex.getReason() : "Demasiados intentos."));
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("error", ex.getMessage()));
@@ -243,7 +253,7 @@ public class AuthController {
                     .body(Map.of("error", ex.getMessage()));
         } catch (Exception ex) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Error interno al vincular terminal: " + ex.getMessage()));
+                    .body(Map.of("error", "Error interno al vincular terminal."));
         }
     }
 
@@ -255,10 +265,9 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> loginCajero(
             @Valid @RequestBody com.bodega.backend.dto.LoginCajeroPinDTO dto,
             HttpServletRequest request) {
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
 
-        // 1. Validar Token Criptográfico de Terminal si se provee por Header o DTO
-        com.bodega.backend.entity.TerminalPOS terminal = null;
+        // 1. Exigir Token Criptográfico de Terminal vinculada (Fail-Closed anti brute-force)
         String rawTerminalToken = request.getHeader("X-Terminal-Token");
         if (rawTerminalToken == null || rawTerminalToken.isBlank()) {
             rawTerminalToken = dto.getTerminalToken();
@@ -270,45 +279,41 @@ public class AuthController {
             }
         }
 
-        if (rawTerminalToken != null && !rawTerminalToken.isBlank()) {
-            terminal = terminalService.validarTerminalToken(rawTerminalToken);
-            if (terminal == null) {
-                Map<String, String> err = new HashMap<>();
-                err.put("error", "Terminal POS no autorizada o desvinculada. Solicita al administrador un nuevo código de vinculación.");
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(err);
-            }
+        if (rawTerminalToken == null || rawTerminalToken.isBlank()) {
+            loginRateLimiterService.registerFailedAttempt(clientIp, "pin_sin_terminal");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Se requiere una terminal POS vinculada para iniciar sesión con PIN."));
         }
 
-        // 2. Identificar la tienda vinculada a la terminal
-        com.bodega.backend.entity.Bodega bodega = null;
-        if (terminal != null) {
-            bodega = terminal.getBodega();
-        } else if (dto.getIdBodega() != null) {
-            bodega = bodegaRepository.findById(dto.getIdBodega()).orElse(null);
-        } else if (dto.getCodigoTienda() != null && !dto.getCodigoTienda().isBlank()) {
-            String cod = dto.getCodigoTienda().trim();
-            bodega = bodegaRepository.findByRucDni(cod).orElse(null);
-            if (bodega == null && cod.matches("^[0-9]+$")) {
-                try {
-                    bodega = bodegaRepository.findById(Long.parseLong(cod)).orElse(null);
-                } catch (Exception ignored) {}
-            }
+        com.bodega.backend.entity.TerminalPOS terminal = terminalService.validarTerminalToken(rawTerminalToken);
+        if (terminal == null) {
+            loginRateLimiterService.registerFailedAttempt(clientIp, "pin_terminal_invalida");
+            Map<String, String> err = new HashMap<>();
+            err.put("error", "Terminal POS no autorizada o desvinculada. Solicita al administrador un nuevo código de vinculación.");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(err);
         }
 
-        // Mitigación de Fuerza Bruta por Cuenta, IP y Dispositivo
+        // 2. Identificar la tienda vinculada exclusivamente desde la terminal autorizada
+        com.bodega.backend.entity.Bodega bodega = terminal.getBodega();
+
+        // Mitigación de Fuerza Bruta global por bodega/usuario (desacoplado de cabeceras IP) y por terminal
         String targetUserKey = dto.getIdUsuario() != null ? ("u" + dto.getIdUsuario()) : "pin";
-        String deviceKey = terminal != null ? ("term_" + terminal.getIdTerminal()) : clientIp;
-        String rateLimiterKey = "pin_" + (bodega != null ? bodega.getIdBodega() : "anon") + "_" + targetUserKey + "_" + deviceKey;
+        String rateLimiterKey = "pin_bodega_" + (bodega != null ? bodega.getIdBodega() : "anon") + "_" + targetUserKey;
+        String terminalDeviceIpKey = "term_" + terminal.getIdTerminal() + "_" + clientIp;
 
-        if (loginRateLimiterService.isBlocked(clientIp, rateLimiterKey)) {
-            long remaining = loginRateLimiterService.getRemainingBlockMinutes(clientIp, rateLimiterKey);
+        if (loginRateLimiterService.isBlocked(terminalDeviceIpKey, rateLimiterKey)
+                || loginRateLimiterService.isBlocked(clientIp, rateLimiterKey)) {
+            long remaining = Math.max(
+                    loginRateLimiterService.getRemainingBlockMinutes(terminalDeviceIpKey, rateLimiterKey),
+                    loginRateLimiterService.getRemainingBlockMinutes(clientIp, rateLimiterKey)
+            );
             Map<String, String> err = new HashMap<>();
             err.put("error", "Demasiados intentos con PIN. Operación bloqueada temporalmente por " + remaining + " minuto(s).");
             return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(err);
         }
 
         if (bodega == null) {
-            loginRateLimiterService.registerFailedAttempt(clientIp, rateLimiterKey);
+            loginRateLimiterService.registerFailedAttempt(terminalDeviceIpKey, rateLimiterKey);
             Map<String, String> err = new HashMap<>();
             err.put("error", "Tienda o terminal no identificada. Por favor vincula tu terminal con el código de 6 dígitos.");
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
@@ -320,33 +325,27 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(err);
         }
 
-        // 3. Buscar usuario con PIN dentro de esta tienda exclusivamente
+        // 3. Buscar exclusivamente usuarios CAJERO activos de esta tienda con PIN configurado (sin fallback a password)
         Usuario usuarioAutenticado = null;
         String pinIngresado = dto.getPin().trim();
 
         if (dto.getIdUsuario() != null) {
             Usuario u = usuarioRepository.findById(dto.getIdUsuario()).orElse(null);
-            if (u != null && u.getBodega() != null && bodega.getIdBodega().equals(u.getBodega().getIdBodega()) && Boolean.TRUE.equals(u.getEstado())) {
-                boolean match = false;
-                if (u.getPin() != null && passwordEncoder.matches(pinIngresado, u.getPin())) {
-                    match = true;
-                } else if (passwordEncoder.matches(pinIngresado, u.getPassword())) {
-                    match = true;
-                }
-                if (match) {
-                    usuarioAutenticado = u;
-                }
+            if (u != null
+                    && u.getBodega() != null
+                    && bodega.getIdBodega().equals(u.getBodega().getIdBodega())
+                    && Boolean.TRUE.equals(u.getEstado())
+                    && "CAJERO".equalsIgnoreCase(u.getRol())
+                    && u.getPin() != null
+                    && passwordEncoder.matches(pinIngresado, u.getPin())) {
+                usuarioAutenticado = u;
             }
         } else {
             List<Usuario> usuariosDeTienda = usuarioRepository.findByBodega_IdBodegaAndEstadoTrue(bodega.getIdBodega());
             for (Usuario u : usuariosDeTienda) {
-                boolean match = false;
-                if (u.getPin() != null && passwordEncoder.matches(pinIngresado, u.getPin())) {
-                    match = true;
-                } else if (passwordEncoder.matches(pinIngresado, u.getPassword())) {
-                    match = true;
-                }
-                if (match) {
+                if ("CAJERO".equalsIgnoreCase(u.getRol())
+                        && u.getPin() != null
+                        && passwordEncoder.matches(pinIngresado, u.getPin())) {
                     usuarioAutenticado = u;
                     break;
                 }
@@ -354,13 +353,14 @@ public class AuthController {
         }
 
         if (usuarioAutenticado == null) {
-            loginRateLimiterService.registerFailedAttempt(clientIp, rateLimiterKey);
+            loginRateLimiterService.registerFailedAttempt(terminalDeviceIpKey, rateLimiterKey);
             Map<String, String> err = new HashMap<>();
             err.put("error", "PIN incorrecto para esta terminal.");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(err);
         }
 
         // Éxito: limpiar intentos
+        loginRateLimiterService.resetAttempts(terminalDeviceIpKey, rateLimiterKey);
         loginRateLimiterService.resetAttempts(clientIp, rateLimiterKey);
 
         Long idBodega = bodega.getIdBodega();
@@ -462,7 +462,7 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> solicitarRecuperacion(
             @Valid @RequestBody SolicitarRecuperacionDTO dto,
             HttpServletRequest request) {
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
         Map<String, String> res = recuperacionClaveService.solicitarCodigo(dto.getIdentificador(), clientIp);
         return ResponseEntity.ok(res);
     }
@@ -471,7 +471,7 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> verificarCodigo(
             @Valid @RequestBody VerificarCodigoDTO dto,
             HttpServletRequest request) {
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
         Map<String, String> res = recuperacionClaveService.verificarCodigo(dto.getIdentificador(), dto.getCodigo(), clientIp);
         return ResponseEntity.ok(res);
     }
@@ -480,29 +480,10 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> restablecerPassword(
             @Valid @RequestBody RestablecerPasswordDTO dto,
             HttpServletRequest request) {
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
         Map<String, String> res = recuperacionClaveService.restablecerPassword(
                 dto.getIdentificador(), dto.getCodigo(), dto.getNuevaPassword(), clientIp);
         return ResponseEntity.ok(res);
-    }
-
-    private String extractClientIp(HttpServletRequest request) {
-        String xf = request.getHeader("X-Forwarded-For");
-        if (xf != null && !xf.isBlank()) {
-            String firstIp = xf.split(",")[0].trim();
-            if (isValidIp(firstIp)) return firstIp;
-        }
-        String xr = request.getHeader("X-Real-IP");
-        if (xr != null && !xr.isBlank() && isValidIp(xr.trim())) {
-            return xr.trim();
-        }
-        return request.getRemoteAddr() != null ? request.getRemoteAddr().trim() : "127.0.0.1";
-    }
-
-    private boolean isValidIp(String ip) {
-        if (ip == null || ip.isBlank() || ip.length() > 45) return false;
-        // Valida IPv4 estándar o IPv6
-        return ip.matches("^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$") || ip.contains(":");
     }
 
     @PostMapping("/cambiar-password")
@@ -514,7 +495,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        String clientIp = extractClientIp(request);
+        String clientIp = ClientIpUtil.extractClientIp(request);
         String username = principal.getName();
 
         // 1. Verificación previa de Rate Limiting para evitar ataques de fuerza bruta al passwordActual
@@ -539,9 +520,10 @@ public class AuthController {
             throw new RuntimeException("La contraseña actual no es correcta.");
         }
 
-        // 4. Éxito: limpiar penalizaciones, actualizar hash y registrar fecha de cambio
+        // 4. Éxito: limpiar penalizaciones, actualizar hash, revocar PIN obsoleto y registrar fecha de cambio
         loginRateLimiterService.resetAttempts(clientIp, username);
         usuario.setPassword(passwordEncoder.encode(dto.getNuevaPassword()));
+        usuario.setPin(null);
         usuario.setFechaCambioClave(java.time.OffsetDateTime.now());
         usuarioRepository.save(usuario);
         userSecurityCacheService.evict(username);

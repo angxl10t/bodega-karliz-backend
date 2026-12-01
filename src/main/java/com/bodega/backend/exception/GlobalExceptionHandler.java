@@ -72,9 +72,47 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
+    // Respeta códigos de estado explícitos lanzados vía ResponseStatusException (429, 404, 401, etc.)
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> handleResponseStatusException(
+            org.springframework.web.server.ResponseStatusException ex) {
+        Map<String, String> error = new HashMap<>();
+        String msg = ex.getReason();
+        error.put("error", (msg != null && !msg.isBlank()) ? msg : "No se pudo completar la solicitud.");
+        return new ResponseEntity<>(error, ex.getStatusCode());
+    }
+
+    // Recursos no encontrados -> 404 Not Found
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleResourceNotFound(ResourceNotFoundException ex) {
+        Map<String, String> error = new HashMap<>();
+        String msg = ex.getMessage();
+        error.put("error", (msg != null && !msg.isBlank()) ? msg : "El recurso solicitado no existe.");
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+
+    // Errores de seguridad -> 403 Forbidden
+    @ExceptionHandler(SecurityException.class)
+    public ResponseEntity<Map<String, String>> handleSecurityException(SecurityException ex) {
+        Map<String, String> error = new HashMap<>();
+        String msg = ex.getMessage();
+        error.put("error", (msg != null && !msg.isBlank()) ? msg : "No tienes permisos suficientes para realizar esta acción.");
+        return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
+    }
+
+    // Cualquier otra subclase de AuthenticationException -> 401 Unauthorized
+    @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
+    public ResponseEntity<Map<String, String>> handleAuthenticationException(
+            org.springframework.security.core.AuthenticationException ex) {
+        Map<String, String> error = new HashMap<>();
+        error.put("error", "No autenticado o credenciales inválidas.");
+        return new ResponseEntity<>(error, HttpStatus.UNAUTHORIZED);
+    }
+
     // Atrapa reglas de negocio controladas y previene fuga de errores internos de BD
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<Map<String, String>> handleRuntimeException(RuntimeException ex) {
+        log.warn("[GlobalExceptionHandler] Error en solicitud ({}): {}", ex.getClass().getSimpleName(), ex.getMessage());
         Map<String, String> error = new HashMap<>();
         String msg = ex.getMessage();
 

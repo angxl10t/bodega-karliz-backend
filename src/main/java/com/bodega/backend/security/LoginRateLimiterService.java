@@ -15,20 +15,20 @@ import java.util.concurrent.ConcurrentHashMap;
 public class LoginRateLimiterService {
 
     private static final int MAX_FAILED_ATTEMPTS = 5;
+    private static final int MAX_GLOBAL_USER_FAILED_ATTEMPTS = 15;
+    private static final int MAX_TRACKED_KEYS = 10_000;
     private static final long BLOCK_DURATION_SECONDS = 300; // 5 minutos de bloqueo
 
     private static class AttemptRecord {
-        int failedAttempts;
-        Instant lastAttemptTime;
-        Instant blockedUntil;
+        volatile int failedAttempts;
+        volatile Instant lastAttemptTime;
+        volatile Instant blockedUntil;
 
         AttemptRecord(Instant attemptTime) {
             this.failedAttempts = 1;
             this.lastAttemptTime = attemptTime;
         }
     }
-
-    private static final int MAX_GLOBAL_USER_FAILED_ATTEMPTS = 15;
 
     private final ConcurrentHashMap<String, AttemptRecord> ipAttempts = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, AttemptRecord> userIpAttempts = new ConcurrentHashMap<>();
@@ -62,7 +62,7 @@ public class LoginRateLimiterService {
         }
         if (record.blockedUntil != null && now.isAfter(record.blockedUntil)) {
             // Desbloqueo automático al expirar la ventana de penalización
-            map.remove(key);
+            map.remove(key, record);
         }
         return false;
     }
@@ -103,7 +103,7 @@ public class LoginRateLimiterService {
 
     /**
      * Registra un intento fallido para la IP, la combinación IP + usuario y el contador global de usuario.
-     * Aplica tarpit (retraso progresivo) para estrangular bots de fuerza bruta.
+     * Sin Thread.sleep síncrono para evitar saturación del pool de hilos HTTP de Tomcat.
      */
     public void registerFailedAttempt(String ip, String username) {
         Instant now = Instant.now();
@@ -114,21 +114,24 @@ public class LoginRateLimiterService {
         if (!cleanUser.isEmpty()) {
             recordFailedAttempt(globalUserAttempts, cleanUser, now, MAX_GLOBAL_USER_FAILED_ATTEMPTS);
         }
+    }
 
-        // Tarpit defensivo: retardo progresivo (350ms * intentos) para desarmar automatizaciones masivas
-        AttemptRecord rec = userIpAttempts.get(getCompositeKey(ip, username));
-        if (rec != null && rec.failedAttempts > 1) {
-            try {
-                long delayMs = Math.min((long) rec.failedAttempts * 350L, 2000L);
-                Thread.sleep(delayMs);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        }
+    /**
+     * Registra un evento de escritura (como registro de nueva tienda) por IP sin penalizar contador de usuario.
+     */
+    public void registerWriteActionAttempt(String ip) {
+        Instant now = Instant.now();
+        recordFailedAttempt(ipAttempts, ip, now, MAX_FAILED_ATTEMPTS);
     }
 
     private void recordFailedAttempt(ConcurrentHashMap<String, AttemptRecord> map, String key, Instant now, int maxAttempts) {
         if (key == null || key.isBlank()) return;
+        if (map.size() >= MAX_TRACKED_KEYS && !map.containsKey(key)) {
+            limpiarRegistrosExpirados();
+            if (map.size() >= MAX_TRACKED_KEYS) {
+                return;
+            }
+        }
 
         map.compute(key, (k, record) -> {
             if (record == null) {

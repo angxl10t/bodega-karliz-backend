@@ -12,10 +12,14 @@ import com.bodega.backend.repository.BodegaRepository;
 import com.bodega.backend.repository.TerminalPairingCodeRepository;
 import com.bodega.backend.repository.TerminalRepository;
 import com.bodega.backend.repository.UsuarioRepository;
+import com.bodega.backend.security.LoginRateLimiterService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.security.SecureRandom;
 import java.time.OffsetDateTime;
@@ -26,20 +30,33 @@ import java.util.stream.Collectors;
 @Service
 public class TerminalService {
 
+    private static final String TERMINAL_PAIR_RATE_KEY = "terminal_pair";
+
     private final TerminalRepository terminalRepository;
     private final TerminalPairingCodeRepository pairingCodeRepository;
     private final BodegaRepository bodegaRepository;
     private final UsuarioRepository usuarioRepository;
+    private final LoginRateLimiterService loginRateLimiterService;
     private final SecureRandom secureRandom = new SecureRandom();
 
     public TerminalService(TerminalRepository terminalRepository,
                            TerminalPairingCodeRepository pairingCodeRepository,
                            BodegaRepository bodegaRepository,
                            UsuarioRepository usuarioRepository) {
+        this(terminalRepository, pairingCodeRepository, bodegaRepository, usuarioRepository, null);
+    }
+
+    @Autowired
+    public TerminalService(TerminalRepository terminalRepository,
+                           TerminalPairingCodeRepository pairingCodeRepository,
+                           BodegaRepository bodegaRepository,
+                           UsuarioRepository usuarioRepository,
+                           LoginRateLimiterService loginRateLimiterService) {
         this.terminalRepository = terminalRepository;
         this.pairingCodeRepository = pairingCodeRepository;
         this.bodegaRepository = bodegaRepository;
         this.usuarioRepository = usuarioRepository;
+        this.loginRateLimiterService = loginRateLimiterService;
     }
 
     /**
@@ -95,27 +112,53 @@ public class TerminalService {
      */
     @Transactional
     public VincularTerminalResponseDTO vincularTerminal(VincularTerminalRequestDTO dto, String clientIp) {
+        if (loginRateLimiterService != null && loginRateLimiterService.isBlocked(clientIp, TERMINAL_PAIR_RATE_KEY)) {
+            long remaining = loginRateLimiterService.getRemainingBlockMinutes(clientIp, TERMINAL_PAIR_RATE_KEY);
+            throw new ResponseStatusException(
+                    HttpStatus.TOO_MANY_REQUESTS,
+                    "Demasiados intentos de vinculación. Operación bloqueada temporalmente por " + remaining + " minuto(s)."
+            );
+        }
+
         String codigoLimpio = dto.getCodigoEmparejamiento() != null
                 ? dto.getCodigoEmparejamiento().trim().replaceAll("[^0-9A-Za-z]", "").toUpperCase()
                 : "";
 
         if (codigoLimpio.isBlank()) {
+            if (loginRateLimiterService != null) {
+                loginRateLimiterService.registerFailedAttempt(clientIp, TERMINAL_PAIR_RATE_KEY);
+            }
             throw new IllegalArgumentException("El código de emparejamiento es obligatorio");
         }
 
         OffsetDateTime now = OffsetDateTime.now();
-        TerminalPairingCode pairing = pairingCodeRepository.findByCodigoAndUsadoFalse(codigoLimpio)
-                .orElseThrow(() -> new IllegalArgumentException("Código de vinculación inválido o ya utilizado"));
+        TerminalPairingCode pairing = pairingCodeRepository
+                .findFirstByCodigoAndUsadoFalseOrderByFechaCreacionDesc(codigoLimpio)
+                .orElse(null);
+
+        if (pairing == null) {
+            if (loginRateLimiterService != null) {
+                loginRateLimiterService.registerFailedAttempt(clientIp, TERMINAL_PAIR_RATE_KEY);
+            }
+            throw new IllegalArgumentException("Código de vinculación inválido o ya utilizado");
+        }
 
         if (now.isAfter(pairing.getFechaExpiracion())) {
             pairing.setUsado(true);
             pairingCodeRepository.save(pairing);
+            if (loginRateLimiterService != null) {
+                loginRateLimiterService.registerFailedAttempt(clientIp, TERMINAL_PAIR_RATE_KEY);
+            }
             throw new IllegalArgumentException("El código de vinculación ha expirado. Solicita uno nuevo en el panel de Administrador");
         }
 
         Bodega bodega = pairing.getBodega();
         if (!Boolean.TRUE.equals(bodega.getEstado())) {
             throw new IllegalStateException("El local al que intentas vincularte se encuentra deshabilitado");
+        }
+
+        if (loginRateLimiterService != null) {
+            loginRateLimiterService.resetAttempts(clientIp, TERMINAL_PAIR_RATE_KEY);
         }
 
         // Marcar código como usado inmediatamente (Single Use)

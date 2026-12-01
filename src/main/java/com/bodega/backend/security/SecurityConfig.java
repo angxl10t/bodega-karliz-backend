@@ -132,9 +132,8 @@ public class SecurityConfig {
 
                 .requestMatchers("/api/pagos/webhook-yape-listener").permitAll()
 
-                // Monitores externos (UptimeRobot en plan gratuito) y Keep-Alive: permitir HEAD globalmente sin autenticacion
-
-                .requestMatchers(org.springframework.http.HttpMethod.HEAD, "/**").permitAll()
+                // Monitores externos (UptimeRobot en plan gratuito) y Keep-Alive: permitir HEAD solo en endpoints de salud y raíz
+                .requestMatchers(org.springframework.http.HttpMethod.HEAD, "/api/health", "/api/health/**", "/health", "/health/**", "/").permitAll()
 
                 .requestMatchers("/api/health", "/api/health/**", "/health", "/health/**", "/").permitAll()
 
@@ -221,29 +220,15 @@ public class SecurityConfig {
         // Restricción estricta de orígenes autorizados: GitHub Pages oficial y entornos locales de desarrollo/pruebas
 
         configuration.setAllowedOriginPatterns(List.of(
-
             "https://cajaya-api.onrender.com",
-
-            "https://*.onrender.com",
-
             "https://bodega-karliz-backend.onrender.com",
-
             "https://cajaya-pos.onrender.com",
-
             "https://bodega-karliz.onrender.com",
-
             "https://angxl10t.github.io",
-
-            "https://*.github.io",
-
             "http://localhost:*",
-
             "https://localhost:*",
-
             "http://127.0.0.1:*",
-
             "https://127.0.0.1:*"
-
         ));
 
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"));

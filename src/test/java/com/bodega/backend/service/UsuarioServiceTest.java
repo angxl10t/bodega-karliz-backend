@@ -42,6 +42,7 @@ public class UsuarioServiceTest {
     private UsuarioService usuarioService;
 
     private Bodega bodega1;
+    private Usuario adminSesionBodega1;
 
     @BeforeEach
     void setUp() {
@@ -49,6 +50,24 @@ public class UsuarioServiceTest {
         bodega1.setIdBodega(1L);
         bodega1.setNombreComercial("Bodega KARLIZ");
         bodega1.setPlan("PRO");
+
+        adminSesionBodega1 = new Usuario();
+        adminSesionBodega1.setIdUsuario(1L);
+        adminSesionBodega1.setUsername("admin_karliz");
+        adminSesionBodega1.setRol("ADMIN");
+        adminSesionBodega1.setEstado(true);
+        adminSesionBodega1.setBodega(bodega1);
+
+        org.springframework.security.core.Authentication auth = mock(org.springframework.security.core.Authentication.class);
+        lenient().when(auth.isAuthenticated()).thenReturn(true);
+        lenient().when(auth.getName()).thenReturn("admin_karliz");
+        org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(auth);
+        lenient().when(usuarioRepository.findByUsernameIgnoreCase("admin_karliz")).thenReturn(Optional.of(adminSesionBodega1));
+    }
+
+    @org.junit.jupiter.api.AfterEach
+    void tearDown() {
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
     }
 
     @Test
@@ -58,7 +77,6 @@ public class UsuarioServiceTest {
         dto.setPassword("claveSegura123");
         dto.setRol("CAJERO");
 
-        when(bodegaRepository.findById(1L)).thenReturn(Optional.of(bodega1));
         when(usuarioRepository.findByUsernameIgnoreCase("cajero_juan")).thenReturn(Optional.empty());
         when(passwordEncoder.encode("claveSegura123")).thenReturn("encodedPassword");
 
@@ -94,7 +112,6 @@ public class UsuarioServiceTest {
         existenteActivo.setEstado(true);
         existenteActivo.setBodega(bodega1);
 
-        when(bodegaRepository.findById(1L)).thenReturn(Optional.of(bodega1));
         when(usuarioRepository.findByUsernameIgnoreCase("cajero_juan")).thenReturn(Optional.of(existenteActivo));
 
         RuntimeException ex = assertThrows(RuntimeException.class, () -> usuarioService.crearUsuario(dto));
@@ -116,7 +133,6 @@ public class UsuarioServiceTest {
         existenteInactivo.setEstado(false);
         existenteInactivo.setBodega(bodega1);
 
-        when(bodegaRepository.findById(1L)).thenReturn(Optional.of(bodega1));
         when(usuarioRepository.findByUsernameIgnoreCase("cajero_juan")).thenReturn(Optional.of(existenteInactivo));
         when(passwordEncoder.encode("nuevaClave2026")).thenReturn("newEncodedPassword");
         when(usuarioRepository.save(existenteInactivo)).thenReturn(existenteInactivo);
@@ -147,7 +163,6 @@ public class UsuarioServiceTest {
         existenteOtraBodega.setEstado(true);
         existenteOtraBodega.setBodega(otraBodega);
 
-        when(bodegaRepository.findById(1L)).thenReturn(Optional.of(bodega1));
         when(usuarioRepository.findByUsernameIgnoreCase("cajero1")).thenReturn(Optional.of(existenteOtraBodega));
 
         RuntimeException ex = assertThrows(RuntimeException.class, () -> usuarioService.crearUsuario(dto));
@@ -175,7 +190,6 @@ public class UsuarioServiceTest {
         dto.setPassword("1234");
         dto.setRol("CAJERO");
 
-        when(bodegaRepository.findById(1L)).thenReturn(Optional.of(bodega1));
         when(usuarioRepository.findByUsernameIgnoreCase("cajero_pin")).thenReturn(Optional.empty());
         when(passwordEncoder.encode("1234")).thenReturn("encodedPin1234");
 
@@ -324,5 +338,34 @@ public class UsuarioServiceTest {
         assertTrue(ex.getMessage().contains("No puedes eliminar tu propia cuenta"));
         verify(usuarioRepository, never()).delete(any());
         org.springframework.security.core.context.SecurityContextHolder.clearContext();
+    }
+
+    @Test
+    void testCrearUsuario_SinSesion_LanzaAccessDeniedException() {
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+
+        UsuarioDTO dto = new UsuarioDTO();
+        dto.setUsername("cajero_anonimo");
+        dto.setPassword("clave1234");
+        dto.setRol("CAJERO");
+
+        assertThrows(org.springframework.security.access.AccessDeniedException.class, () ->
+                usuarioService.crearUsuario(dto));
+        verify(usuarioRepository, never()).save(any());
+    }
+
+    @Test
+    void testCambiarEstado_OtroAdminPorAdminNormal_LanzaAccessDeniedException() {
+        Usuario otroAdmin = new Usuario();
+        otroAdmin.setIdUsuario(77L);
+        otroAdmin.setUsername("otro_admin");
+        otroAdmin.setRol("ADMIN");
+        otroAdmin.setBodega(bodega1);
+
+        when(usuarioRepository.findById(77L)).thenReturn(Optional.of(otroAdmin));
+
+        assertThrows(org.springframework.security.access.AccessDeniedException.class, () ->
+                usuarioService.cambiarEstado(77L, false, "admin_karliz"));
+        verify(usuarioRepository, never()).save(any());
     }
 }
