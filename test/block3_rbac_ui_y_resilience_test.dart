@@ -19,6 +19,9 @@ import 'package:bodega_mobile/features/configuracion/configuracion_screen.dart';
 import 'package:bodega_mobile/features/fiscal/monitor_nuevo_rus_modal.dart';
 import 'package:bodega_mobile/features/home/bodega_service.dart';
 import 'package:bodega_mobile/features/home/home_screen.dart';
+import 'package:bodega_mobile/features/productos/producto_model.dart';
+import 'package:bodega_mobile/features/productos/producto_service.dart';
+import 'package:bodega_mobile/features/productos/productos_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -225,6 +228,63 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Vigente hasta el 12/12/2026'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'ProductosScreen como CAJERO sin verCostosYMargen oculta Capital Invertido y porcentajes de margen',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        FlutterSecureStorage.setMockInitialValues({
+          'jwt_token': 'cajero_token',
+          'user_rol': 'CAJERO',
+          'username': 'cajero1',
+          'id_bodega': '1',
+          'plan_bodega': 'PRO',
+        });
+        SharedPreferences.setMockInitialValues({'id_bodega': '1'});
+        PermisosCajeroService.resetMemory();
+        ProductoService.setMockProductos([
+          Producto(
+            idProducto: 1,
+            codigo: 'SKU-01',
+            nombre: 'Arroz Extra 1kg',
+            precioVenta: 4.50,
+            precioCosto: 3.00,
+            stockActual: 20.0,
+            stockMinimo: 5.0,
+          ),
+        ]);
+        BodegaService.setMockMiBodega(
+          BodegaInfo(
+            idBodega: 1,
+            nombreComercial: 'Bodega KARLIZ',
+            colorPrimario: '#2563EB',
+            plan: 'PRO',
+            estado: true,
+          ),
+        );
+        addTearDown(() {
+          ProductoService.invalidateCache();
+          BodegaService.clearCache();
+        });
+
+        await tester.pumpWidget(
+          const MaterialApp(home: Scaffold(body: ProductosScreen())),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 200));
+
+        expect(find.text('CAPITAL INVERTIDO'), findsOneWidget);
+        expect(find.text('Protegido'), findsOneWidget);
+        expect(find.text('Solo Administrador'), findsOneWidget);
+        expect(find.text('S/ 60.00'), findsNothing);
+        expect(find.textContaining('% margen'), findsNothing);
+        expect(find.textContaining('Margen '), findsNothing);
       },
     );
   });

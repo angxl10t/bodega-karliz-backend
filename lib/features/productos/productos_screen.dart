@@ -83,6 +83,8 @@ class _ProductosScreenState extends State<ProductosScreen>
   bool get _esAdmin =>
       _userRol.toUpperCase() == 'ADMIN' ||
       _userRol.toUpperCase() == 'SUPERADMIN';
+  bool get _puedeVerCostos =>
+      _esAdmin || PermisosCajeroService.currentPermisos.verCostosYMargen;
 
   final TextEditingController _searchController = TextEditingController();
   Timer? _searchDebounce;
@@ -196,6 +198,7 @@ class _ProductosScreenState extends State<ProductosScreen>
         _productoService.getProductos(forceRefresh: false),
         _bodegaService.obtenerMiBodega(),
         SecureStorageService.read('tienda_slug'),
+        PermisosCajeroService.obtenerPermisos(),
       ]);
       _verificarSugerencias();
       if (mounted) {
@@ -1606,8 +1609,12 @@ class _ProductosScreenState extends State<ProductosScreen>
         final card1 = _buildCockpitCard(
           isDark: isDark,
           title: 'CAPITAL INVERTIDO',
-          value: 'S/ ${capital.toStringAsFixed(2)}',
-          subtitle: 'En ${_safeTodos.length} productos activos',
+          value: _puedeVerCostos
+              ? 'S/ ${capital.toStringAsFixed(2)}'
+              : 'Protegido',
+          subtitle: _puedeVerCostos
+              ? 'En ${_safeTodos.length} productos activos'
+              : 'Solo Administrador',
           icon: LucideIcons.coins,
           iconColor: const Color(0xFF6366F1),
           iconBg: const Color(0xFF6366F1).withValues(alpha: isDark ? 0.2 : 0.1),
@@ -1624,7 +1631,9 @@ class _ProductosScreenState extends State<ProductosScreen>
         final card3 = _buildCockpitCard(
           isDark: isDark,
           title: 'SALUD DEL INVENTARIO',
-          value: '${margen.toStringAsFixed(1)}% margen',
+          value: _puedeVerCostos
+              ? '${margen.toStringAsFixed(1)}% margen'
+              : (totalAlertas > 0 ? '$totalAlertas alertas' : 'Saludable'),
           subtitle: totalAlertas > 0
               ? '$totalAlertas en alerta • $totalOptimos óptimos'
               : 'Todo el stock en nivel óptimo',
@@ -2203,12 +2212,13 @@ class _ProductosScreenState extends State<ProductosScreen>
           LucideIcons.badgeDollarSign,
           isDark,
         ),
-        _buildSortMenuItem(
-          'margen_desc',
-          'Mayor Margen %',
-          LucideIcons.badgePercent,
-          isDark,
-        ),
+        if (_puedeVerCostos)
+          _buildSortMenuItem(
+            'margen_desc',
+            'Mayor Margen %',
+            LucideIcons.badgePercent,
+            isDark,
+          ),
         _buildSortMenuItem(
           'fifo',
           'Próximos a Vencer (FIFO)',
@@ -2624,18 +2634,20 @@ class _ProductosScreenState extends State<ProductosScreen>
                                   color: AppTheme.getAdaptiveMutedText(isDark),
                                 ),
                               ),
-                            TextSpan(
-                              text: '  •  Margen ${margen.toStringAsFixed(1)}%',
-                              style: GoogleFonts.outfit(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: margen >= 25
-                                    ? AppTheme.accentGreen
-                                    : (margen >= 15
-                                          ? const Color(0xFFD97706)
-                                          : const Color(0xFFE11D48)),
+                            if (_puedeVerCostos)
+                              TextSpan(
+                                text:
+                                    '  •  Margen ${margen.toStringAsFixed(1)}%',
+                                style: GoogleFonts.outfit(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: margen >= 25
+                                      ? AppTheme.accentGreen
+                                      : (margen >= 15
+                                            ? const Color(0xFFD97706)
+                                            : const Color(0xFFE11D48)),
+                                ),
                               ),
-                            ),
                           ],
                         ),
                         maxLines: 1,
@@ -3127,94 +3139,104 @@ class _ProductosScreenState extends State<ProductosScreen>
                                         ],
                                       ),
                                     ),
-                                    Container(
-                                      width: 1,
-                                      height: 36,
-                                      color: isDark
-                                          ? AppTheme.borderDark
-                                          : const Color(0xFFCBD5E1),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'COSTO COMPRA',
-                                            style: GoogleFonts.plusJakartaSans(
-                                              fontSize: 10,
-                                              color: isDark
-                                                  ? AppTheme.textDarkSecondary
-                                                  : const Color(0xFF64748B),
-                                              fontWeight: FontWeight.w800,
-                                              letterSpacing: 0.3,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 3),
-                                          Text(
-                                            'S/ ${costoUnit.toStringAsFixed(2)}',
-                                            style: GoogleFonts.outfit(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w800,
-                                              color: isDark
-                                                  ? Colors.white
-                                                  : AppTheme.textDark,
-                                              fontFeatures: const [
-                                                FontFeature.tabularFigures(),
-                                              ],
-                                            ),
-                                          ),
-                                        ],
+                                    if (_puedeVerCostos) ...[
+                                      Container(
+                                        width: 1,
+                                        height: 36,
+                                        color: isDark
+                                            ? AppTheme.borderDark
+                                            : const Color(0xFFCBD5E1),
                                       ),
-                                    ),
-                                    Container(
-                                      width: 1,
-                                      height: 36,
-                                      color: isDark
-                                          ? AppTheme.borderDark
-                                          : const Color(0xFFCBD5E1),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'MARGEN BRUTO',
-                                            style: GoogleFonts.plusJakartaSans(
-                                              fontSize: 10,
-                                              color: isDark
-                                                  ? AppTheme.textDarkSecondary
-                                                  : const Color(0xFF64748B),
-                                              fontWeight: FontWeight.w800,
-                                              letterSpacing: 0.3,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 3),
-                                          Text(
-                                            '${margenUnit.toStringAsFixed(1)}%',
-                                            style: GoogleFonts.outfit(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w900,
-                                              color: margenUnit >= 25
-                                                  ? AppTheme.accentGreen
-                                                  : (margenUnit >= 15
-                                                        ? const Color(
-                                                            0xFFD97706,
-                                                          )
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'COSTO COMPRA',
+                                              style:
+                                                  GoogleFonts.plusJakartaSans(
+                                                    fontSize: 10,
+                                                    color: isDark
+                                                        ? AppTheme
+                                                              .textDarkSecondary
                                                         : const Color(
-                                                            0xFFE11D48,
-                                                          )),
-                                              fontFeatures: const [
-                                                FontFeature.tabularFigures(),
-                                              ],
+                                                            0xFF64748B,
+                                                          ),
+                                                    fontWeight: FontWeight.w800,
+                                                    letterSpacing: 0.3,
+                                                  ),
                                             ),
-                                          ),
-                                        ],
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              'S/ ${costoUnit.toStringAsFixed(2)}',
+                                              style: GoogleFonts.outfit(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w800,
+                                                color: isDark
+                                                    ? Colors.white
+                                                    : AppTheme.textDark,
+                                                fontFeatures: const [
+                                                  FontFeature.tabularFigures(),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                    ),
+                                      Container(
+                                        width: 1,
+                                        height: 36,
+                                        color: isDark
+                                            ? AppTheme.borderDark
+                                            : const Color(0xFFCBD5E1),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'MARGEN BRUTO',
+                                              style:
+                                                  GoogleFonts.plusJakartaSans(
+                                                    fontSize: 10,
+                                                    color: isDark
+                                                        ? AppTheme
+                                                              .textDarkSecondary
+                                                        : const Color(
+                                                            0xFF64748B,
+                                                          ),
+                                                    fontWeight: FontWeight.w800,
+                                                    letterSpacing: 0.3,
+                                                  ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              '${margenUnit.toStringAsFixed(1)}%',
+                                              style: GoogleFonts.outfit(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w900,
+                                                color: margenUnit >= 25
+                                                    ? AppTheme.accentGreen
+                                                    : (margenUnit >= 15
+                                                          ? const Color(
+                                                              0xFFD97706,
+                                                            )
+                                                          : const Color(
+                                                              0xFFE11D48,
+                                                            )),
+                                                fontFeatures: const [
+                                                  FontFeature.tabularFigures(),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                 ),
                               ),
@@ -3285,16 +3307,17 @@ class _ProductosScreenState extends State<ProductosScreen>
                                       spacing: 8,
                                       runSpacing: 4,
                                       children: [
-                                        Text(
-                                          'Capital Invertido: S/ ${valorCosto.toStringAsFixed(2)}',
-                                          style: GoogleFonts.outfit(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w700,
-                                            color: isDark
-                                                ? AppTheme.textDarkSecondary
-                                                : const Color(0xFF475569),
+                                        if (_puedeVerCostos)
+                                          Text(
+                                            'Capital Invertido: S/ ${valorCosto.toStringAsFixed(2)}',
+                                            style: GoogleFonts.outfit(
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w700,
+                                              color: isDark
+                                                  ? AppTheme.textDarkSecondary
+                                                  : const Color(0xFF475569),
+                                            ),
                                           ),
-                                        ),
                                         Text(
                                           'Venta Proyectada: S/ ${valorVenta.toStringAsFixed(2)}',
                                           style: GoogleFonts.outfit(
