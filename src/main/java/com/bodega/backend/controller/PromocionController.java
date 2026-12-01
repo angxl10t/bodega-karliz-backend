@@ -22,7 +22,7 @@ public class PromocionController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'SUPERADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'CAJERO', 'SUPERADMIN')")
     public ResponseEntity<List<PromocionDTO>> listar() {
         return ResponseEntity.ok(promocionService.listarPromociones());
     }
