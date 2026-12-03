@@ -426,7 +426,7 @@ case 1:s=A.a(["canvaskit.js"],t.s)
 break
 case 2:s=A.a([r],t.s)
 break
-default:s=null}s=A.Q(s,t.N)
+default:s=null}s=A.R(s,t.N)
 return s},
 cba(){var s=A.fE().b,r=s==null?null:s.canvasKitVariant
 s=A.cea(A.c32(B.agZ,r==null?"auto":r))
@@ -707,7 +707,7 @@ q=c!=null?s.createImageBitmap(a,c):s.createImageBitmap(a)}return A.er(q,t.X).b8(
 c2v(a){var s=a.languages
 if(s==null)s=null
 else{s=B.i.hb(s,new A.aob(),t.N)
-s=A.Q(s,s.$ti.i("ao.E"))}return s},
+s=A.R(s,s.$ti.i("ao.E"))}return s},
 e2(a,b){var s=a.createElement(b)
 return s},
 ct(a){return A.iy($.b_.MG(a,t.H,t.m))},
@@ -846,7 +846,7 @@ case 4:m.bb(0)
 k=k.a
 if(k==null)throw A.x(A.oS(u.G))
 k=J.cX(t.j.a(k),new A.bH4(),t.VW)
-l=A.Q(k,k.$ti.i("ao.E"))
+l=A.R(k,k.$ti.i("ao.E"))
 q=new A.KS(l)
 s=1
 break
@@ -1298,7 +1298,7 @@ bMH(a){var s,r
 if("computedStyleMap" in a){s=a.computedStyleMap().get("font-size")
 r=s==null?null:s.value}else r=null
 return r==null?A.WT(A.CP(v.G.window,a).getPropertyValue("font-size")):r},
-c_W(){var s=t.s5,r=A.Q(new A.wr(v.G.document.querySelectorAll('[aria-modal="true"]'),s),s.i("L.E"))
+c_W(){var s=t.s5,r=A.R(new A.wr(v.G.document.querySelectorAll('[aria-modal="true"]'),s),s.i("L.E"))
 if(r.length===0)return null
 return B.i.gam(r)},
 bOa(a){var s=a===B.tZ?"assertive":"polite",r=A.e2(v.G.document,"flt-announcement-"+s),q=r.style
@@ -4372,7 +4372,7 @@ else if(!1===a)return"false"
 else if(a==null)return"null"
 s=J.a5(a)
 return s},
-R(a,b,c,d,e,f){return new A.Ln(a,c,d,e,f)},
+S(a,b,c,d,e,f){return new A.Ln(a,c,d,e,f)},
 clK(a,b,c,d,e,f){return new A.Ln(a,c,d,e,f)},
 v7(a,b,c,d,e,f){return new A.Ln(a,c,d,e,f)},
 iM(a){var s,r=$.bS9
@@ -7067,11 +7067,11 @@ if(b)return r
 r.$flags=1
 return r},
 bR9(a,b,c){var s
-if(b)s=A.Q(a,c)
-else{s=A.Q(a,c)
+if(b)s=A.R(a,c)
+else{s=A.R(a,c)
 s.$flags=1
 s=s}return s},
-Q(a,b){var s,r
+R(a,b){var s,r
 if(Array.isArray(a))return A.a(a.slice(0),b.i("a_<0>"))
 s=A.a([],b.i("a_<0>"))
 for(r=J.bq(a);r.F();)s.push(r.gU(r))
@@ -7094,7 +7094,7 @@ if(s)c=o
 return A.bSc(b>0||c<o?p.slice(b,c):p)}if(t.u9.b(a))return A.c82(a,b,c)
 if(r)a=J.x6(a,c)
 if(b>0)a=J.BR(a,b)
-s=A.Q(a,t.S)
+s=A.R(a,t.S)
 return A.bSc(s)},
 bL6(a){return A.eP(a)},
 c82(a,b,c){var s=a.length
@@ -9204,7 +9204,7 @@ this.a=b},
 J6:function J6(a,b,c){this.c=a
 this.d=b
 this.a=c},
-S(a,b,c,d,e,f,g){return new A.pL(c,g,f,a,d,b,e)},
+Q(a,b,c,d,e,f,g){return new A.pL(c,g,f,a,d,b,e)},
 Ce(a){var s,r,q,p,o,n=B.b.A(a.toLowerCase()),m=n.length
 if(m===0)return n
 for(s=null,r=0;r<m;++r){q=n.charCodeAt(r)
@@ -9230,14 +9230,14 @@ $.xy.q(0,a,b)},
 c0U(){var s,r,q,p,o,n,m,l=$.bOM
 if(l!=null)return l
 s=A.O(t.N,t.ha)
-for(l=$.WX(),r=0;r<340;++r){q=l[r]
+for(l=$.WX(),r=0;r<360;++r){q=l[r]
 for(p=q.f,o=p.length,n=0;n<p.length;p.length===o||(0,A.T)(p),++n){m=B.b.A(p[n])
 if(m.length!==0)s.q(0,m,q)}}return $.bOM=s},
 bOP(){var s,r=$.bOO
 if(r!=null)return r
 r=$.WX()
 s=A.ab(r).i("V<1,GL>")
-r=A.Q(new A.V(r,new A.alM(),s),s.i("ao.E"))
+r=A.R(new A.V(r,new A.alM(),s),s.i("ao.E"))
 r.$flags=1
 return $.bOO=r},
 bON(a){var s,r,q,p,o=null,n=A.WV(A.WV(A.WV(A.WV(A.Ce(a),$.bXo(),new A.alI(),o),$.bXp(),new A.alJ(),o),$.bXm(),new A.alK(),o),$.bXn(),new A.alL(),o),m=$.bXr().p6(0,n),l=A.bh(t.N)
@@ -9297,7 +9297,7 @@ c9D(a){var s,r=a.b,q=A.Ce(r),p=A.Ce(a.c),o=A.Ce(a.d)
 r=A.bON(r)
 s=a.r
 s=new A.V(s,A.cdp(),A.ab(s).i("V<1,z>")).tH(0,new A.bb_())
-s=A.Q(s,s.$ti.i("L.E"))
+s=A.R(s,s.$ti.i("L.E"))
 s.$flags=1
 return new A.GL(a,q,p,o,r,s)},
 pL:function pL(a,b,c,d,e,f,g){var _=this
@@ -9451,20 +9451,20 @@ if(r!=null){q=A.bOU(r,a)
 if(q!=null){B.lB.h(0,r)
 return new A.a4S(q)}}return null},
 c9k(a,b){var s,r,q,p,o=b.e,n=A.ab(o).i("V<1,z>")
-o=A.Q(new A.V(o,A.bMh(),n),n.i("ao.E"))
+o=A.R(new A.V(o,A.bMh(),n),n.i("ao.E"))
 o.$flags=1
 n=b.f
 s=A.ab(n).i("V<1,a2C>")
-n=A.Q(new A.V(n,new A.aVZ(),s),s.i("ao.E"))
+n=A.R(new A.V(n,new A.aVZ(),s),s.i("ao.E"))
 n.$flags=1
 s=b.d
 r=A.ab(s).i("V<1,z>")
 q=new A.V(s,A.bMh(),r).tH(0,new A.aW_())
 p=q.$ti.i("hM<1,a2C>")
-q=A.Q(new A.hM(q,new A.aW0(),p),p.i("L.E"))
+q=A.R(new A.hM(q,new A.aW0(),p),p.i("L.E"))
 q.$flags=1
 s=new A.V(s,A.bMh(),r).tH(0,new A.aW1())
-s=A.Q(s,s.$ti.i("L.E"))
+s=A.R(s,s.$ti.i("L.E"))
 s.$flags=1
 return new A.Gh(a,o,n,q,s)},
 hk:function hk(a,b){this.a=a
@@ -9955,7 +9955,7 @@ if($.iK!==g){s=1
 break}if(n.b===200){m=t.j.a(B.af.b0(0,B.a3.b_(0,n.w),null))
 k=J.bIB(m,t.f)
 k=A.o5(k,new A.azm(),k.$ti.i("L.E"),t.Kk)
-j=A.Q(k,A.K(k).i("L.E"))
+j=A.R(k,A.K(k).i("L.E"))
 l=j
 $.BM().sv(0,l)
 k=l
@@ -10121,7 +10121,7 @@ if(i==null)i=new A.aR(Date.now(),0,!1)
 h=t.kc.a(b.h(a1,"detalles"))
 if(h==null)h=d
 else{h=J.cX(h,new A.azX(),t.iP)
-h=A.Q(h,h.$ti.i("ao.E"))}if(h==null)h=A.a([],t.Kf)
+h=A.R(h,h.$ti.i("ao.E"))}if(h==null)h=A.a([],t.Kf)
 g=A.at(b.h(a1,"estadoSync"))
 if(g==null)g="PENDIENTE"
 f=A.aG(b.h(a1,"intentosSync"))
@@ -12493,7 +12493,7 @@ n=n==null?h:J.a5(n)
 m=t.kc.a(a.h(0,"items"))
 if(m==null)m=[]
 m=J.cX(m,new A.aBb(),t.ZR)
-m=A.Q(m,m.$ti.i("ao.E"))
+m=A.R(m,m.$ti.i("ao.E"))
 l=A.aG(a.h(0,"total"))
 if(l==null)l=h
 if(l==null)l=0
@@ -12524,7 +12524,7 @@ $.aiE().sv(0,0)
 $.aiD().sv(0,!1)
 $.aB6=null},
 c5C(){var s=A.ab($.hd).i("aC<1>")
-s=A.Q(new A.aC($.hd,new A.aB7(),s),s.i("L.E"))
+s=A.R(new A.aC($.hd,new A.aB7(),s),s.i("L.E"))
 return s},
 a1W(){var s=0,r=A.t(t.H),q=1,p=[],o,n,m,l,k,j,i,h,g,f,e,d,c
 var $async$a1W=A.u(function(a,a0){if(a===1){p.push(a0)
@@ -12660,7 +12660,7 @@ a4=b1.y
 a5=b1.z
 a6=b1.w
 a7=A.ab(a6).i("V<1,ay<z,W?>>")
-a7=A.Q(new A.V(a6,new A.aAY(),a7),a7.i("ao.E"))
+a7=A.R(new A.V(a6,new A.aAY(),a7),a7.i("ao.E"))
 a8=t.N
 l=A.ak(["idPedido",b,"codigoPedido",a,"nombreCliente",a0,"telefonoCliente",a1,"notas",a2,"total",a3,"ahorroPromociones",a4,"incluyeRetornables",a5,"items",a7],a8,t.X)
 a8=A.ak(["Content-Type","application/json"],a8,a8)
@@ -12789,7 +12789,7 @@ s=7
 return A.j(A.a1U(),$async$pG)
 case 7:n=b
 l=A.ab($.hd).i("V<1,ay<z,@>>")
-l=A.Q(new A.V($.hd,new A.aB0(),l),l.i("ao.E"))
+l=A.R(new A.V($.hd,new A.aB0(),l),l.i("ao.E"))
 m=B.af.fC(l,null)
 s=8
 return A.j(o.fd("String",n,m),$async$pG)
@@ -12993,7 +12993,7 @@ if(r==null)r=[]
 q=s.a(q.h(a,"abonosRecientes"))
 if(q==null)q=null
 else{q=J.cX(q,new A.aqb(),t.zn)
-q=A.Q(q,q.$ti.i("ao.E"))}return new A.a_1(r,q==null?A.a([],t.Ky):q)},
+q=A.R(q,q.$ti.i("ao.E"))}return new A.a_1(r,q==null?A.a([],t.Ky):q)},
 Mo:function Mo(a,b){this.a=a
 this.b=b},
 f0:function f0(a,b,c,d,e,f,g,h,i,j){var _=this
@@ -13531,7 +13531,7 @@ o=o==null?n:o.w0()}else o=n
 l=t.kc.a(l.h(a,"detalles"))
 if(l==null)l=n
 else{l=J.cX(l,new A.amA(),t.fS)
-l=A.Q(l,l.$ti.i("ao.E"))}return new A.mC(k,s,r,q,p,o,l==null?A.a([],t.L2):l)},
+l=A.R(l,l.$ti.i("ao.E"))}return new A.mC(k,s,r,q,p,o,l==null?A.a([],t.L2):l)},
 ux:function ux(a,b,c){this.a=a
 this.b=b
 this.c=c},
@@ -14281,11 +14281,11 @@ j=t.kc
 i=j.a(b.h(a0,"productosEstrella"))
 if(i==null)i=c
 else{i=J.cX(i,new A.and(),t.CX)
-i=A.Q(i,i.$ti.i("ao.E"))}if(i==null)i=A.a([],t.fq)
+i=A.R(i,i.$ti.i("ao.E"))}if(i==null)i=A.a([],t.fq)
 h=j.a(b.h(a0,"productosHueso"))
 if(h==null)h=c
 else{h=J.cX(h,new A.ane(),t.wG)
-h=A.Q(h,h.$ti.i("ao.E"))}if(h==null)h=A.a([],t.AM)
+h=A.R(h,h.$ti.i("ao.E"))}if(h==null)h=A.a([],t.AM)
 g=A.aG(b.h(a0,"totalCapitalInmovilizado"))
 if(g==null)g=c
 if(g==null)g=0
@@ -14295,7 +14295,7 @@ if(f==null)f=0
 j=j.a(b.h(a0,"distribucionHoraria"))
 if(j==null)j=c
 else{j=J.cX(j,new A.anf(),t.iu)
-j=A.Q(j,j.$ti.i("ao.E"))}if(j==null)j=A.a([],t.db)
+j=A.R(j,j.$ti.i("ao.E"))}if(j==null)j=A.a([],t.db)
 e=b.h(a0,"horaPicoMaxima")
 e=e==null?c:J.a5(e)
 if(e==null)e="19:00 a 20:00"
@@ -17943,7 +17943,7 @@ if(r==null)r="Ticket en Espera"
 q=t.kc.a(a.h(0,"items"))
 if(q==null)q=[]
 q=J.cX(q,new A.aLm(),t.A9)
-q=A.Q(q,q.$ti.i("ao.E"))
+q=A.R(q,q.$ti.i("ao.E"))
 p=a.h(0,"cliente")!=null?A.YI(A.jc(t.f.a(a.h(0,"cliente")),t.N,t.z)):k
 o=a.h(0,"metodoPago")
 o=o==null?k:J.a5(o)
@@ -18058,7 +18058,7 @@ s=7
 return A.j(A.a5G(),$async$AH)
 case 7:n=b
 l=A.ab($.ln).i("V<1,ay<z,@>>")
-l=A.Q(new A.V($.ln,new A.aLg(),l),l.i("ao.E"))
+l=A.R(new A.V($.ln,new A.aLg(),l),l.i("ao.E"))
 m=B.af.fC(l,null)
 s=8
 return A.j(o.fd("String",n,m),$async$AH)
@@ -18132,7 +18132,7 @@ a1=A.at(a5.h(a7,"sunatXmlUrl"))
 a5=t.kc.a(a5.h(a7,"detalles"))
 if(a5==null)a5=a2
 else{a5=J.cX(a5,new A.aLr(),t.st)
-a5=A.Q(a5,a5.$ti.i("ao.E"))}return A.bTW(r,q,a5==null?A.a([],t.uG):a5,j,d,i,l,s,a6,p,n,g,e,a,c,b,a0,a1,f,o,h,k,m)},
+a5=A.R(a5,a5.$ti.i("ao.E"))}return A.bTW(r,q,a5==null?A.a([],t.uG):a5,j,d,i,l,s,a6,p,n,g,e,a,c,b,a0,a1,f,o,h,k,m)},
 bJ7(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){return new A.mz(p,j,l,q,r,n,o,i,b,d,e,m,k==null?e+j+h-m:k,c,f,h,g,a)},
 alY(a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d=null,c=J.al(a0),b=A.aG(c.h(a0,"totalEfectivo")),a=b==null?d:b
 if(a==null)a=0
@@ -18159,7 +18159,7 @@ if(m==null)m=0
 b=t.kc.a(c.h(a0,"egresos"))
 if(b==null)l=d
 else{b=J.cX(b,new A.alZ(),t.PC)
-b=A.Q(b,b.$ti.i("ao.E"))
+b=A.R(b,b.$ti.i("ao.E"))
 l=b}if(l==null)l=A.a([],t.Mb)
 b=A.aG(c.h(a0,"totalVentas"))
 if(b==null)b=d
@@ -20087,11 +20087,11 @@ if(a==b)return a
 if(a==null){s=b.a
 if(s==null)s=b
 else{r=A.ab(s).i("V<1,C>")
-s=A.Q(new A.V(s,new A.b1f(c),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.b1f(c),r),r.i("ao.E"))
 s=new A.oF(s)}return s}if(b==null){s=a.a
 if(s==null)s=a
 else{r=A.ab(s).i("V<1,C>")
-s=A.Q(new A.V(s,new A.b1g(c),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.b1g(c),r),r.i("ao.E"))
 s=new A.oF(s)}return s}s=A.a([],t.W)
 for(r=b.a,q=a.a,p=0;p<r.length;++p){o=q==null?null:q[p]
 o=A.af(o,r[p],c)
@@ -20621,7 +20621,7 @@ _.e=c},
 N5:function N5(a){this.a=a
 this.b=0},
 c7V(a){var s=t.ZK
-s=A.Q(new A.ek(new A.hM(new A.aC(A.a(B.b.A(a).split("\n"),t.s),new A.aIT(),t.Hd),A.cfd(),t.C9),s),s.i("L.E"))
+s=A.R(new A.ek(new A.hM(new A.aC(A.a(B.b.A(a).split("\n"),t.s),new A.aIT(),t.Hd),A.cfd(),t.C9),s),s.i("L.E"))
 return s},
 c7U(a){var s,r,q="<unknown>",p=$.bYG().vj(a)
 if(p==null)return null
@@ -30550,11 +30550,11 @@ return o},
 bVF(a,b,c,d,e){var s,r,q=A.a4J(null,null,t.i)
 q.u(0,b)
 q.u(0,d)
-s=A.Q(q,q.$ti.i("d8.E"))
+s=A.R(q,q.$ti.i("d8.E"))
 s.$flags=1
 r=s
 s=A.ab(r).i("V<1,C>")
-s=A.Q(new A.V(r,new A.bG5(a,b,c,d,e),s),s.i("ao.E"))
+s=A.R(new A.V(r,new A.bG5(a,b,c,d,e),s),s.i("ao.E"))
 s.$flags=1
 return new A.aVY(s,r)},
 bQo(a,b,c){var s
@@ -32335,7 +32335,7 @@ a1=a4.ga0E()
 s.aM(0,new A.ayA(r,A.c5S(j,k,m,g,f,a4.gNH(),0,n,!1,a0,o,l,h,i,d,a,b,c,e,a4.gAY(),a1,p,q).co(a4.gcZ(a4)),s))
 q=A.K(r).i("bO<1>")
 p=q.i("aC<L.E>")
-a2=A.Q(new A.aC(new A.bO(r,q),new A.ayB(s),p),p.i("L.E"))
+a2=A.R(new A.aC(new A.bO(r,q),new A.ayB(s),p),p.i("L.E"))
 q=a4.gA7()
 p=a4.gmY(a4)
 o=a4.gcc()
@@ -34265,7 +34265,7 @@ if(m===0){n.toString
 o.push(n)
 n=null}}B.i.jU(o)
 s=t.IX
-s=A.Q(new A.hp(o,new A.bFH(),s),s.i("L.E"))
+s=A.R(new A.hp(o,new A.bFH(),s),s.i("L.E"))
 return s},
 jN(){return new A.hv(A.O(t._S,t.HT),A.O(t.I7,t.M),B.t5,new A.fe("",B.dr),new A.fe("",B.dr),new A.fe("",B.dr),new A.fe("",B.dr),new A.fe("",B.dr),B.mh,B.aC,B.iq,B.yX,B.t4)},
 bFM(a,b,c,d){var s
@@ -35514,7 +35514,7 @@ _.a=i},
 agE:function agE(){},
 Ix(a,b,c,d,e){return new A.Iw(a,b,d,e,c,null)},
 c0a(a,b){return new A.dC(b,!1,a,new A.bv(a.a,t.Ll))},
-c09(a,b){var s=A.Q(b,t.l)
+c09(a,b){var s=A.R(b,t.l)
 if(a!=null)s.push(a)
 return A.dz(B.R,s,B.F,B.bw,null)},
 wo:function wo(a,b,c,d){var _=this
@@ -36679,7 +36679,7 @@ return A.bUu(A.dl(s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,b,!0,s,a,s,s,s,s,s,d),c)},
 bUu(a,b){var s,r=b.c
 if(r==null)r=null
 else{s=A.ab(r).i("V<1,i0>")
-r=A.Q(new A.V(r,new A.bjT(a),s),s.i("ao.E"))}s=b.a
+r=A.R(new A.V(r,new A.bjT(a),s),s.i("ao.E"))}s=b.a
 s=s==null?null:s.be(a)
 if(s==null)s=a
 return A.eR(r,b.y,b.e,b.f,b.r,b.d,b.x,b.w,b.z,s,b.b)},
@@ -37294,10 +37294,10 @@ bJq(a,b,c){var s=a.b
 return B.j.bd(Math.abs(b.b-s),Math.abs(c.b-s))},
 bJp(a,b,c){var s=a.a
 return B.j.bd(Math.abs(b.a-s),Math.abs(c.a-s))},
-bPE(a,b){var s=A.Q(b,b.$ti.i("L.E"))
+bPE(a,b){var s=A.R(b,b.$ti.i("L.E"))
 A.tV(s,new A.ao_(a),t.mx)
 return s},
-bPD(a,b){var s=A.Q(b,b.$ti.i("L.E"))
+bPD(a,b){var s=A.R(b,b.$ti.i("L.E"))
 A.tV(s,new A.anZ(a),t.mx)
 return s},
 bPF(a,b){var s=J.x7(b)
@@ -37524,7 +37524,7 @@ q=b.as
 if(a.as!==q)return q?-1:1
 return 0},
 c2P(a,b){var s=A.ab(b).i("V<1,ho>")
-s=A.Q(new A.V(b,new A.apt(),s),s.i("ao.E"))
+s=A.R(new A.V(b,new A.apt(),s),s.i("ao.E"))
 return A.c26(!0,s,a,B.ahU,!0,B.a07,null)},
 bJy(a){var s
 try{a.ff()}catch(s){a.a7Z()}a.w=B.aG4
@@ -38315,7 +38315,7 @@ if(n==null)n=k.a=A.a([],o)
 n.push(new A.H8(p,l))}}j=k.a
 if(j==null)return new A.dE(h,t.re)
 return A.fx(new A.V(j,new A.bGf(),A.ab(j).i("V<1,aW<@>>")),i).b8(new A.bGg(k,h),t.e3)},
-c4r(a,b,c){var s=t.Gk,r=A.Q(b.J(s).r.a.d,t.gu)
+c4r(a,b,c){var s=t.Gk,r=A.R(b.J(s).r.a.d,t.gu)
 if(c==null){s=b.J(s).r.f
 s.toString}else s=c
 return new A.vk(s,r,a,!1,null)},
@@ -41154,7 +41154,7 @@ return A.bUt(A.dl(s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,b,!0,s,a,s,s,s,s,s,d),c)},
 bUt(a,b){var s,r=b.c
 if(r==null)r=null
 else{s=A.ab(r).i("V<1,i0>")
-r=A.Q(new A.V(r,new A.bjS(a),s),s.i("ao.E"))}s=b.a
+r=A.R(new A.V(r,new A.bjS(a),s),s.i("ao.E"))}s=b.a
 s=s==null?null:s.be(a)
 if(s==null)s=a
 return A.eR(r,b.y,b.e,b.f,b.r,b.d,b.x,b.w,b.z,s,b.b)},
@@ -41961,7 +41961,7 @@ aM2:function aM2(){},
 aqQ:function aqQ(){},
 axM:function axM(){},
 aA6:function aA6(){},
-bFU(a){var s=A.Q(new A.V(a,new A.bFV(),A.ab(a).i("V<1,z>")),t.N)
+bFU(a){var s=A.R(new A.V(a,new A.bFV(),A.ab(a).i("V<1,z>")),t.N)
 return s},
 aqR:function aqR(){},
 bFV:function bFV(){},
@@ -42146,7 +42146,7 @@ n=!(n.r==null&&n.w==null)}else n=!0
 if(n)break}return s.dh(a,0,r)}if(q instanceof A.iu){n=q.d
 m=A.bSG(n,b)
 if(m===n)continue
-n=A.Q(s.dh(a,0,r),t._W)
+n=A.R(s.dh(a,0,r),t._W)
 if(J.dm(m))n.push(new A.iu(q.a,q.b,q.c,m,q.e))
 return n}}return a},
 c6X(a){var s,r=J.al(a)
@@ -42354,7 +42354,7 @@ for(s=0;s<a.length;++s){r=a[s]
 q=b.b4b(r)
 q.toString
 p.q(0,r,q)}return p},
-WP(a,b){var s=t.s,r=A.Q(A.a(a.split("/"),s),t.N)
+WP(a,b){var s=t.s,r=A.R(A.a(a.split("/"),s),t.N)
 B.i.u(r,A.a(b.split("/"),s))
 return"/"+new A.aC(r,new A.bGR(),A.ab(r).i("aC<1>")).bD(0,"/")},
 bFS:function bFS(){},
@@ -42459,7 +42459,7 @@ return A.j(A.bOk($.Ib()),$async$tU)
 case 9:g=b.bWg=a1
 case 8:if(g==null)g=null
 else{j=t.N
-j=A.Q(J.kN(J.Ig(g.a),j),j)
+j=A.R(J.kN(J.Ig(g.a),j),j)
 g=g.b
 B.i.u(j,new A.bO(g,A.K(g).i("bO<1>")))
 g=j}l=A.ce_(h,g)
@@ -43736,7 +43736,7 @@ return new A.Y(r.kr(0,B.kL)-r.kr(0,B.pa),q.kr(0,B.kL)-q.kr(0,B.pa))},
 ceI(a,b){var s,r,q,p=null,o=a.c
 if(o.length===0)return a
 s=A.ab(o).i("V<1,B>")
-r=A.Q(new A.V(o,new A.bHC(b),s),s.i("ao.E"))
+r=A.R(new A.V(o,new A.bHC(b),s),s.i("ao.E"))
 q=r.length===4?A.a([r[1],r[0],r[3],r[2]],t.yv):r
 return A.bIT(p,p,q,a.d,p,p,a.r,p,p,a.y,a.z,a.Q,a.as,p,a.ax,p,p)},
 bHp:function bHp(){},
@@ -44004,7 +44004,7 @@ c3R(a){var s,r,q=A.ced(a,new A.asM(),t.UR,t.K)
 for(s=new A.ey(q,q.r,q.e);s.F();)J.aiS(s.d,new A.asN())
 s=A.K(q).i("ea<1,2>")
 r=s.i("hp<L.E,oI>")
-s=A.Q(new A.hp(new A.ea(q,s),new A.asO(),r),r.i("L.E"))
+s=A.R(new A.hp(new A.ea(q,s),new A.asO(),r),r.i("L.E"))
 return s},
 c9y(a,b){var s=new A.b92(a).$0()
 return new A.jS(s,!0,null)},
@@ -47140,7 +47140,7 @@ s.fA(0)}}},
 aF1(a2){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1
 if(a2.a===0)return A.a([],t.Qg)
 s=A.K(a2).i("bO<1>")
-r=A.Q(new A.bO(a2,s),s.i("L.E"))
+r=A.R(new A.bO(a2,s),s.i("L.E"))
 q=$.aB().gln().gnP()
 s=t.Te
 p=A.O(s,t.S)
@@ -47157,7 +47157,7 @@ n.I(0,e)}d=p.h(0,e)
 d.toString
 p.q(0,e,d+i)
 o.h(0,e).push(j)}}s=n.$ti.i("d8.E")
-m=A.Q(n,s)
+m=A.R(n,s)
 l=m.length
 i=q.e
 k=0
@@ -47174,7 +47174,7 @@ g.toString
 h=o.h(0,e)
 h.toString
 B.i.u(g,h)}}}a=A.a([],t.Qg)
-while(n.a!==0){m=A.Q(n,s)
+while(n.a!==0){m=A.R(n,s)
 a0=this.aSj(m,p,q)
 a.push(a0)
 n.R(0,a0)
@@ -47192,7 +47192,7 @@ if(b!=null&&n.j(0,b)){d=p.h(0,b)
 d.toString
 p.q(0,b,d-l)}}}a2.q(0,j,0)}n.xm(new A.aqp(p),!0)}return a},
 aSj(a,b,c){var s,r,q,p,o,n,m,l=this.aG8(c.c)
-for(s=l.length,r=A.ab(a).i("aC<1>"),q=r.i("L.E"),p=0;p<s;++p){o=A.Q(new A.aC(a,new A.aqw(l[p],b),r),q)
+for(s=l.length,r=A.ab(a).i("aC<1>"),q=r.i("L.E"),p=0;p<s;++p){o=A.R(new A.aC(a,new A.aqw(l[p],b),r),q)
 if(o.length!==0)return B.i.ga_(this.a8a(o,b))}n=this.a8a(a,b)
 if(n.length===1)return B.i.ga_(n)
 for(p=0;p<7;++p){m=A.c3d(n,new A.aqx(B.afR[p]))
@@ -47388,7 +47388,7 @@ t.P.a(a)
 s=J.al(a)
 r=A.ci(s.h(a,"family"))
 s=J.cX(t.j.a(s.h(a,"fonts")),new A.bH1(),t.zq)
-s=A.Q(s,s.$ti.i("ao.E"))
+s=A.R(s,s.$ti.i("ao.E"))
 return new A.ym(r,s)},
 $S:449}
 A.bH1.prototype={
@@ -48563,7 +48563,7 @@ l.e=new A.dA(s,A.K(s).i("dA<1>")).j6(l.gaKX())
 l=m.ge3().e
 m.a=new A.dA(l,A.K(l).i("dA<1>")).j6(new A.apY(m))
 m.awr()},
-n(){var s=this,r=$.bNR(),q=r.a,p=A.K(q).i("bO<1>"),o=A.Q(new A.bO(q,p),p.i("L.E"))
+n(){var s=this,r=$.bNR(),q=r.a,p=A.K(q).i("bO<1>"),o=A.R(new A.bO(q,p),p.i("L.E"))
 B.i.aM(o,r.gavs())
 r=s.p2
 if(r!=null)r.disconnect()
@@ -48594,7 +48594,7 @@ r.a0(0)
 r=s.ge3()
 q=r.b
 p=A.K(q).i("bO<1>")
-q=A.Q(new A.bO(q,p),p.i("L.E"))
+q=A.R(new A.bO(q,p),p.i("L.E"))
 B.i.aM(q,r.gb_Y())
 r.d.bb(0)
 r.e.bb(0)},
@@ -49340,7 +49340,7 @@ s=A.a([],t.xj)
 r=A.a([],t.k_)
 q=A.O(t.sT,t.E9)
 p=t.SF
-p=A.Q(new A.ek(f.a,p),p.i("L.E"))
+p=A.R(new A.ek(f.a,p),p.i("L.E"))
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){m=p[n]
@@ -49366,22 +49366,22 @@ if(c.vc(p.x)){o=c.a
 n=t.SF
 m=n.i("L.E")
 l=0
-for(;;){k=A.Q(new A.ek(o,n),m)
+for(;;){k=A.R(new A.ek(o,n),m)
 if(!(l<k.length))break
-k=A.Q(new A.ek(o,n),m)
+k=A.R(new A.ek(o,n),m)
 k=k[l]
-j=A.Q(new A.ek(p.x.a,n),m)
+j=A.R(new A.ek(p.x.a,n),m)
 k.c=j[l].c
-k=A.Q(new A.ek(p.x.a,n),m)
+k=A.R(new A.ek(p.x.a,n),m)
 k[l].c=null;++l}}p.x=c
 o=t.SF
-c=A.Q(new A.ek(c.a,o),o.i("L.E"))
+c=A.R(new A.ek(c.a,o),o.i("L.E"))
 o=A.ab(c).i("V<1,p6>")
-i=A.Q(new A.V(c,new A.aBI(),o),o.i("ao.E"))
+i=A.R(new A.V(c,new A.aBI(),o),o.i("ao.E"))
 c=p.c.d
 c.toString
 o=A.ab(c).i("V<1,aBh>")
-h=A.Q(new A.V(c,new A.aBJ(),o),o.i("ao.E"))
+h=A.R(new A.V(c,new A.aBJ(),o),o.i("ao.E"))
 s=3
 return A.j(p.b.pL(i,h,b),$async$HG)
 case 3:for(c=h.length,g=0;g<h.length;h.length===c||(0,A.T)(h),++g)h[g].n()
@@ -49407,7 +49407,7 @@ if(s!=null)s.a.remove()
 this.d.R(0,a)
 this.f.R(0,a)},
 aN0(a){var s,r,q,p,o,n,m,l=A.a([],t.EV),k=a.a,j=t.SF
-j=A.Q(new A.ek(k,j),j.i("L.E"))
+j=A.R(new A.ek(k,j),j.i("L.E"))
 s=j.length
 if(s<=A.fE().gY_())return a
 r=s-A.fE().gY_()
@@ -49426,11 +49426,11 @@ aV1(a1){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=this
 if(a1.vc(a0.x))return
 s=a1.a
 if(!B.i.d0(s,new A.aBE())){r=t.SF
-r=A.Q(new A.ek(s,r),r.i("L.E"))
+r=A.R(new A.ek(s,r),r.i("L.E"))
 q=r.length>1}else q=!0
 p=a0.aFW(a0.x,a1)
 r=A.ab(p).i("aC<1>")
-o=A.Q(new A.aC(p,new A.aBF(),r),r.i("L.E"))
+o=A.R(new A.aC(p,new A.aBF(),r),r.i("L.E"))
 n=A.bWP(o)
 for(r=n.length,m=0;m<r;++m)n[m]=o[n[m]]
 for(l=a0.b,m=0;m<a0.x.a.length;++m){if(B.i.j(p,m))continue
@@ -49473,7 +49473,7 @@ if(p[r] instanceof A.hb)m.I(0,r)
 s=!0
 break}++r}if(!s)q.push(-1);++l}return q},
 n(){var s,r,q,p=this,o=p.e,n=A.K(o).i("bO<1>")
-n=A.Q(new A.bO(o,n),n.i("L.E"))
+n=A.R(new A.bO(o,n),n.i("L.E"))
 B.i.aM(n,p.gaii())
 p.c=new A.Kp(A.O(t.sT,t.J4),A.a([],t.y8))
 p.d.a1(0)
@@ -49482,7 +49482,7 @@ p.f.a1(0)
 B.i.a1(p.w)
 B.i.a1(p.r)
 o=t.SF
-o=A.Q(new A.ek(p.x.a,o),o.i("L.E"))
+o=A.R(new A.ek(p.x.a,o),o.i("L.E"))
 n=o.length
 s=0
 for(;s<o.length;o.length===n||(0,A.T)(o),++s){r=o[s]
@@ -52615,7 +52615,7 @@ if(i.c==null){h=h.y1.a
 h===$&&A.d()
 i.c=h
 i.b.append(h)}i.a89()},
-ih(a){var s,r,q=this,p=q.e,o=A.K(p).i("bO<1>"),n=A.Q(new A.bO(p,o),o.i("L.E")),m=n.length
+ih(a){var s,r,q=this,p=q.e,o=A.K(p).i("bO<1>"),n=A.R(new A.bO(p,o),o.i("L.E")),m=n.length
 for(s=0;s<m;++s){r=p.h(0,n[s])
 if(r!=null)q.w.push(r)}q.a89()
 o=q.c
@@ -54585,7 +54585,7 @@ s.setProperty("bottom","0","")
 s.setProperty("left","0","")
 this.a.append(a)
 $.bIj()},
-awU(){var s,r,q,p,o=v.G,n=t.s5,m=A.Q(new A.wr(o.document.head.querySelectorAll('meta[name="viewport"]'),n),n.i("L.E"))
+awU(){var s,r,q,p,o=v.G,n=t.s5,m=A.R(new A.wr(o.document.head.querySelectorAll('meta[name="viewport"]'),n),n.i("L.E"))
 for(n=m.length,s=null,r=0;r<m.length;m.length===n||(0,A.T)(m),++r)s=A.bX3(m[r].getAttribute("content"))
 n=A.a(["width=device-width","initial-scale=1.0","maximum-scale=5.0"],t.s)
 if(s!=null)n.push("viewport-fit="+s.b)
@@ -56471,7 +56471,7 @@ q(a,b,c){a.$flags&2&&A.bt(a)
 if(!(b>=0&&b<a.length))throw A.x(A.ain(a,b))
 a[b]=c},
 a1a(a,b){return new A.ek(a,b.i("ek<0>"))},
-a7(a,b){var s=A.Q(a,A.ab(a).c)
+a7(a,b){var s=A.R(a,A.ab(a).c)
 this.u(s,b)
 return s},
 Oy(a,b,c){var s
@@ -56928,8 +56928,8 @@ if(p!==q.gE(q))throw A.x(A.dM(q))}return s},
 jc(a,b){return A.i8(this,b,null,A.K(this).i("ao.E"))},
 m8(a,b){return A.i8(this,0,A.lx(b,"count",t.S),A.K(this).i("ao.E"))},
 eR(a,b){var s=A.K(this).i("ao.E")
-if(b)s=A.Q(this,s)
-else{s=A.Q(this,s)
+if(b)s=A.R(this,s)
+else{s=A.R(this,s)
 s.$flags=1
 s=s}return s},
 f4(a){return this.eR(0,!0)},
@@ -59683,13 +59683,13 @@ r.sE(a,r.gE(a)-1)
 return s},
 dJ(a,b){var s=b==null?A.cds():b
 A.a4z(a,0,this.gE(a)-1,s)},
-a7(a,b){var s=A.Q(a,A.dG(a).i("aQ.E"))
+a7(a,b){var s=A.R(a,A.dG(a).i("aQ.E"))
 B.i.u(s,b)
 return s},
 dh(a,b,c){var s,r=this.gE(a)
 if(c==null)c=r
 A.fT(b,c,r,null,null)
-s=A.Q(this.H4(a,b,c),A.dG(a).i("aQ.E"))
+s=A.R(this.H4(a,b,c),A.dG(a).i("aQ.E"))
 return s},
 je(a,b){return this.dh(a,b,null)},
 H4(a,b,c){A.fT(b,c,this.gE(a),null,null)
@@ -60002,8 +60002,8 @@ d1(a){var s,r,q=this.fL(0)
 for(s=this.gaB(this);s.F();){r=s.gU(s)
 if(a.j(0,r))q.R(0,r)}return q},
 eR(a,b){var s=A.K(this).i("d8.E")
-if(b)s=A.Q(this,s)
-else{s=A.Q(this,s)
+if(b)s=A.R(this,s)
+else{s=A.R(this,s)
 s.$flags=1
 s=s}return s},
 f4(a){return this.eR(0,!0)},
@@ -61318,8 +61318,8 @@ d0(a,b){var s
 for(s=this.gaB(this);s.F();)if(b.$1(s.gU(s)))return!0
 return!1},
 eR(a,b){var s=A.dG(this).i("L.E")
-if(b)s=A.Q(this,s)
-else{s=A.Q(this,s)
+if(b)s=A.R(this,s)
+else{s=A.R(this,s)
 s.$flags=1
 s=s}return s},
 f4(a){return this.eR(0,!0)},
@@ -61376,360 +61376,360 @@ l(a){return"Instance of '"+A.a2l(this)+"'"},
 K(a,b){throw A.x(A.pC(this,b))},
 gfK(a){return A.a7(this)},
 toString(){return this.l(this)},
-$0(){return this.K(this,A.R("call","$0",0,[],[],0))},
-$1(a){return this.K(this,A.R("call","$1",0,[a],[],0))},
-$2(a,b){return this.K(this,A.R("call","$2",0,[a,b],[],0))},
-$3$4(a,b,c,d,e,f,g){return this.K(this,A.R("call","$3$4",0,[a,b,c,d,e,f,g],[],3))},
-$1$2$onError(a,b,c){return this.K(this,A.R("call","$1$2$onError",0,[a,b,c],["onError"],1))},
-$4(a,b,c,d){return this.K(this,A.R("call","$4",0,[a,b,c,d],[],0))},
-$3(a,b,c){return this.K(this,A.R("call","$3",0,[a,b,c],[],0))},
-$1$4(a,b,c,d,e){return this.K(this,A.R("call","$1$4",0,[a,b,c,d,e],[],1))},
-$5(a,b,c,d,e){return this.K(this,A.R("call","$5",0,[a,b,c,d,e],[],0))},
-$2$5(a,b,c,d,e,f,g){return this.K(this,A.R("call","$2$5",0,[a,b,c,d,e,f,g],[],2))},
-$3$6(a,b,c,d,e,f,g,h,i){return this.K(this,A.R("call","$3$6",0,[a,b,c,d,e,f,g,h,i],[],3))},
-$2$4(a,b,c,d,e,f){return this.K(this,A.R("call","$2$4",0,[a,b,c,d,e,f],[],2))},
-$4$cancelOnError$onDone$onError(a,b,c,d){return this.K(this,A.R("call","$4$cancelOnError$onDone$onError",0,[a,b,c,d],["cancelOnError","onDone","onError"],0))},
-$1$growable(a){return this.K(this,A.R("call","$1$growable",0,[a],["growable"],0))},
-$1$highContrast(a){return this.K(this,A.R("call","$1$highContrast",0,[a],["highContrast"],0))},
-$1$accessibilityFeatures(a){return this.K(this,A.R("call","$1$accessibilityFeatures",0,[a],["accessibilityFeatures"],0))},
-$2$disableAnimations$reduceMotion(a,b){return this.K(this,A.R("call","$2$disableAnimations$reduceMotion",0,[a,b],["disableAnimations","reduceMotion"],0))},
-$1$platformBrightness(a){return this.K(this,A.R("call","$1$platformBrightness",0,[a],["platformBrightness"],0))},
-$1$1(a,b){return this.K(this,A.R("call","$1$1",0,[a,b],[],1))},
-$1$locales(a){return this.K(this,A.R("call","$1$locales",0,[a],["locales"],0))},
-$1$paragraphSpacingOverride(a){return this.K(this,A.R("call","$1$paragraphSpacingOverride",0,[a],["paragraphSpacingOverride"],0))},
-$1$wordSpacingOverride(a){return this.K(this,A.R("call","$1$wordSpacingOverride",0,[a],["wordSpacingOverride"],0))},
-$1$letterSpacingOverride(a){return this.K(this,A.R("call","$1$letterSpacingOverride",0,[a],["letterSpacingOverride"],0))},
-$1$lineHeightScaleFactorOverride(a){return this.K(this,A.R("call","$1$lineHeightScaleFactorOverride",0,[a],["lineHeightScaleFactorOverride"],0))},
-$1$textScaleFactor(a){return this.K(this,A.R("call","$1$textScaleFactor",0,[a],["textScaleFactor"],0))},
-$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$scale$signalKind$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m){return this.K(this,A.R("call","$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$scale$signalKind$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m],["buttons","change","device","kind","physicalX","physicalY","pressure","pressureMax","scale","signalKind","timeStamp","viewId"],0))},
-$15$buttons$change$device$kind$onRespond$physicalX$physicalY$pressure$pressureMax$scrollDeltaX$scrollDeltaY$signalKind$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o){return this.K(this,A.R("call","$15$buttons$change$device$kind$onRespond$physicalX$physicalY$pressure$pressureMax$scrollDeltaX$scrollDeltaY$signalKind$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o],["buttons","change","device","kind","onRespond","physicalX","physicalY","pressure","pressureMax","scrollDeltaX","scrollDeltaY","signalKind","timeStamp","viewId"],0))},
-$26$buttons$change$device$distance$distanceMax$kind$obscured$orientation$physicalX$physicalY$platformData$pressure$pressureMax$pressureMin$radiusMajor$radiusMax$radiusMin$radiusMinor$scale$scrollDeltaX$scrollDeltaY$signalKind$size$tilt$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6){return this.K(this,A.R("call","$26$buttons$change$device$distance$distanceMax$kind$obscured$orientation$physicalX$physicalY$platformData$pressure$pressureMax$pressureMin$radiusMajor$radiusMax$radiusMin$radiusMinor$scale$scrollDeltaX$scrollDeltaY$signalKind$size$tilt$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6],["buttons","change","device","distance","distanceMax","kind","obscured","orientation","physicalX","physicalY","platformData","pressure","pressureMax","pressureMin","radiusMajor","radiusMax","radiusMin","radiusMinor","scale","scrollDeltaX","scrollDeltaY","signalKind","size","tilt","timeStamp","viewId"],0))},
-$1$accessibleNavigation(a){return this.K(this,A.R("call","$1$accessibleNavigation",0,[a],["accessibleNavigation"],0))},
-$1$semanticsEnabled(a){return this.K(this,A.R("call","$1$semanticsEnabled",0,[a],["semanticsEnabled"],0))},
-$6$device$pressureMax$signalKind$timeStamp$viewId(a,b,c,d,e,f){return this.K(this,A.R("call","$6$device$pressureMax$signalKind$timeStamp$viewId",0,[a,b,c,d,e,f],["device","pressureMax","signalKind","timeStamp","viewId"],0))},
-$3$data$details$event(a,b,c){return this.K(this,A.R("call","$3$data$details$event",0,[a,b,c],["data","details","event"],0))},
-$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$signalKind$tilt$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m){return this.K(this,A.R("call","$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$signalKind$tilt$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m],["buttons","change","device","kind","physicalX","physicalY","pressure","pressureMax","signalKind","tilt","timeStamp","viewId"],0))},
-$1$style(a){return this.K(this,A.R("call","$1$style",0,[a],["style"],0))},
-$2$priority$scheduler(a,b){return this.K(this,A.R("call","$2$priority$scheduler",0,[a,b],["priority","scheduler"],0))},
-$1$allowPlatformDefault(a){return this.K(this,A.R("call","$1$allowPlatformDefault",0,[a],["allowPlatformDefault"],0))},
-$3$replace$state(a,b,c){return this.K(this,A.R("call","$3$replace$state",0,[a,b,c],["replace","state"],0))},
-$2$params(a,b){return this.K(this,A.R("call","$2$params",0,[a,b],["params"],0))},
-$3$onAction$onChange(a,b,c){return this.K(this,A.R("call","$3$onAction$onChange",0,[a,b,c],["onAction","onChange"],0))},
-$2$composingBaseOffset$composingExtentOffset(a,b){return this.K(this,A.R("call","$2$composingBaseOffset$composingExtentOffset",0,[a,b],["composingBaseOffset","composingExtentOffset"],0))},
-$2$baseOffset$extentOffset(a,b){return this.K(this,A.R("call","$2$baseOffset$extentOffset",0,[a,b],["baseOffset","extentOffset"],0))},
-$1$0(a){return this.K(this,A.R("call","$1$0",0,[a],[],1))},
-$2$position(a,b){return this.K(this,A.R("call","$2$position",0,[a,b],["position"],0))},
-$1$debugBuildRoot(a){return this.K(this,A.R("call","$1$debugBuildRoot",0,[a],["debugBuildRoot"],0))},
-$1$defaultBlurTileMode(a){return this.K(this,A.R("call","$1$defaultBlurTileMode",0,[a],["defaultBlurTileMode"],0))},
-$1$findFirstFocus(a){return this.K(this,A.R("call","$1$findFirstFocus",0,[a],["findFirstFocus"],0))},
-$2$aspect(a,b){return this.K(this,A.R("call","$2$aspect",0,[a,b],["aspect"],0))},
-$1$isLiveRegion(a){return this.K(this,A.R("call","$1$isLiveRegion",0,[a],["isLiveRegion"],0))},
-$1$namesRoute(a){return this.K(this,A.R("call","$1$namesRoute",0,[a],["namesRoute"],0))},
-$1$scopesRoute(a){return this.K(this,A.R("call","$1$scopesRoute",0,[a],["scopesRoute"],0))},
-$1$isImage(a){return this.K(this,A.R("call","$1$isImage",0,[a],["isImage"],0))},
-$1$isInMutuallyExclusiveGroup(a){return this.K(this,A.R("call","$1$isInMutuallyExclusiveGroup",0,[a],["isInMutuallyExclusiveGroup"],0))},
-$1$isAccessibilityFocusBlocked(a){return this.K(this,A.R("call","$1$isAccessibilityFocusBlocked",0,[a],["isAccessibilityFocusBlocked"],0))},
-$1$isFocused(a){return this.K(this,A.R("call","$1$isFocused",0,[a],["isFocused"],0))},
-$1$isHeader(a){return this.K(this,A.R("call","$1$isHeader",0,[a],["isHeader"],0))},
-$1$isExpanded(a){return this.K(this,A.R("call","$1$isExpanded",0,[a],["isExpanded"],0))},
-$1$isButton(a){return this.K(this,A.R("call","$1$isButton",0,[a],["isButton"],0))},
-$1$isSelected(a){return this.K(this,A.R("call","$1$isSelected",0,[a],["isSelected"],0))},
-$1$isToggled(a){return this.K(this,A.R("call","$1$isToggled",0,[a],["isToggled"],0))},
-$1$isChecked(a){return this.K(this,A.R("call","$1$isChecked",0,[a],["isChecked"],0))},
-$1$isEnabled(a){return this.K(this,A.R("call","$1$isEnabled",0,[a],["isEnabled"],0))},
-$6$alignment$alignmentPolicy$curve$duration$targetRenderObject(a,b,c,d,e,f){return this.K(this,A.R("call","$6$alignment$alignmentPolicy$curve$duration$targetRenderObject",0,[a,b,c,d,e,f],["alignment","alignmentPolicy","curve","duration","targetRenderObject"],0))},
-$1$includeChildren(a){return this.K(this,A.R("call","$1$includeChildren",0,[a],["includeChildren"],0))},
-$2$dragDevices$physics(a,b){return this.K(this,A.R("call","$2$dragDevices$physics",0,[a,b],["dragDevices","physics"],0))},
-$2$arguments(a,b){return this.K(this,A.R("call","$2$arguments",0,[a,b],["arguments"],0))},
-$2$type(a,b){return this.K(this,A.R("call","$2$type",0,[a,b],["type"],0))},
-$3$imperativeMatches(a,b,c){return this.K(this,A.R("call","$3$imperativeMatches",0,[a,b,c],["imperativeMatches"],0))},
-$3$pageKey(a,b,c){return this.K(this,A.R("call","$3$pageKey",0,[a,b,c],["pageKey"],0))},
-$1$matches(a){return this.K(this,A.R("call","$1$matches",0,[a],["matches"],0))},
-$1$path(a){return this.K(this,A.R("call","$1$path",0,[a],["path"],0))},
-$3$metadata(a,b,c){return this.K(this,A.R("call","$3$metadata",0,[a,b,c],["metadata"],0))},
-$2$1(a,b,c){return this.K(this,A.R("call","$2$1",0,[a,b,c],[],2))},
-$1$range(a){return this.K(this,A.R("call","$1$range",0,[a],["range"],0))},
-$2$after(a,b){return this.K(this,A.R("call","$2$after",0,[a,b],["after"],0))},
-$1$reversed(a){return this.K(this,A.R("call","$1$reversed",0,[a],["reversed"],0))},
-$2$imperativeRemoval(a,b){return this.K(this,A.R("call","$2$imperativeRemoval",0,[a,b],["imperativeRemoval"],0))},
-$3$imperativeRemoval$isReplaced(a,b,c){return this.K(this,A.R("call","$3$imperativeRemoval$isReplaced",0,[a,b,c],["imperativeRemoval","isReplaced"],0))},
-$1$2(a,b,c){return this.K(this,A.R("call","$1$2",0,[a,b,c],[],1))},
-$5$alignment$alignmentPolicy$curve$duration(a,b,c,d,e){return this.K(this,A.R("call","$5$alignment$alignmentPolicy$curve$duration",0,[a,b,c,d,e],["alignment","alignmentPolicy","curve","duration"],0))},
-$2$ignoreCurrentFocus(a,b){return this.K(this,A.R("call","$2$ignoreCurrentFocus",0,[a,b],["ignoreCurrentFocus"],0))},
-$3$alignmentPolicy$forward(a,b,c){return this.K(this,A.R("call","$3$alignmentPolicy$forward",0,[a,b,c],["alignmentPolicy","forward"],0))},
-$1$colorSpace(a){return this.K(this,A.R("call","$1$colorSpace",0,[a],["colorSpace"],0))},
-$1$alpha(a){return this.K(this,A.R("call","$1$alpha",0,[a],["alpha"],0))},
-$5$alpha$blue$colorSpace$green$red(a,b,c,d,e){return this.K(this,A.R("call","$5$alpha$blue$colorSpace$green$red",0,[a,b,c,d,e],["alpha","blue","colorSpace","green","red"],0))},
-$1$textTheme(a){return this.K(this,A.R("call","$1$textTheme",0,[a],["textTheme"],0))},
-$2$reversed(a,b){return this.K(this,A.R("call","$2$reversed",0,[a,b],["reversed"],0))},
-$4$borderRadius$circularity$eccentricity$side(a,b,c,d){return this.K(this,A.R("call","$4$borderRadius$circularity$eccentricity$side",0,[a,b,c,d],["borderRadius","circularity","eccentricity","side"],0))},
-$1$padding(a){return this.K(this,A.R("call","$1$padding",0,[a],["padding"],0))},
-$1$textScaler(a){return this.K(this,A.R("call","$1$textScaler",0,[a],["textScaler"],0))},
-$5$arguments$child$key$name$restorationId(a,b,c,d,e){return this.K(this,A.R("call","$5$arguments$child$key$name$restorationId",0,[a,b,c,d,e],["arguments","child","key","name","restorationId"],0))},
-$3$textDirection(a,b,c){return this.K(this,A.R("call","$3$textDirection",0,[a,b,c],["textDirection"],0))},
-$2$primaryTextTheme$textTheme(a,b){return this.K(this,A.R("call","$2$primaryTextTheme$textTheme",0,[a,b],["primaryTextTheme","textTheme"],0))},
-$1$brightness(a){return this.K(this,A.R("call","$1$brightness",0,[a],["brightness"],0))},
-$25$background$backgroundColor$color$debugLabel$decoration$decorationColor$decorationStyle$decorationThickness$fontFamily$fontFamilyFallback$fontFeatures$fontSize$fontStyle$fontVariations$fontWeight$foreground$height$leadingDistribution$letterSpacing$locale$overflow$package$shadows$textBaseline$wordSpacing(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5){return this.K(this,A.R("call","$25$background$backgroundColor$color$debugLabel$decoration$decorationColor$decorationStyle$decorationThickness$fontFamily$fontFamilyFallback$fontFeatures$fontSize$fontStyle$fontVariations$fontWeight$foreground$height$leadingDistribution$letterSpacing$locale$overflow$package$shadows$textBaseline$wordSpacing",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5],["background","backgroundColor","color","debugLabel","decoration","decorationColor","decorationStyle","decorationThickness","fontFamily","fontFamilyFallback","fontFeatures","fontSize","fontStyle","fontVariations","fontWeight","foreground","height","leadingDistribution","letterSpacing","locale","overflow","package","shadows","textBaseline","wordSpacing"],0))},
-$3$bodyColor$decorationColor$displayColor(a,b,c){return this.K(this,A.R("call","$3$bodyColor$decorationColor$displayColor",0,[a,b,c],["bodyColor","decorationColor","displayColor"],0))},
-$1$fontFamily(a){return this.K(this,A.R("call","$1$fontFamily",0,[a],["fontFamily"],0))},
-$15$color$decoration$decorationColor$decorationStyle$fontFamily$fontFamilyFallback$fontSizeDelta$fontSizeFactor$heightDelta$heightFactor$letterSpacingDelta$letterSpacingFactor$package$wordSpacingDelta$wordSpacingFactor(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o){return this.K(this,A.R("call","$15$color$decoration$decorationColor$decorationStyle$fontFamily$fontFamilyFallback$fontSizeDelta$fontSizeFactor$heightDelta$heightFactor$letterSpacingDelta$letterSpacingFactor$package$wordSpacingDelta$wordSpacingFactor",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o],["color","decoration","decorationColor","decorationStyle","fontFamily","fontFamilyFallback","fontSizeDelta","fontSizeFactor","heightDelta","heightFactor","letterSpacingDelta","letterSpacingFactor","package","wordSpacingDelta","wordSpacingFactor"],0))},
-$3$debugReport(a,b,c){return this.K(this,A.R("call","$3$debugReport",0,[a,b,c],["debugReport"],0))},
-$3$cancel$down$reason(a,b,c){return this.K(this,A.R("call","$3$cancel$down$reason",0,[a,b,c],["cancel","down","reason"],0))},
-$2$down$up(a,b){return this.K(this,A.R("call","$2$down$up",0,[a,b],["down","up"],0))},
-$1$down(a){return this.K(this,A.R("call","$1$down",0,[a],["down"],0))},
-$1$move(a){return this.K(this,A.R("call","$1$move",0,[a],["move"],0))},
-$4$boxHeightStyle$boxWidthStyle(a,b,c,d){return this.K(this,A.R("call","$4$boxHeightStyle$boxWidthStyle",0,[a,b,c,d],["boxHeightStyle","boxWidthStyle"],0))},
-$1$scheme(a){return this.K(this,A.R("call","$1$scheme",0,[a],["scheme"],0))},
-$3$dimensions$textScaler(a,b,c){return this.K(this,A.R("call","$3$dimensions$textScaler",0,[a,b,c],["dimensions","textScaler"],0))},
-$3$boxHeightStyle(a,b,c){return this.K(this,A.R("call","$3$boxHeightStyle",0,[a,b,c],["boxHeightStyle"],0))},
-$3$includePlaceholders$includeSemanticsLabels(a,b,c){return this.K(this,A.R("call","$3$includePlaceholders$includeSemanticsLabels",0,[a,b,c],["includePlaceholders","includeSemanticsLabels"],0))},
-$1$selectable(a){return this.K(this,A.R("call","$1$selectable",0,[a],["selectable"],0))},
-$2$padding$viewPadding(a,b){return this.K(this,A.R("call","$2$padding$viewPadding",0,[a,b],["padding","viewPadding"],0))},
-$2$key$options(a,b){return this.K(this,A.R("call","$2$key$options",0,[a,b],["key","options"],0))},
-$3$key$options$value(a,b,c){return this.K(this,A.R("call","$3$key$options$value",0,[a,b,c],["key","options","value"],0))},
-$2$0(a,b){return this.K(this,A.R("call","$2$0",0,[a,b],[],2))},
-$2$fontSize$fontWeight(a,b){return this.K(this,A.R("call","$2$fontSize$fontWeight",0,[a,b],["fontSize","fontWeight"],0))},
-$3$color$fontSize$fontWeight(a,b,c){return this.K(this,A.R("call","$3$color$fontSize$fontWeight",0,[a,b,c],["color","fontSize","fontWeight"],0))},
-$2$color$fontSize(a,b){return this.K(this,A.R("call","$2$color$fontSize",0,[a,b],["color","fontSize"],0))},
-$13$blRadiusX$blRadiusY$bottom$brRadiusX$brRadiusY$left$right$tlRadiusX$tlRadiusY$top$trRadiusX$trRadiusY$uniformRadii(a,b,c,d,e,f,g,h,i,j,k,l,m){return this.K(this,A.R("call","$13$blRadiusX$blRadiusY$bottom$brRadiusX$brRadiusY$left$right$tlRadiusX$tlRadiusY$top$trRadiusX$trRadiusY$uniformRadii",0,[a,b,c,d,e,f,g,h,i,j,k,l,m],["blRadiusX","blRadiusY","bottom","brRadiusX","brRadiusY","left","right","tlRadiusX","tlRadiusY","top","trRadiusX","trRadiusY","uniformRadii"],0))},
-$1$minimum(a){return this.K(this,A.R("call","$1$minimum",0,[a],["minimum"],0))},
-$18$background$backgroundColor$color$decoration$decorationColor$decorationStyle$decorationThickness$fontFeatures$fontSize$fontStyle$fontWeight$foreground$height$letterSpacing$locale$shadows$textBaseline$wordSpacing(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){return this.K(this,A.R("call","$18$background$backgroundColor$color$decoration$decorationColor$decorationStyle$decorationThickness$fontFeatures$fontSize$fontStyle$fontWeight$foreground$height$letterSpacing$locale$shadows$textBaseline$wordSpacing",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r],["background","backgroundColor","color","decoration","decorationColor","decorationStyle","decorationThickness","fontFeatures","fontSize","fontStyle","fontWeight","foreground","height","letterSpacing","locale","shadows","textBaseline","wordSpacing"],0))},
-$2$fontFamily$fontFamilyFallback(a,b){return this.K(this,A.R("call","$2$fontFamily$fontFamilyFallback",0,[a,b],["fontFamily","fontFamilyFallback"],0))},
-$1$end(a){return this.K(this,A.R("call","$1$end",0,[a],["end"],0))},
-$1$text(a){return this.K(this,A.R("call","$1$text",0,[a],["text"],0))},
-$1$line(a){return this.K(this,A.R("call","$1$line",0,[a],["line"],0))},
-$2$color(a,b){return this.K(this,A.R("call","$2$color",0,[a,b],["color"],0))},
-$2$withDrive(a,b){return this.K(this,A.R("call","$2$withDrive",0,[a,b],["withDrive"],0))},
-$2$fontFamily(a,b){return this.K(this,A.R("call","$2$fontFamily",0,[a,b],["fontFamily"],0))},
-$2$initialRestore(a,b){return this.K(this,A.R("call","$2$initialRestore",0,[a,b],["initialRestore"],0))},
-$1$hasImplicitScrolling(a){return this.K(this,A.R("call","$1$hasImplicitScrolling",0,[a],["hasImplicitScrolling"],0))},
-$4$axis$rect(a,b,c,d){return this.K(this,A.R("call","$4$axis$rect",0,[a,b,c,d],["axis","rect"],0))},
-$8$removeBottomInset$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding(a,b,c,d,e,f,g,h){return this.K(this,A.R("call","$8$removeBottomInset$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding",0,[a,b,c,d,e,f,g,h],["removeBottomInset","removeBottomPadding","removeLeftPadding","removeRightPadding","removeTopPadding"],0))},
-$7$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding(a,b,c,d,e,f,g){return this.K(this,A.R("call","$7$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding",0,[a,b,c,d,e,f,g],["removeBottomPadding","removeLeftPadding","removeRightPadding","removeTopPadding"],0))},
-$8$maintainBottomViewPadding$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding(a,b,c,d,e,f,g,h){return this.K(this,A.R("call","$8$maintainBottomViewPadding$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding",0,[a,b,c,d,e,f,g,h],["maintainBottomViewPadding","removeBottomPadding","removeLeftPadding","removeRightPadding","removeTopPadding"],0))},
-$1$bottom(a){return this.K(this,A.R("call","$1$bottom",0,[a],["bottom"],0))},
-$2$textDirection(a,b){return this.K(this,A.R("call","$2$textDirection",0,[a,b],["textDirection"],0))},
-$1$floatingActionButtonScale(a){return this.K(this,A.R("call","$1$floatingActionButtonScale",0,[a],["floatingActionButtonScale"],0))},
-$1$removeBottom(a){return this.K(this,A.R("call","$1$removeBottom",0,[a],["removeBottom"],0))},
-$2$viewInsets$viewPadding(a,b){return this.K(this,A.R("call","$2$viewInsets$viewPadding",0,[a,b],["viewInsets","viewPadding"],0))},
-$1$color(a){return this.K(this,A.R("call","$1$color",0,[a],["color"],0))},
-$3$foregroundColor$iconSize$overlayColor(a,b,c){return this.K(this,A.R("call","$3$foregroundColor$iconSize$overlayColor",0,[a,b,c],["foregroundColor","iconSize","overlayColor"],0))},
-$9$applyTextScaling$color$fill$grade$opacity$opticalSize$shadows$size$weight(a,b,c,d,e,f,g,h,i){return this.K(this,A.R("call","$9$applyTextScaling$color$fill$grade$opacity$opticalSize$shadows$size$weight",0,[a,b,c,d,e,f,g,h,i],["applyTextScaling","color","fill","grade","opacity","opticalSize","shadows","size","weight"],0))},
-$1$iconColor(a){return this.K(this,A.R("call","$1$iconColor",0,[a],["iconColor"],0))},
-$2$maxWidth$minWidth(a,b){return this.K(this,A.R("call","$2$maxWidth$minWidth",0,[a,b],["maxWidth","minWidth"],0))},
-$2$maxHeight$minHeight(a,b){return this.K(this,A.R("call","$2$maxHeight$minHeight",0,[a,b],["maxHeight","minHeight"],0))},
-$1$iconTheme(a){return this.K(this,A.R("call","$1$iconTheme",0,[a],["iconTheme"],0))},
-$1$side(a){return this.K(this,A.R("call","$1$side",0,[a],["side"],0))},
-$3$padding$viewInsets$viewPadding(a,b,c){return this.K(this,A.R("call","$3$padding$viewInsets$viewPadding",0,[a,b,c],["padding","viewInsets","viewPadding"],0))},
-$1$withDelay(a){return this.K(this,A.R("call","$1$withDelay",0,[a],["withDelay"],0))},
-$2$value(a,b){return this.K(this,A.R("call","$2$value",0,[a,b],["value"],0))},
-$1$details(a){return this.K(this,A.R("call","$1$details",0,[a],["details"],0))},
-$11$borderRadius$color$containedInkWell$controller$customBorder$onRemoved$position$radius$rectCallback$referenceBox$textDirection(a,b,c,d,e,f,g,h,i,j,k){return this.K(this,A.R("call","$11$borderRadius$color$containedInkWell$controller$customBorder$onRemoved$position$radius$rectCallback$referenceBox$textDirection",0,[a,b,c,d,e,f,g,h,i,j,k],["borderRadius","color","containedInkWell","controller","customBorder","onRemoved","position","radius","rectCallback","referenceBox","textDirection"],0))},
-$1$context(a){return this.K(this,A.R("call","$1$context",0,[a],["context"],0))},
-$2$minHeight$minWidth(a,b){return this.K(this,A.R("call","$2$minHeight$minWidth",0,[a,b],["minHeight","minWidth"],0))},
-$2$maxScaleFactor$minScaleFactor(a,b){return this.K(this,A.R("call","$2$maxScaleFactor$minScaleFactor",0,[a,b],["maxScaleFactor","minScaleFactor"],0))},
-$3$color$fontSize$height(a,b,c){return this.K(this,A.R("call","$3$color$fontSize$height",0,[a,b,c],["color","fontSize","height"],0))},
-$3$color$fontSize$fontStyle(a,b,c){return this.K(this,A.R("call","$3$color$fontSize$fontStyle",0,[a,b,c],["color","fontSize","fontStyle"],0))},
-$1$scrollbars(a){return this.K(this,A.R("call","$1$scrollbars",0,[a],["scrollbars"],0))},
-$2$hitTest$paintTransform(a,b){return this.K(this,A.R("call","$2$hitTest$paintTransform",0,[a,b],["hitTest","paintTransform"],0))},
-$3$crossAxisPosition$mainAxisPosition(a,b,c){return this.K(this,A.R("call","$3$crossAxisPosition$mainAxisPosition",0,[a,b,c],["crossAxisPosition","mainAxisPosition"],0))},
-$2$hitTest$paintOffset(a,b){return this.K(this,A.R("call","$2$hitTest$paintOffset",0,[a,b],["hitTest","paintOffset"],0))},
-$1$overscroll(a){return this.K(this,A.R("call","$1$overscroll",0,[a],["overscroll"],0))},
-$1$inherit(a){return this.K(this,A.R("call","$1$inherit",0,[a],["inherit"],0))},
-$2$reverse(a,b){return this.K(this,A.R("call","$2$reverse",0,[a,b],["reverse"],0))},
-$2$color$size(a,b){return this.K(this,A.R("call","$2$color$size",0,[a,b],["color","size"],0))},
-$1$task(a){return this.K(this,A.R("call","$1$task",0,[a],["task"],0))},
-$1$oldWidget(a){return this.K(this,A.R("call","$1$oldWidget",0,[a],["oldWidget"],0))},
-$1$selection(a){return this.K(this,A.R("call","$1$selection",0,[a],["selection"],0))},
-$1$rect(a){return this.K(this,A.R("call","$1$rect",0,[a],["rect"],0))},
-$4$curve$descendant$duration$rect(a,b,c,d){return this.K(this,A.R("call","$4$curve$descendant$duration$rect",0,[a,b,c,d],["curve","descendant","duration","rect"],0))},
-$3$rect(a,b,c){return this.K(this,A.R("call","$3$rect",0,[a,b,c],["rect"],0))},
-$2$cause$from(a,b){return this.K(this,A.R("call","$2$cause$from",0,[a,b],["cause","from"],0))},
-$1$composing(a){return this.K(this,A.R("call","$1$composing",0,[a],["composing"],0))},
-$1$affinity(a){return this.K(this,A.R("call","$1$affinity",0,[a],["affinity"],0))},
-$3$code$details$message(a,b,c){return this.K(this,A.R("call","$3$code$details$message",0,[a,b,c],["code","details","message"],0))},
-$2$code$message(a,b){return this.K(this,A.R("call","$2$code$message",0,[a,b],["code","message"],0))},
-$2$composing$selection(a,b){return this.K(this,A.R("call","$2$composing$selection",0,[a,b],["composing","selection"],0))},
-$3$context$style$withComposing(a,b,c){return this.K(this,A.R("call","$3$context$style$withComposing",0,[a,b,c],["context","style","withComposing"],0))},
-$5$baseline$baselineOffset(a,b,c,d,e){return this.K(this,A.R("call","$5$baseline$baselineOffset",0,[a,b,c,d,e],["baseline","baselineOffset"],0))},
-$2$above(a,b){return this.K(this,A.R("call","$2$above",0,[a,b],["above"],0))},
-$8(a,b,c,d,e,f,g,h){return this.K(this,A.R("call","$8",0,[a,b,c,d,e,f,g,h],[],0))},
-$2$below(a,b){return this.K(this,A.R("call","$2$below",0,[a,b],["below"],0))},
-$3$curve$duration$rect(a,b,c){return this.K(this,A.R("call","$3$curve$duration$rect",0,[a,b,c],["curve","duration","rect"],0))},
-$2$affinity$extentOffset(a,b){return this.K(this,A.R("call","$2$affinity$extentOffset",0,[a,b],["affinity","extentOffset"],0))},
-$1$errorText(a){return this.K(this,A.R("call","$1$errorText",0,[a],["errorText"],0))},
-$2$overscroll$scrollbars(a,b){return this.K(this,A.R("call","$2$overscroll$scrollbars",0,[a,b],["overscroll","scrollbars"],0))},
-$1$isReadOnly(a){return this.K(this,A.R("call","$1$isReadOnly",0,[a],["isReadOnly"],0))},
-$1$isTextField(a){return this.K(this,A.R("call","$1$isTextField",0,[a],["isTextField"],0))},
-$1$isMultiline(a){return this.K(this,A.R("call","$1$isMultiline",0,[a],["isMultiline"],0))},
-$1$isObscured(a){return this.K(this,A.R("call","$1$isObscured",0,[a],["isObscured"],0))},
-$1$spellCheckService(a){return this.K(this,A.R("call","$1$spellCheckService",0,[a],["spellCheckService"],0))},
-$1$height(a){return this.K(this,A.R("call","$1$height",0,[a],["height"],0))},
-$1$borderSide(a){return this.K(this,A.R("call","$1$borderSide",0,[a],["borderSide"],0))},
-$2$enabled$hintMaxLines(a,b){return this.K(this,A.R("call","$2$enabled$hintMaxLines",0,[a,b],["enabled","hintMaxLines"],0))},
-$4$counterStyle$counterText$errorText$semanticCounterText(a,b,c,d){return this.K(this,A.R("call","$4$counterStyle$counterText$errorText$semanticCounterText",0,[a,b,c,d],["counterStyle","counterText","errorText","semanticCounterText"],0))},
-$2$counterText$semanticCounterText(a,b){return this.K(this,A.R("call","$2$counterText$semanticCounterText",0,[a,b],["counterText","semanticCounterText"],0))},
-$1$extentOffset(a){return this.K(this,A.R("call","$1$extentOffset",0,[a],["extentOffset"],0))},
-$35$alignLabelWithHint$border$constraints$contentPadding$counterStyle$disabledBorder$enabledBorder$errorBorder$errorMaxLines$errorStyle$fillColor$filled$floatingLabelAlignment$floatingLabelBehavior$floatingLabelStyle$focusColor$focusedBorder$focusedErrorBorder$helperMaxLines$helperStyle$hintFadeDuration$hintMaxLines$hintStyle$hoverColor$iconColor$isCollapsed$isDense$labelStyle$prefixIconColor$prefixIconConstraints$prefixStyle$suffixIconColor$suffixIconConstraints$suffixStyle$visualDensity(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5){return this.K(this,A.R("call","$35$alignLabelWithHint$border$constraints$contentPadding$counterStyle$disabledBorder$enabledBorder$errorBorder$errorMaxLines$errorStyle$fillColor$filled$floatingLabelAlignment$floatingLabelBehavior$floatingLabelStyle$focusColor$focusedBorder$focusedErrorBorder$helperMaxLines$helperStyle$hintFadeDuration$hintMaxLines$hintStyle$hoverColor$iconColor$isCollapsed$isDense$labelStyle$prefixIconColor$prefixIconConstraints$prefixStyle$suffixIconColor$suffixIconConstraints$suffixStyle$visualDensity",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5],["alignLabelWithHint","border","constraints","contentPadding","counterStyle","disabledBorder","enabledBorder","errorBorder","errorMaxLines","errorStyle","fillColor","filled","floatingLabelAlignment","floatingLabelBehavior","floatingLabelStyle","focusColor","focusedBorder","focusedErrorBorder","helperMaxLines","helperStyle","hintFadeDuration","hintMaxLines","hintStyle","hoverColor","iconColor","isCollapsed","isDense","labelStyle","prefixIconColor","prefixIconConstraints","prefixStyle","suffixIconColor","suffixIconConstraints","suffixStyle","visualDensity"],0))},
-$1$fontWeight(a){return this.K(this,A.R("call","$1$fontWeight",0,[a],["fontWeight"],0))},
-$1$fontSize(a){return this.K(this,A.R("call","$1$fontSize",0,[a],["fontSize"],0))},
-$1$foregroundColor(a){return this.K(this,A.R("call","$1$foregroundColor",0,[a],["foregroundColor"],0))},
-$5$autofocus$focusNode$mouseCursor$painter$size(a,b,c,d,e){return this.K(this,A.R("call","$5$autofocus$focusNode$mouseCursor$painter$size",0,[a,b,c,d,e],["autofocus","focusNode","mouseCursor","painter","size"],0))},
-$4$autofocus$child$focusNode$mouseCursor(a,b,c,d){return this.K(this,A.R("call","$4$autofocus$child$focusNode$mouseCursor",0,[a,b,c,d],["autofocus","child","focusNode","mouseCursor"],0))},
-$4$displayFeatures$padding$viewInsets$viewPadding(a,b,c,d){return this.K(this,A.R("call","$4$displayFeatures$padding$viewInsets$viewPadding",0,[a,b,c,d],["displayFeatures","padding","viewInsets","viewPadding"],0))},
-$4$color$fontSize$fontWeight$letterSpacing(a,b,c,d){return this.K(this,A.R("call","$4$color$fontSize$fontWeight$letterSpacing",0,[a,b,c,d],["color","fontSize","fontWeight","letterSpacing"],0))},
-$3$error$errorText$hintText(a,b,c){return this.K(this,A.R("call","$3$error$errorText$hintText",0,[a,b,c],["error","errorText","hintText"],0))},
-$2$suffixIcon$suffixIconConstraints(a,b){return this.K(this,A.R("call","$2$suffixIcon$suffixIconConstraints",0,[a,b],["suffixIcon","suffixIconConstraints"],0))},
-$4$overscroll$physics$platform$scrollbars(a,b,c,d){return this.K(this,A.R("call","$4$overscroll$physics$platform$scrollbars",0,[a,b,c,d],["overscroll","physics","platform","scrollbars"],0))},
-$2$bottom$top(a,b){return this.K(this,A.R("call","$2$bottom$top",0,[a,b],["bottom","top"],0))},
-$2$left$right(a,b){return this.K(this,A.R("call","$2$left$right",0,[a,b],["left","right"],0))},
-$2$isClosing(a,b){return this.K(this,A.R("call","$2$isClosing",0,[a,b],["isClosing"],0))},
-$8$enableDomStorage$enableJavaScript$headers$universalLinksOnly$useSafariVC$useWebView$webOnlyWindowName(a,b,c,d,e,f,g,h){return this.K(this,A.R("call","$8$enableDomStorage$enableJavaScript$headers$universalLinksOnly$useSafariVC$useWebView$webOnlyWindowName",0,[a,b,c,d,e,f,g,h],["enableDomStorage","enableJavaScript","headers","universalLinksOnly","useSafariVC","useWebView","webOnlyWindowName"],0))},
-$4$color$decoration$fontSize$fontWeight(a,b,c,d){return this.K(this,A.R("call","$4$color$decoration$fontSize$fontWeight",0,[a,b,c,d],["color","decoration","fontSize","fontWeight"],0))},
-$3$context$exception$stack(a,b,c){return this.K(this,A.R("call","$3$context$exception$stack",0,[a,b,c],["context","exception","stack"],0))},
-$2$exception$stack(a,b){return this.K(this,A.R("call","$2$exception$stack",0,[a,b],["exception","stack"],0))},
-$2$getTargetSize(a,b){return this.K(this,A.R("call","$2$getTargetSize",0,[a,b],["getTargetSize"],0))},
-$4$allowUpscaling$cacheHeight$cacheWidth(a,b,c,d){return this.K(this,A.R("call","$4$allowUpscaling$cacheHeight$cacheWidth",0,[a,b,c,d],["allowUpscaling","cacheHeight","cacheWidth"],0))},
-$1$queryParameters(a){return this.K(this,A.R("call","$1$queryParameters",0,[a],["queryParameters"],0))},
-$3$variante(a,b,c){return this.K(this,A.R("call","$3$variante",0,[a,b,c],["variante"],0))},
-$4$color$fontSize$fontWeight$height(a,b,c,d){return this.K(this,A.R("call","$4$color$fontSize$fontWeight$height",0,[a,b,c,d],["color","fontSize","fontWeight","height"],0))},
-$5$categoryKey$count$icon$isDark$label(a,b,c,d,e){return this.K(this,A.R("call","$5$categoryKey$count$icon$isDark$label",0,[a,b,c,d,e],["categoryKey","count","icon","isDark","label"],0))},
-$5$color$fontSize$fontWeight$height$letterSpacing(a,b,c,d,e){return this.K(this,A.R("call","$5$color$fontSize$fontWeight$height$letterSpacing",0,[a,b,c,d,e],["color","fontSize","fontWeight","height","letterSpacing"],0))},
-$5$color$decoration$fontFeatures$fontSize$fontWeight(a,b,c,d,e){return this.K(this,A.R("call","$5$color$decoration$fontFeatures$fontSize$fontWeight",0,[a,b,c,d,e],["color","decoration","fontFeatures","fontSize","fontWeight"],0))},
-$5$color$fontFeatures$fontSize$fontWeight$letterSpacing(a,b,c,d,e){return this.K(this,A.R("call","$5$color$fontFeatures$fontSize$fontWeight$letterSpacing",0,[a,b,c,d,e],["color","fontFeatures","fontSize","fontWeight","letterSpacing"],0))},
-$3$fontSize$fontWeight$letterSpacing(a,b,c){return this.K(this,A.R("call","$3$fontSize$fontWeight$letterSpacing",0,[a,b,c],["fontSize","fontWeight","letterSpacing"],0))},
-$4$color$fontFeatures$fontSize$fontWeight(a,b,c,d){return this.K(this,A.R("call","$4$color$fontFeatures$fontSize$fontWeight",0,[a,b,c,d],["color","fontFeatures","fontSize","fontWeight"],0))},
-$3$color$defaultColor$disabledColor(a,b,c){return this.K(this,A.R("call","$3$color$defaultColor$disabledColor",0,[a,b,c],["color","defaultColor","disabledColor"],0))},
-$3$backgroundColor$color$defaultColor(a,b,c){return this.K(this,A.R("call","$3$backgroundColor$color$defaultColor",0,[a,b,c],["backgroundColor","color","defaultColor"],0))},
-$3$color$defaultColor$selectedColor(a,b,c){return this.K(this,A.R("call","$3$color$defaultColor$selectedColor",0,[a,b,c],["color","defaultColor","selectedColor"],0))},
-$3$composing$selection$text(a,b,c){return this.K(this,A.R("call","$3$composing$selection$text",0,[a,b,c],["composing","selection","text"],0))},
-$2$defaultColor(a,b){return this.K(this,A.R("call","$2$defaultColor",0,[a,b],["defaultColor"],0))},
-$2$child$context(a,b){return this.K(this,A.R("call","$2$child$context",0,[a,b],["child","context"],0))},
-$3$estado$fechaVencimientoPlan$plan(a,b,c){return this.K(this,A.R("call","$3$estado$fechaVencimientoPlan$plan",0,[a,b,c],["estado","fechaVencimientoPlan","plan"],0))},
-$3$onDone$onError(a,b,c){return this.K(this,A.R("call","$3$onDone$onError",0,[a,b,c],["onDone","onError"],0))},
-$4$isLocal$mimeType(a,b,c,d){return this.K(this,A.R("call","$4$isLocal$mimeType",0,[a,b,c,d],["isLocal","mimeType"],0))},
-$6$color$icon$isDark$subtitle$title$value(a,b,c,d,e,f){return this.K(this,A.R("call","$6$color$icon$isDark$subtitle$title$value",0,[a,b,c,d,e,f],["color","icon","isDark","subtitle","title","value"],0))},
-$9$borderColor$cardBg$icon$iconBg$iconColor$isDark$onTap$subtitle$title(a,b,c,d,e,f,g,h,i){return this.K(this,A.R("call","$9$borderColor$cardBg$icon$iconBg$iconColor$isDark$onTap$subtitle$title",0,[a,b,c,d,e,f,g,h,i],["borderColor","cardBg","icon","iconBg","iconColor","isDark","onTap","subtitle","title"],0))},
-$5$color$decoration$decorationColor$fontSize$fontWeight(a,b,c,d,e){return this.K(this,A.R("call","$5$color$decoration$decorationColor$fontSize$fontWeight",0,[a,b,c,d,e],["color","decoration","decorationColor","fontSize","fontWeight"],0))},
-$1$5(a,b,c,d,e,f){return this.K(this,A.R("call","$1$5",0,[a,b,c,d,e,f],[],1))},
-$2$color$fontWeight(a,b){return this.K(this,A.R("call","$2$color$fontWeight",0,[a,b],["color","fontWeight"],0))},
-$9$borderColor$cardBg$icon$iconColor$isDark$subtitle$title$trailing(a,b,c,d,e,f,g,h,i){return this.K(this,A.R("call","$9$borderColor$cardBg$icon$iconColor$isDark$subtitle$title$trailing",0,[a,b,c,d,e,f,g,h,i],["borderColor","cardBg","icon","iconColor","isDark","subtitle","title","trailing"],0))},
-$1$maxScaleFactor(a){return this.K(this,A.R("call","$1$maxScaleFactor",0,[a],["maxScaleFactor"],0))},
-$1$border(a){return this.K(this,A.R("call","$1$border",0,[a],["border"],0))},
-$2$orElse(a,b){return this.K(this,A.R("call","$2$orElse",0,[a,b],["orElse"],0))},
-$5$icon$isDark$label$primaryColor$tab(a,b,c,d,e){return this.K(this,A.R("call","$5$icon$isDark$label$primaryColor$tab",0,[a,b,c,d,e],["icon","isDark","label","primaryColor","tab"],0))},
-$6$badge$icon$isDark$label$primaryColor$tab(a,b,c,d,e,f){return this.K(this,A.R("call","$6$badge$icon$isDark$label$primaryColor$tab",0,[a,b,c,d,e,f],["badge","icon","isDark","label","primaryColor","tab"],0))},
-$5$child$icon$isDark$subtitle$title(a,b,c,d,e){return this.K(this,A.R("call","$5$child$icon$isDark$subtitle$title",0,[a,b,c,d,e],["child","icon","isDark","subtitle","title"],0))},
-$6$desc$isDark$onChanged$primaryColor$title$value(a,b,c,d,e,f){return this.K(this,A.R("call","$6$desc$isDark$onChanged$primaryColor$title$value",0,[a,b,c,d,e,f],["desc","isDark","onChanged","primaryColor","title","value"],0))},
-$6$controller$icon$isDark$key$label$onChanged(a,b,c,d,e,f){return this.K(this,A.R("call","$6$controller$icon$isDark$key$label$onChanged",0,[a,b,c,d,e,f],["controller","icon","isDark","key","label","onChanged"],0))},
-$7$desc$isDark$key$onChanged$primaryColor$title$value(a,b,c,d,e,f,g){return this.K(this,A.R("call","$7$desc$isDark$key$onChanged$primaryColor$title$value",0,[a,b,c,d,e,f,g],["desc","isDark","key","onChanged","primaryColor","title","value"],0))},
-$5$controller$icon$isDark$label$onChanged(a,b,c,d,e){return this.K(this,A.R("call","$5$controller$icon$isDark$label$onChanged",0,[a,b,c,d,e],["controller","icon","isDark","label","onChanged"],0))},
-$3$color$fontSize$letterSpacing(a,b,c){return this.K(this,A.R("call","$3$color$fontSize$letterSpacing",0,[a,b,c],["color","fontSize","letterSpacing"],0))},
-$2$fontWeight$letterSpacing(a,b){return this.K(this,A.R("call","$2$fontWeight$letterSpacing",0,[a,b],["fontWeight","letterSpacing"],0))},
-$2$precioCosto$precioVenta(a,b){return this.K(this,A.R("call","$2$precioCosto$precioVenta",0,[a,b],["precioCosto","precioVenta"],0))},
-$3$cancelOnError$onDone(a,b,c){return this.K(this,A.R("call","$3$cancelOnError$onDone",0,[a,b,c],["cancelOnError","onDone"],0))},
-$3$cancelOnError$onError(a,b,c){return this.K(this,A.R("call","$3$cancelOnError$onError",0,[a,b,c],["cancelOnError","onError"],0))},
-$1$cameraDirection(a){return this.K(this,A.R("call","$1$cameraDirection",0,[a],["cameraDirection"],0))},
-$2$isRunning$torchState(a,b){return this.K(this,A.R("call","$2$isRunning$torchState",0,[a,b],["isRunning","torchState"],0))},
-$1$isStarting(a){return this.K(this,A.R("call","$1$isStarting",0,[a],["isStarting"],0))},
-$9$availableCameras$cameraDirection$cameraLensType$deviceOrientation$isInitialized$isRunning$isStarting$size$torchState(a,b,c,d,e,f,g,h,i){return this.K(this,A.R("call","$9$availableCameras$cameraDirection$cameraLensType$deviceOrientation$isInitialized$isRunning$isStarting$size$torchState",0,[a,b,c,d,e,f,g,h,i],["availableCameras","cameraDirection","cameraLensType","deviceOrientation","isInitialized","isRunning","isStarting","size","torchState"],0))},
-$8$cameraDirection$error$isInitialized$isRunning$isStarting$size$torchState$zoomScale(a,b,c,d,e,f,g,h){return this.K(this,A.R("call","$8$cameraDirection$error$isInitialized$isRunning$isStarting$size$torchState$zoomScale",0,[a,b,c,d,e,f,g,h],["cameraDirection","error","isInitialized","isRunning","isStarting","size","torchState","zoomScale"],0))},
-$1$deviceOrientation(a){return this.K(this,A.R("call","$1$deviceOrientation",0,[a],["deviceOrientation"],0))},
-$1$zoomScale(a){return this.K(this,A.R("call","$1$zoomScale",0,[a],["zoomScale"],0))},
-$1$torchState(a){return this.K(this,A.R("call","$1$torchState",0,[a],["torchState"],0))},
-$5$isDark$isSelected$label$onTap$primaryColor(a,b,c,d,e){return this.K(this,A.R("call","$5$isDark$isSelected$label$onTap$primaryColor",0,[a,b,c,d,e],["isDark","isSelected","label","onTap","primaryColor"],0))},
-$1$fechaVencimiento(a){return this.K(this,A.R("call","$1$fechaVencimiento",0,[a],["fechaVencimiento"],0))},
-$1$precioVenta(a){return this.K(this,A.R("call","$1$precioVenta",0,[a],["precioVenta"],0))},
-$3$color$decoration$fontSize(a,b,c){return this.K(this,A.R("call","$3$color$decoration$fontSize",0,[a,b,c],["color","decoration","fontSize"],0))},
-$4$isDark$isSelected$label$onTap(a,b,c,d){return this.K(this,A.R("call","$4$isDark$isSelected$label$onTap",0,[a,b,c,d],["isDark","isSelected","label","onTap"],0))},
-$1$forceRefresh(a){return this.K(this,A.R("call","$1$forceRefresh",0,[a],["forceRefresh"],0))},
-$2$fontSize$fontStyle(a,b){return this.K(this,A.R("call","$2$fontSize$fontStyle",0,[a,b],["fontSize","fontStyle"],0))},
-$4$color$fontSize$fontStyle$fontWeight(a,b,c,d){return this.K(this,A.R("call","$4$color$fontSize$fontStyle$fontWeight",0,[a,b,c,d],["color","fontSize","fontStyle","fontWeight"],0))},
-$4$dotColor(a,b,c,d){return this.K(this,A.R("call","$4$dotColor",0,[a,b,c,d],["dotColor"],0))},
-$5$icon$iconColor(a,b,c,d,e){return this.K(this,A.R("call","$5$icon$iconColor",0,[a,b,c,d,e],["icon","iconColor"],0))},
-$5$count$isDark$isSelected$label$onTap(a,b,c,d,e){return this.K(this,A.R("call","$5$count$isDark$isSelected$label$onTap",0,[a,b,c,d,e],["count","isDark","isSelected","label","onTap"],0))},
-$6$count$dotColor$isDark$isSelected$label$onTap(a,b,c,d,e,f){return this.K(this,A.R("call","$6$count$dotColor$isDark$isSelected$label$onTap",0,[a,b,c,d,e,f],["count","dotColor","isDark","isSelected","label","onTap"],0))},
-$6$count$icon$isDark$isSelected$label$onTap(a,b,c,d,e,f){return this.K(this,A.R("call","$6$count$icon$isDark$isSelected$label$onTap",0,[a,b,c,d,e,f],["count","icon","isDark","isSelected","label","onTap"],0))},
-$1$fontFamilyFallback(a){return this.K(this,A.R("call","$1$fontFamilyFallback",0,[a],["fontFamilyFallback"],0))},
-$3$isVisible(a,b,c){return this.K(this,A.R("call","$3$isVisible",0,[a,b,c],["isVisible"],0))},
-$1$offset(a){return this.K(this,A.R("call","$1$offset",0,[a],["offset"],0))},
-$2$offset$textGranularity(a,b){return this.K(this,A.R("call","$2$offset$textGranularity",0,[a,b],["offset","textGranularity"],0))},
-$2$continuous$offset(a,b){return this.K(this,A.R("call","$2$continuous$offset",0,[a,b],["continuous","offset"],0))},
-$1$anchoPapel(a){return this.K(this,A.R("call","$1$anchoPapel",0,[a],["anchoPapel"],0))},
-$6$color$icon$isDark$montoTexto$subtitulo$titulo(a,b,c,d,e,f){return this.K(this,A.R("call","$6$color$icon$isDark$montoTexto$subtitulo$titulo",0,[a,b,c,d,e,f],["color","icon","isDark","montoTexto","subtitulo","titulo"],0))},
-$6$actionLabel$color$isDark$monto$onAction$titulo(a,b,c,d,e,f){return this.K(this,A.R("call","$6$actionLabel$color$isDark$monto$onAction$titulo",0,[a,b,c,d,e,f],["actionLabel","color","isDark","monto","onAction","titulo"],0))},
-$5$color$isDark$monto$ocultarMonto$titulo(a,b,c,d,e){return this.K(this,A.R("call","$5$color$isDark$monto$ocultarMonto$titulo",0,[a,b,c,d,e],["color","isDark","monto","ocultarMonto","titulo"],0))},
-$2$backgroundColor$foregroundColor(a,b){return this.K(this,A.R("call","$2$backgroundColor$foregroundColor",0,[a,b],["backgroundColor","foregroundColor"],0))},
-$1$colorScheme(a){return this.K(this,A.R("call","$1$colorScheme",0,[a],["colorScheme"],0))},
-$6$color$descripcion$icon$isDark$monto$titulo(a,b,c,d,e,f){return this.K(this,A.R("call","$6$color$descripcion$icon$isDark$monto$titulo",0,[a,b,c,d,e,f],["color","descripcion","icon","isDark","monto","titulo"],0))},
-$3$metodoPago$montoRecibido$total(a,b,c){return this.K(this,A.R("call","$3$metodoPago$montoRecibido$total",0,[a,b,c],["metodoPago","montoRecibido","total"],0))},
-$1$stockActual(a){return this.K(this,A.R("call","$1$stockActual",0,[a],["stockActual"],0))},
-$3$cliente$metodoPago$total(a,b,c){return this.K(this,A.R("call","$3$cliente$metodoPago$total",0,[a,b,c],["cliente","metodoPago","total"],0))},
-$2$metodoPago$total(a,b){return this.K(this,A.R("call","$2$metodoPago$total",0,[a,b],["metodoPago","total"],0))},
-$4$isCompactVertical(a,b,c,d){return this.K(this,A.R("call","$4$isCompactVertical",0,[a,b,c,d],["isCompactVertical"],0))},
-$3$cantidad$playSound(a,b,c){return this.K(this,A.R("call","$3$cantidad$playSound",0,[a,b,c],["cantidad","playSound"],0))},
-$1$query(a){return this.K(this,A.R("call","$1$query",0,[a],["query"],0))},
-$2$cantidad(a,b){return this.K(this,A.R("call","$2$cantidad",0,[a,b],["cantidad"],0))},
-$4$fontFeatures$fontSize$fontWeight$letterSpacing(a,b,c,d){return this.K(this,A.R("call","$4$fontFeatures$fontSize$fontWeight$letterSpacing",0,[a,b,c,d],["fontFeatures","fontSize","fontWeight","letterSpacing"],0))},
-$3$fontFeatures$fontSize$fontWeight(a,b,c){return this.K(this,A.R("call","$3$fontFeatures$fontSize$fontWeight",0,[a,b,c],["fontFeatures","fontSize","fontWeight"],0))},
-$3$amount$isDark$label(a,b,c){return this.K(this,A.R("call","$3$amount$isDark$label",0,[a,b,c],["amount","isDark","label"],0))},
-$5$icon$iconColor$isDark$label$onTap(a,b,c,d,e){return this.K(this,A.R("call","$5$icon$iconColor$isDark$label$onTap",0,[a,b,c,d,e],["icon","iconColor","isDark","label","onTap"],0))},
-$4$icon$isDark$label$onTap(a,b,c,d){return this.K(this,A.R("call","$4$icon$isDark$label$onTap",0,[a,b,c,d],["icon","isDark","label","onTap"],0))},
-$6$badgeColor$badgeCount$icon$isDark$label$onTap(a,b,c,d,e,f){return this.K(this,A.R("call","$6$badgeColor$badgeCount$icon$isDark$label$onTap",0,[a,b,c,d,e,f],["badgeColor","badgeCount","icon","isDark","label","onTap"],0))},
-$1$dividerColor(a){return this.K(this,A.R("call","$1$dividerColor",0,[a],["dividerColor"],0))},
-$1$abrirGaveta(a){return this.K(this,A.R("call","$1$abrirGaveta",0,[a],["abrirGaveta"],0))},
-$1$impresionAutomatica(a){return this.K(this,A.R("call","$1$impresionAutomatica",0,[a],["impresionAutomatica"],0))},
-$1$modoConexion(a){return this.K(this,A.R("call","$1$modoConexion",0,[a],["modoConexion"],0))},
-$3$bluetoothDeviceAddress$bluetoothDeviceName$modoConexion(a,b,c){return this.K(this,A.R("call","$3$bluetoothDeviceAddress$bluetoothDeviceName$modoConexion",0,[a,b,c],["bluetoothDeviceAddress","bluetoothDeviceName","modoConexion"],0))},
-$1$shrinkWrapCart(a){return this.K(this,A.R("call","$1$shrinkWrapCart",0,[a],["shrinkWrapCart"],0))},
-$1$shrinkWrap(a){return this.K(this,A.R("call","$1$shrinkWrap",0,[a],["shrinkWrap"],0))},
-$5$items$metodo$pagadoCon$total$vuelto(a,b,c,d,e){return this.K(this,A.R("call","$5$items$metodo$pagadoCon$total$vuelto",0,[a,b,c,d,e],["items","metodo","pagadoCon","total","vuelto"],0))},
-$2$onError(a,b){return this.K(this,A.R("call","$2$onError",0,[a,b],["onError"],0))},
-$1$onlyDirtyChildren(a){return this.K(this,A.R("call","$1$onlyDirtyChildren",0,[a],["onlyDirtyChildren"],0))},
-$1$usedSemanticsIds(a){return this.K(this,A.R("call","$1$usedSemanticsIds",0,[a],["usedSemanticsIds"],0))},
-$1$isHidden(a){return this.K(this,A.R("call","$1$isHidden",0,[a],["isHidden"],0))},
-$1$config(a){return this.K(this,A.R("call","$1$config",0,[a],["config"],0))},
-$2$descendant$rect(a,b){return this.K(this,A.R("call","$2$descendant$rect",0,[a,b],["descendant","rect"],0))},
-$1$isRequired(a){return this.K(this,A.R("call","$1$isRequired",0,[a],["isRequired"],0))},
-$1$isKeyboardKey(a){return this.K(this,A.R("call","$1$isKeyboardKey",0,[a],["isKeyboardKey"],0))},
-$1$isSlider(a){return this.K(this,A.R("call","$1$isSlider",0,[a],["isSlider"],0))},
-$1$isLink(a){return this.K(this,A.R("call","$1$isLink",0,[a],["isLink"],0))},
-$1$3$onlyFirst(a,b,c,d){return this.K(this,A.R("call","$1$3$onlyFirst",0,[a,b,c,d],["onlyFirst"],1))},
-$1$oldLayer(a){return this.K(this,A.R("call","$1$oldLayer",0,[a],["oldLayer"],0))},
-$1$strokeAlign(a){return this.K(this,A.R("call","$1$strokeAlign",0,[a],["strokeAlign"],0))},
-$6(a,b,c,d,e,f){return this.K(this,A.R("call","$6",0,[a,b,c,d,e,f],[],0))},
-$6$oldLayer(a,b,c,d,e,f){return this.K(this,A.R("call","$6$oldLayer",0,[a,b,c,d,e,f],["oldLayer"],0))},
-$5$borderRadius$shape$textDirection(a,b,c,d,e){return this.K(this,A.R("call","$5$borderRadius$shape$textDirection",0,[a,b,c,d,e],["borderRadius","shape","textDirection"],0))},
-$6$blend$blendMode(a,b,c,d,e,f){return this.K(this,A.R("call","$6$blend$blendMode",0,[a,b,c,d,e,f],["blend","blendMode"],0))},
-$4$textDirection(a,b,c,d){return this.K(this,A.R("call","$4$textDirection",0,[a,b,c,d],["textDirection"],0))},
-$1$maximum(a){return this.K(this,A.R("call","$1$maximum",0,[a],["maximum"],0))},
-$3$color$endFraction$startFraction(a,b,c){return this.K(this,A.R("call","$3$color$endFraction$startFraction",0,[a,b,c],["color","endFraction","startFraction"],0))},
-$6$gapExtent$gapPercentage$gapStart$textDirection(a,b,c,d,e,f){return this.K(this,A.R("call","$6$gapExtent$gapPercentage$gapStart$textDirection",0,[a,b,c,d,e,f],["gapExtent","gapPercentage","gapStart","textDirection"],0))},
-$2$radius(a,b){return this.K(this,A.R("call","$2$radius",0,[a,b],["radius"],0))},
-$2$parentUsesSize(a,b){return this.K(this,A.R("call","$2$parentUsesSize",0,[a,b],["parentUsesSize"],0))},
-$1$width(a){return this.K(this,A.R("call","$1$width",0,[a],["width"],0))},
-$1$maxWidth(a){return this.K(this,A.R("call","$1$maxWidth",0,[a],["maxWidth"],0))},
-$1$maxHeight(a){return this.K(this,A.R("call","$1$maxHeight",0,[a],["maxHeight"],0))},
-$2$maxExtent$minExtent(a,b){return this.K(this,A.R("call","$2$maxExtent$minExtent",0,[a,b],["maxExtent","minExtent"],0))},
-$4$isScrolling$newPosition$oldPosition$velocity(a,b,c,d){return this.K(this,A.R("call","$4$isScrolling$newPosition$oldPosition$velocity",0,[a,b,c,d],["isScrolling","newPosition","oldPosition","velocity"],0))},
-$2$from$to(a,b){return this.K(this,A.R("call","$2$from$to",0,[a,b],["from","to"],0))},
-$2$scheduleNewFrame(a,b){return this.K(this,A.R("call","$2$scheduleNewFrame",0,[a,b],["scheduleNewFrame"],0))},
-$2$bottomNavigationBarTop$floatingActionButtonArea(a,b){return this.K(this,A.R("call","$2$bottomNavigationBarTop$floatingActionButtonArea",0,[a,b],["bottomNavigationBarTop","floatingActionButtonArea"],0))},
-$1$alternateScriptUrl(a){return this.K(this,A.R("call","$1$alternateScriptUrl",0,[a],["alternateScriptUrl"],0))},
-$3$videoElement$videoStream(a,b,c){return this.K(this,A.R("call","$3$videoElement$videoStream",0,[a,b,c],["videoElement","videoStream"],0))},
-h(a,b){return this.K(a,A.R("[]","h",0,[b],[],0))},
-bJ(){return this.K(this,A.R("toJson","bJ",0,[],[],0))},
-ag1(a){return this.K(this,A.R("_yieldStar@dart:async","ag1",0,[a],[],0))},
-bX(){return this.K(this,A.R("didRegisterListener","bX",0,[],[],0))},
-yV(){return this.K(this,A.R("didUnregisterListener","yV",0,[],[],0))},
-an(a,b){return this.K(a,A.R("-","an",0,[b],[],0))},
-ab(a,b){return this.K(a,A.R("*","ab",0,[b],[],0))},
-a7(a,b){return this.K(a,A.R("+","a7",0,[b],[],0))},
-aJ(a,b,c){return this.K(a,A.R("clamp","aJ",0,[b,c],[],0))},
-q6(a,b){return this.K(a,A.R(">","q6",0,[b],[],0))},
-t(a,b){return this.K(a,A.R("toStringAsFixed","t",0,[b],[],0))},
-bY(a,b){return this.K(a,A.R("/","bY",0,[b],[],0))},
-gE(a){return this.K(a,A.R("length","gE",1,[],[],0))}}
+$0(){return this.K(this,A.S("call","$0",0,[],[],0))},
+$1(a){return this.K(this,A.S("call","$1",0,[a],[],0))},
+$2(a,b){return this.K(this,A.S("call","$2",0,[a,b],[],0))},
+$3$4(a,b,c,d,e,f,g){return this.K(this,A.S("call","$3$4",0,[a,b,c,d,e,f,g],[],3))},
+$1$2$onError(a,b,c){return this.K(this,A.S("call","$1$2$onError",0,[a,b,c],["onError"],1))},
+$4(a,b,c,d){return this.K(this,A.S("call","$4",0,[a,b,c,d],[],0))},
+$3(a,b,c){return this.K(this,A.S("call","$3",0,[a,b,c],[],0))},
+$1$4(a,b,c,d,e){return this.K(this,A.S("call","$1$4",0,[a,b,c,d,e],[],1))},
+$5(a,b,c,d,e){return this.K(this,A.S("call","$5",0,[a,b,c,d,e],[],0))},
+$2$5(a,b,c,d,e,f,g){return this.K(this,A.S("call","$2$5",0,[a,b,c,d,e,f,g],[],2))},
+$3$6(a,b,c,d,e,f,g,h,i){return this.K(this,A.S("call","$3$6",0,[a,b,c,d,e,f,g,h,i],[],3))},
+$2$4(a,b,c,d,e,f){return this.K(this,A.S("call","$2$4",0,[a,b,c,d,e,f],[],2))},
+$4$cancelOnError$onDone$onError(a,b,c,d){return this.K(this,A.S("call","$4$cancelOnError$onDone$onError",0,[a,b,c,d],["cancelOnError","onDone","onError"],0))},
+$1$growable(a){return this.K(this,A.S("call","$1$growable",0,[a],["growable"],0))},
+$1$highContrast(a){return this.K(this,A.S("call","$1$highContrast",0,[a],["highContrast"],0))},
+$1$accessibilityFeatures(a){return this.K(this,A.S("call","$1$accessibilityFeatures",0,[a],["accessibilityFeatures"],0))},
+$2$disableAnimations$reduceMotion(a,b){return this.K(this,A.S("call","$2$disableAnimations$reduceMotion",0,[a,b],["disableAnimations","reduceMotion"],0))},
+$1$platformBrightness(a){return this.K(this,A.S("call","$1$platformBrightness",0,[a],["platformBrightness"],0))},
+$1$1(a,b){return this.K(this,A.S("call","$1$1",0,[a,b],[],1))},
+$1$locales(a){return this.K(this,A.S("call","$1$locales",0,[a],["locales"],0))},
+$1$paragraphSpacingOverride(a){return this.K(this,A.S("call","$1$paragraphSpacingOverride",0,[a],["paragraphSpacingOverride"],0))},
+$1$wordSpacingOverride(a){return this.K(this,A.S("call","$1$wordSpacingOverride",0,[a],["wordSpacingOverride"],0))},
+$1$letterSpacingOverride(a){return this.K(this,A.S("call","$1$letterSpacingOverride",0,[a],["letterSpacingOverride"],0))},
+$1$lineHeightScaleFactorOverride(a){return this.K(this,A.S("call","$1$lineHeightScaleFactorOverride",0,[a],["lineHeightScaleFactorOverride"],0))},
+$1$textScaleFactor(a){return this.K(this,A.S("call","$1$textScaleFactor",0,[a],["textScaleFactor"],0))},
+$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$scale$signalKind$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m){return this.K(this,A.S("call","$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$scale$signalKind$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m],["buttons","change","device","kind","physicalX","physicalY","pressure","pressureMax","scale","signalKind","timeStamp","viewId"],0))},
+$15$buttons$change$device$kind$onRespond$physicalX$physicalY$pressure$pressureMax$scrollDeltaX$scrollDeltaY$signalKind$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o){return this.K(this,A.S("call","$15$buttons$change$device$kind$onRespond$physicalX$physicalY$pressure$pressureMax$scrollDeltaX$scrollDeltaY$signalKind$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o],["buttons","change","device","kind","onRespond","physicalX","physicalY","pressure","pressureMax","scrollDeltaX","scrollDeltaY","signalKind","timeStamp","viewId"],0))},
+$26$buttons$change$device$distance$distanceMax$kind$obscured$orientation$physicalX$physicalY$platformData$pressure$pressureMax$pressureMin$radiusMajor$radiusMax$radiusMin$radiusMinor$scale$scrollDeltaX$scrollDeltaY$signalKind$size$tilt$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6){return this.K(this,A.S("call","$26$buttons$change$device$distance$distanceMax$kind$obscured$orientation$physicalX$physicalY$platformData$pressure$pressureMax$pressureMin$radiusMajor$radiusMax$radiusMin$radiusMinor$scale$scrollDeltaX$scrollDeltaY$signalKind$size$tilt$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6],["buttons","change","device","distance","distanceMax","kind","obscured","orientation","physicalX","physicalY","platformData","pressure","pressureMax","pressureMin","radiusMajor","radiusMax","radiusMin","radiusMinor","scale","scrollDeltaX","scrollDeltaY","signalKind","size","tilt","timeStamp","viewId"],0))},
+$1$accessibleNavigation(a){return this.K(this,A.S("call","$1$accessibleNavigation",0,[a],["accessibleNavigation"],0))},
+$1$semanticsEnabled(a){return this.K(this,A.S("call","$1$semanticsEnabled",0,[a],["semanticsEnabled"],0))},
+$6$device$pressureMax$signalKind$timeStamp$viewId(a,b,c,d,e,f){return this.K(this,A.S("call","$6$device$pressureMax$signalKind$timeStamp$viewId",0,[a,b,c,d,e,f],["device","pressureMax","signalKind","timeStamp","viewId"],0))},
+$3$data$details$event(a,b,c){return this.K(this,A.S("call","$3$data$details$event",0,[a,b,c],["data","details","event"],0))},
+$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$signalKind$tilt$timeStamp$viewId(a,b,c,d,e,f,g,h,i,j,k,l,m){return this.K(this,A.S("call","$13$buttons$change$device$kind$physicalX$physicalY$pressure$pressureMax$signalKind$tilt$timeStamp$viewId",0,[a,b,c,d,e,f,g,h,i,j,k,l,m],["buttons","change","device","kind","physicalX","physicalY","pressure","pressureMax","signalKind","tilt","timeStamp","viewId"],0))},
+$1$style(a){return this.K(this,A.S("call","$1$style",0,[a],["style"],0))},
+$2$priority$scheduler(a,b){return this.K(this,A.S("call","$2$priority$scheduler",0,[a,b],["priority","scheduler"],0))},
+$1$allowPlatformDefault(a){return this.K(this,A.S("call","$1$allowPlatformDefault",0,[a],["allowPlatformDefault"],0))},
+$3$replace$state(a,b,c){return this.K(this,A.S("call","$3$replace$state",0,[a,b,c],["replace","state"],0))},
+$2$params(a,b){return this.K(this,A.S("call","$2$params",0,[a,b],["params"],0))},
+$3$onAction$onChange(a,b,c){return this.K(this,A.S("call","$3$onAction$onChange",0,[a,b,c],["onAction","onChange"],0))},
+$2$composingBaseOffset$composingExtentOffset(a,b){return this.K(this,A.S("call","$2$composingBaseOffset$composingExtentOffset",0,[a,b],["composingBaseOffset","composingExtentOffset"],0))},
+$2$baseOffset$extentOffset(a,b){return this.K(this,A.S("call","$2$baseOffset$extentOffset",0,[a,b],["baseOffset","extentOffset"],0))},
+$1$0(a){return this.K(this,A.S("call","$1$0",0,[a],[],1))},
+$2$position(a,b){return this.K(this,A.S("call","$2$position",0,[a,b],["position"],0))},
+$1$debugBuildRoot(a){return this.K(this,A.S("call","$1$debugBuildRoot",0,[a],["debugBuildRoot"],0))},
+$1$defaultBlurTileMode(a){return this.K(this,A.S("call","$1$defaultBlurTileMode",0,[a],["defaultBlurTileMode"],0))},
+$1$findFirstFocus(a){return this.K(this,A.S("call","$1$findFirstFocus",0,[a],["findFirstFocus"],0))},
+$2$aspect(a,b){return this.K(this,A.S("call","$2$aspect",0,[a,b],["aspect"],0))},
+$1$isLiveRegion(a){return this.K(this,A.S("call","$1$isLiveRegion",0,[a],["isLiveRegion"],0))},
+$1$namesRoute(a){return this.K(this,A.S("call","$1$namesRoute",0,[a],["namesRoute"],0))},
+$1$scopesRoute(a){return this.K(this,A.S("call","$1$scopesRoute",0,[a],["scopesRoute"],0))},
+$1$isImage(a){return this.K(this,A.S("call","$1$isImage",0,[a],["isImage"],0))},
+$1$isInMutuallyExclusiveGroup(a){return this.K(this,A.S("call","$1$isInMutuallyExclusiveGroup",0,[a],["isInMutuallyExclusiveGroup"],0))},
+$1$isAccessibilityFocusBlocked(a){return this.K(this,A.S("call","$1$isAccessibilityFocusBlocked",0,[a],["isAccessibilityFocusBlocked"],0))},
+$1$isFocused(a){return this.K(this,A.S("call","$1$isFocused",0,[a],["isFocused"],0))},
+$1$isHeader(a){return this.K(this,A.S("call","$1$isHeader",0,[a],["isHeader"],0))},
+$1$isExpanded(a){return this.K(this,A.S("call","$1$isExpanded",0,[a],["isExpanded"],0))},
+$1$isButton(a){return this.K(this,A.S("call","$1$isButton",0,[a],["isButton"],0))},
+$1$isSelected(a){return this.K(this,A.S("call","$1$isSelected",0,[a],["isSelected"],0))},
+$1$isToggled(a){return this.K(this,A.S("call","$1$isToggled",0,[a],["isToggled"],0))},
+$1$isChecked(a){return this.K(this,A.S("call","$1$isChecked",0,[a],["isChecked"],0))},
+$1$isEnabled(a){return this.K(this,A.S("call","$1$isEnabled",0,[a],["isEnabled"],0))},
+$6$alignment$alignmentPolicy$curve$duration$targetRenderObject(a,b,c,d,e,f){return this.K(this,A.S("call","$6$alignment$alignmentPolicy$curve$duration$targetRenderObject",0,[a,b,c,d,e,f],["alignment","alignmentPolicy","curve","duration","targetRenderObject"],0))},
+$1$includeChildren(a){return this.K(this,A.S("call","$1$includeChildren",0,[a],["includeChildren"],0))},
+$2$dragDevices$physics(a,b){return this.K(this,A.S("call","$2$dragDevices$physics",0,[a,b],["dragDevices","physics"],0))},
+$2$arguments(a,b){return this.K(this,A.S("call","$2$arguments",0,[a,b],["arguments"],0))},
+$2$type(a,b){return this.K(this,A.S("call","$2$type",0,[a,b],["type"],0))},
+$3$imperativeMatches(a,b,c){return this.K(this,A.S("call","$3$imperativeMatches",0,[a,b,c],["imperativeMatches"],0))},
+$3$pageKey(a,b,c){return this.K(this,A.S("call","$3$pageKey",0,[a,b,c],["pageKey"],0))},
+$1$matches(a){return this.K(this,A.S("call","$1$matches",0,[a],["matches"],0))},
+$1$path(a){return this.K(this,A.S("call","$1$path",0,[a],["path"],0))},
+$3$metadata(a,b,c){return this.K(this,A.S("call","$3$metadata",0,[a,b,c],["metadata"],0))},
+$2$1(a,b,c){return this.K(this,A.S("call","$2$1",0,[a,b,c],[],2))},
+$1$range(a){return this.K(this,A.S("call","$1$range",0,[a],["range"],0))},
+$2$after(a,b){return this.K(this,A.S("call","$2$after",0,[a,b],["after"],0))},
+$1$reversed(a){return this.K(this,A.S("call","$1$reversed",0,[a],["reversed"],0))},
+$2$imperativeRemoval(a,b){return this.K(this,A.S("call","$2$imperativeRemoval",0,[a,b],["imperativeRemoval"],0))},
+$3$imperativeRemoval$isReplaced(a,b,c){return this.K(this,A.S("call","$3$imperativeRemoval$isReplaced",0,[a,b,c],["imperativeRemoval","isReplaced"],0))},
+$1$2(a,b,c){return this.K(this,A.S("call","$1$2",0,[a,b,c],[],1))},
+$5$alignment$alignmentPolicy$curve$duration(a,b,c,d,e){return this.K(this,A.S("call","$5$alignment$alignmentPolicy$curve$duration",0,[a,b,c,d,e],["alignment","alignmentPolicy","curve","duration"],0))},
+$2$ignoreCurrentFocus(a,b){return this.K(this,A.S("call","$2$ignoreCurrentFocus",0,[a,b],["ignoreCurrentFocus"],0))},
+$3$alignmentPolicy$forward(a,b,c){return this.K(this,A.S("call","$3$alignmentPolicy$forward",0,[a,b,c],["alignmentPolicy","forward"],0))},
+$1$colorSpace(a){return this.K(this,A.S("call","$1$colorSpace",0,[a],["colorSpace"],0))},
+$1$alpha(a){return this.K(this,A.S("call","$1$alpha",0,[a],["alpha"],0))},
+$5$alpha$blue$colorSpace$green$red(a,b,c,d,e){return this.K(this,A.S("call","$5$alpha$blue$colorSpace$green$red",0,[a,b,c,d,e],["alpha","blue","colorSpace","green","red"],0))},
+$1$textTheme(a){return this.K(this,A.S("call","$1$textTheme",0,[a],["textTheme"],0))},
+$2$reversed(a,b){return this.K(this,A.S("call","$2$reversed",0,[a,b],["reversed"],0))},
+$4$borderRadius$circularity$eccentricity$side(a,b,c,d){return this.K(this,A.S("call","$4$borderRadius$circularity$eccentricity$side",0,[a,b,c,d],["borderRadius","circularity","eccentricity","side"],0))},
+$1$padding(a){return this.K(this,A.S("call","$1$padding",0,[a],["padding"],0))},
+$1$textScaler(a){return this.K(this,A.S("call","$1$textScaler",0,[a],["textScaler"],0))},
+$5$arguments$child$key$name$restorationId(a,b,c,d,e){return this.K(this,A.S("call","$5$arguments$child$key$name$restorationId",0,[a,b,c,d,e],["arguments","child","key","name","restorationId"],0))},
+$3$textDirection(a,b,c){return this.K(this,A.S("call","$3$textDirection",0,[a,b,c],["textDirection"],0))},
+$2$primaryTextTheme$textTheme(a,b){return this.K(this,A.S("call","$2$primaryTextTheme$textTheme",0,[a,b],["primaryTextTheme","textTheme"],0))},
+$1$brightness(a){return this.K(this,A.S("call","$1$brightness",0,[a],["brightness"],0))},
+$25$background$backgroundColor$color$debugLabel$decoration$decorationColor$decorationStyle$decorationThickness$fontFamily$fontFamilyFallback$fontFeatures$fontSize$fontStyle$fontVariations$fontWeight$foreground$height$leadingDistribution$letterSpacing$locale$overflow$package$shadows$textBaseline$wordSpacing(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5){return this.K(this,A.S("call","$25$background$backgroundColor$color$debugLabel$decoration$decorationColor$decorationStyle$decorationThickness$fontFamily$fontFamilyFallback$fontFeatures$fontSize$fontStyle$fontVariations$fontWeight$foreground$height$leadingDistribution$letterSpacing$locale$overflow$package$shadows$textBaseline$wordSpacing",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5],["background","backgroundColor","color","debugLabel","decoration","decorationColor","decorationStyle","decorationThickness","fontFamily","fontFamilyFallback","fontFeatures","fontSize","fontStyle","fontVariations","fontWeight","foreground","height","leadingDistribution","letterSpacing","locale","overflow","package","shadows","textBaseline","wordSpacing"],0))},
+$3$bodyColor$decorationColor$displayColor(a,b,c){return this.K(this,A.S("call","$3$bodyColor$decorationColor$displayColor",0,[a,b,c],["bodyColor","decorationColor","displayColor"],0))},
+$1$fontFamily(a){return this.K(this,A.S("call","$1$fontFamily",0,[a],["fontFamily"],0))},
+$15$color$decoration$decorationColor$decorationStyle$fontFamily$fontFamilyFallback$fontSizeDelta$fontSizeFactor$heightDelta$heightFactor$letterSpacingDelta$letterSpacingFactor$package$wordSpacingDelta$wordSpacingFactor(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o){return this.K(this,A.S("call","$15$color$decoration$decorationColor$decorationStyle$fontFamily$fontFamilyFallback$fontSizeDelta$fontSizeFactor$heightDelta$heightFactor$letterSpacingDelta$letterSpacingFactor$package$wordSpacingDelta$wordSpacingFactor",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o],["color","decoration","decorationColor","decorationStyle","fontFamily","fontFamilyFallback","fontSizeDelta","fontSizeFactor","heightDelta","heightFactor","letterSpacingDelta","letterSpacingFactor","package","wordSpacingDelta","wordSpacingFactor"],0))},
+$3$debugReport(a,b,c){return this.K(this,A.S("call","$3$debugReport",0,[a,b,c],["debugReport"],0))},
+$3$cancel$down$reason(a,b,c){return this.K(this,A.S("call","$3$cancel$down$reason",0,[a,b,c],["cancel","down","reason"],0))},
+$2$down$up(a,b){return this.K(this,A.S("call","$2$down$up",0,[a,b],["down","up"],0))},
+$1$down(a){return this.K(this,A.S("call","$1$down",0,[a],["down"],0))},
+$1$move(a){return this.K(this,A.S("call","$1$move",0,[a],["move"],0))},
+$4$boxHeightStyle$boxWidthStyle(a,b,c,d){return this.K(this,A.S("call","$4$boxHeightStyle$boxWidthStyle",0,[a,b,c,d],["boxHeightStyle","boxWidthStyle"],0))},
+$1$scheme(a){return this.K(this,A.S("call","$1$scheme",0,[a],["scheme"],0))},
+$3$dimensions$textScaler(a,b,c){return this.K(this,A.S("call","$3$dimensions$textScaler",0,[a,b,c],["dimensions","textScaler"],0))},
+$3$boxHeightStyle(a,b,c){return this.K(this,A.S("call","$3$boxHeightStyle",0,[a,b,c],["boxHeightStyle"],0))},
+$3$includePlaceholders$includeSemanticsLabels(a,b,c){return this.K(this,A.S("call","$3$includePlaceholders$includeSemanticsLabels",0,[a,b,c],["includePlaceholders","includeSemanticsLabels"],0))},
+$1$selectable(a){return this.K(this,A.S("call","$1$selectable",0,[a],["selectable"],0))},
+$2$padding$viewPadding(a,b){return this.K(this,A.S("call","$2$padding$viewPadding",0,[a,b],["padding","viewPadding"],0))},
+$2$key$options(a,b){return this.K(this,A.S("call","$2$key$options",0,[a,b],["key","options"],0))},
+$3$key$options$value(a,b,c){return this.K(this,A.S("call","$3$key$options$value",0,[a,b,c],["key","options","value"],0))},
+$2$0(a,b){return this.K(this,A.S("call","$2$0",0,[a,b],[],2))},
+$2$fontSize$fontWeight(a,b){return this.K(this,A.S("call","$2$fontSize$fontWeight",0,[a,b],["fontSize","fontWeight"],0))},
+$3$color$fontSize$fontWeight(a,b,c){return this.K(this,A.S("call","$3$color$fontSize$fontWeight",0,[a,b,c],["color","fontSize","fontWeight"],0))},
+$2$color$fontSize(a,b){return this.K(this,A.S("call","$2$color$fontSize",0,[a,b],["color","fontSize"],0))},
+$13$blRadiusX$blRadiusY$bottom$brRadiusX$brRadiusY$left$right$tlRadiusX$tlRadiusY$top$trRadiusX$trRadiusY$uniformRadii(a,b,c,d,e,f,g,h,i,j,k,l,m){return this.K(this,A.S("call","$13$blRadiusX$blRadiusY$bottom$brRadiusX$brRadiusY$left$right$tlRadiusX$tlRadiusY$top$trRadiusX$trRadiusY$uniformRadii",0,[a,b,c,d,e,f,g,h,i,j,k,l,m],["blRadiusX","blRadiusY","bottom","brRadiusX","brRadiusY","left","right","tlRadiusX","tlRadiusY","top","trRadiusX","trRadiusY","uniformRadii"],0))},
+$1$minimum(a){return this.K(this,A.S("call","$1$minimum",0,[a],["minimum"],0))},
+$18$background$backgroundColor$color$decoration$decorationColor$decorationStyle$decorationThickness$fontFeatures$fontSize$fontStyle$fontWeight$foreground$height$letterSpacing$locale$shadows$textBaseline$wordSpacing(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r){return this.K(this,A.S("call","$18$background$backgroundColor$color$decoration$decorationColor$decorationStyle$decorationThickness$fontFeatures$fontSize$fontStyle$fontWeight$foreground$height$letterSpacing$locale$shadows$textBaseline$wordSpacing",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r],["background","backgroundColor","color","decoration","decorationColor","decorationStyle","decorationThickness","fontFeatures","fontSize","fontStyle","fontWeight","foreground","height","letterSpacing","locale","shadows","textBaseline","wordSpacing"],0))},
+$2$fontFamily$fontFamilyFallback(a,b){return this.K(this,A.S("call","$2$fontFamily$fontFamilyFallback",0,[a,b],["fontFamily","fontFamilyFallback"],0))},
+$1$end(a){return this.K(this,A.S("call","$1$end",0,[a],["end"],0))},
+$1$text(a){return this.K(this,A.S("call","$1$text",0,[a],["text"],0))},
+$1$line(a){return this.K(this,A.S("call","$1$line",0,[a],["line"],0))},
+$2$color(a,b){return this.K(this,A.S("call","$2$color",0,[a,b],["color"],0))},
+$2$withDrive(a,b){return this.K(this,A.S("call","$2$withDrive",0,[a,b],["withDrive"],0))},
+$2$fontFamily(a,b){return this.K(this,A.S("call","$2$fontFamily",0,[a,b],["fontFamily"],0))},
+$2$initialRestore(a,b){return this.K(this,A.S("call","$2$initialRestore",0,[a,b],["initialRestore"],0))},
+$1$hasImplicitScrolling(a){return this.K(this,A.S("call","$1$hasImplicitScrolling",0,[a],["hasImplicitScrolling"],0))},
+$4$axis$rect(a,b,c,d){return this.K(this,A.S("call","$4$axis$rect",0,[a,b,c,d],["axis","rect"],0))},
+$8$removeBottomInset$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding(a,b,c,d,e,f,g,h){return this.K(this,A.S("call","$8$removeBottomInset$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding",0,[a,b,c,d,e,f,g,h],["removeBottomInset","removeBottomPadding","removeLeftPadding","removeRightPadding","removeTopPadding"],0))},
+$7$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding(a,b,c,d,e,f,g){return this.K(this,A.S("call","$7$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding",0,[a,b,c,d,e,f,g],["removeBottomPadding","removeLeftPadding","removeRightPadding","removeTopPadding"],0))},
+$8$maintainBottomViewPadding$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding(a,b,c,d,e,f,g,h){return this.K(this,A.S("call","$8$maintainBottomViewPadding$removeBottomPadding$removeLeftPadding$removeRightPadding$removeTopPadding",0,[a,b,c,d,e,f,g,h],["maintainBottomViewPadding","removeBottomPadding","removeLeftPadding","removeRightPadding","removeTopPadding"],0))},
+$1$bottom(a){return this.K(this,A.S("call","$1$bottom",0,[a],["bottom"],0))},
+$2$textDirection(a,b){return this.K(this,A.S("call","$2$textDirection",0,[a,b],["textDirection"],0))},
+$1$floatingActionButtonScale(a){return this.K(this,A.S("call","$1$floatingActionButtonScale",0,[a],["floatingActionButtonScale"],0))},
+$1$removeBottom(a){return this.K(this,A.S("call","$1$removeBottom",0,[a],["removeBottom"],0))},
+$2$viewInsets$viewPadding(a,b){return this.K(this,A.S("call","$2$viewInsets$viewPadding",0,[a,b],["viewInsets","viewPadding"],0))},
+$1$color(a){return this.K(this,A.S("call","$1$color",0,[a],["color"],0))},
+$3$foregroundColor$iconSize$overlayColor(a,b,c){return this.K(this,A.S("call","$3$foregroundColor$iconSize$overlayColor",0,[a,b,c],["foregroundColor","iconSize","overlayColor"],0))},
+$9$applyTextScaling$color$fill$grade$opacity$opticalSize$shadows$size$weight(a,b,c,d,e,f,g,h,i){return this.K(this,A.S("call","$9$applyTextScaling$color$fill$grade$opacity$opticalSize$shadows$size$weight",0,[a,b,c,d,e,f,g,h,i],["applyTextScaling","color","fill","grade","opacity","opticalSize","shadows","size","weight"],0))},
+$1$iconColor(a){return this.K(this,A.S("call","$1$iconColor",0,[a],["iconColor"],0))},
+$2$maxWidth$minWidth(a,b){return this.K(this,A.S("call","$2$maxWidth$minWidth",0,[a,b],["maxWidth","minWidth"],0))},
+$2$maxHeight$minHeight(a,b){return this.K(this,A.S("call","$2$maxHeight$minHeight",0,[a,b],["maxHeight","minHeight"],0))},
+$1$iconTheme(a){return this.K(this,A.S("call","$1$iconTheme",0,[a],["iconTheme"],0))},
+$1$side(a){return this.K(this,A.S("call","$1$side",0,[a],["side"],0))},
+$3$padding$viewInsets$viewPadding(a,b,c){return this.K(this,A.S("call","$3$padding$viewInsets$viewPadding",0,[a,b,c],["padding","viewInsets","viewPadding"],0))},
+$1$withDelay(a){return this.K(this,A.S("call","$1$withDelay",0,[a],["withDelay"],0))},
+$2$value(a,b){return this.K(this,A.S("call","$2$value",0,[a,b],["value"],0))},
+$1$details(a){return this.K(this,A.S("call","$1$details",0,[a],["details"],0))},
+$11$borderRadius$color$containedInkWell$controller$customBorder$onRemoved$position$radius$rectCallback$referenceBox$textDirection(a,b,c,d,e,f,g,h,i,j,k){return this.K(this,A.S("call","$11$borderRadius$color$containedInkWell$controller$customBorder$onRemoved$position$radius$rectCallback$referenceBox$textDirection",0,[a,b,c,d,e,f,g,h,i,j,k],["borderRadius","color","containedInkWell","controller","customBorder","onRemoved","position","radius","rectCallback","referenceBox","textDirection"],0))},
+$1$context(a){return this.K(this,A.S("call","$1$context",0,[a],["context"],0))},
+$2$minHeight$minWidth(a,b){return this.K(this,A.S("call","$2$minHeight$minWidth",0,[a,b],["minHeight","minWidth"],0))},
+$2$maxScaleFactor$minScaleFactor(a,b){return this.K(this,A.S("call","$2$maxScaleFactor$minScaleFactor",0,[a,b],["maxScaleFactor","minScaleFactor"],0))},
+$3$color$fontSize$height(a,b,c){return this.K(this,A.S("call","$3$color$fontSize$height",0,[a,b,c],["color","fontSize","height"],0))},
+$3$color$fontSize$fontStyle(a,b,c){return this.K(this,A.S("call","$3$color$fontSize$fontStyle",0,[a,b,c],["color","fontSize","fontStyle"],0))},
+$1$scrollbars(a){return this.K(this,A.S("call","$1$scrollbars",0,[a],["scrollbars"],0))},
+$2$hitTest$paintTransform(a,b){return this.K(this,A.S("call","$2$hitTest$paintTransform",0,[a,b],["hitTest","paintTransform"],0))},
+$3$crossAxisPosition$mainAxisPosition(a,b,c){return this.K(this,A.S("call","$3$crossAxisPosition$mainAxisPosition",0,[a,b,c],["crossAxisPosition","mainAxisPosition"],0))},
+$2$hitTest$paintOffset(a,b){return this.K(this,A.S("call","$2$hitTest$paintOffset",0,[a,b],["hitTest","paintOffset"],0))},
+$1$overscroll(a){return this.K(this,A.S("call","$1$overscroll",0,[a],["overscroll"],0))},
+$1$inherit(a){return this.K(this,A.S("call","$1$inherit",0,[a],["inherit"],0))},
+$2$reverse(a,b){return this.K(this,A.S("call","$2$reverse",0,[a,b],["reverse"],0))},
+$2$color$size(a,b){return this.K(this,A.S("call","$2$color$size",0,[a,b],["color","size"],0))},
+$1$task(a){return this.K(this,A.S("call","$1$task",0,[a],["task"],0))},
+$1$oldWidget(a){return this.K(this,A.S("call","$1$oldWidget",0,[a],["oldWidget"],0))},
+$1$selection(a){return this.K(this,A.S("call","$1$selection",0,[a],["selection"],0))},
+$1$rect(a){return this.K(this,A.S("call","$1$rect",0,[a],["rect"],0))},
+$4$curve$descendant$duration$rect(a,b,c,d){return this.K(this,A.S("call","$4$curve$descendant$duration$rect",0,[a,b,c,d],["curve","descendant","duration","rect"],0))},
+$3$rect(a,b,c){return this.K(this,A.S("call","$3$rect",0,[a,b,c],["rect"],0))},
+$2$cause$from(a,b){return this.K(this,A.S("call","$2$cause$from",0,[a,b],["cause","from"],0))},
+$1$composing(a){return this.K(this,A.S("call","$1$composing",0,[a],["composing"],0))},
+$1$affinity(a){return this.K(this,A.S("call","$1$affinity",0,[a],["affinity"],0))},
+$3$code$details$message(a,b,c){return this.K(this,A.S("call","$3$code$details$message",0,[a,b,c],["code","details","message"],0))},
+$2$code$message(a,b){return this.K(this,A.S("call","$2$code$message",0,[a,b],["code","message"],0))},
+$2$composing$selection(a,b){return this.K(this,A.S("call","$2$composing$selection",0,[a,b],["composing","selection"],0))},
+$3$context$style$withComposing(a,b,c){return this.K(this,A.S("call","$3$context$style$withComposing",0,[a,b,c],["context","style","withComposing"],0))},
+$5$baseline$baselineOffset(a,b,c,d,e){return this.K(this,A.S("call","$5$baseline$baselineOffset",0,[a,b,c,d,e],["baseline","baselineOffset"],0))},
+$2$above(a,b){return this.K(this,A.S("call","$2$above",0,[a,b],["above"],0))},
+$8(a,b,c,d,e,f,g,h){return this.K(this,A.S("call","$8",0,[a,b,c,d,e,f,g,h],[],0))},
+$2$below(a,b){return this.K(this,A.S("call","$2$below",0,[a,b],["below"],0))},
+$3$curve$duration$rect(a,b,c){return this.K(this,A.S("call","$3$curve$duration$rect",0,[a,b,c],["curve","duration","rect"],0))},
+$2$affinity$extentOffset(a,b){return this.K(this,A.S("call","$2$affinity$extentOffset",0,[a,b],["affinity","extentOffset"],0))},
+$1$errorText(a){return this.K(this,A.S("call","$1$errorText",0,[a],["errorText"],0))},
+$2$overscroll$scrollbars(a,b){return this.K(this,A.S("call","$2$overscroll$scrollbars",0,[a,b],["overscroll","scrollbars"],0))},
+$1$isReadOnly(a){return this.K(this,A.S("call","$1$isReadOnly",0,[a],["isReadOnly"],0))},
+$1$isTextField(a){return this.K(this,A.S("call","$1$isTextField",0,[a],["isTextField"],0))},
+$1$isMultiline(a){return this.K(this,A.S("call","$1$isMultiline",0,[a],["isMultiline"],0))},
+$1$isObscured(a){return this.K(this,A.S("call","$1$isObscured",0,[a],["isObscured"],0))},
+$1$spellCheckService(a){return this.K(this,A.S("call","$1$spellCheckService",0,[a],["spellCheckService"],0))},
+$1$height(a){return this.K(this,A.S("call","$1$height",0,[a],["height"],0))},
+$1$borderSide(a){return this.K(this,A.S("call","$1$borderSide",0,[a],["borderSide"],0))},
+$2$enabled$hintMaxLines(a,b){return this.K(this,A.S("call","$2$enabled$hintMaxLines",0,[a,b],["enabled","hintMaxLines"],0))},
+$4$counterStyle$counterText$errorText$semanticCounterText(a,b,c,d){return this.K(this,A.S("call","$4$counterStyle$counterText$errorText$semanticCounterText",0,[a,b,c,d],["counterStyle","counterText","errorText","semanticCounterText"],0))},
+$2$counterText$semanticCounterText(a,b){return this.K(this,A.S("call","$2$counterText$semanticCounterText",0,[a,b],["counterText","semanticCounterText"],0))},
+$1$extentOffset(a){return this.K(this,A.S("call","$1$extentOffset",0,[a],["extentOffset"],0))},
+$35$alignLabelWithHint$border$constraints$contentPadding$counterStyle$disabledBorder$enabledBorder$errorBorder$errorMaxLines$errorStyle$fillColor$filled$floatingLabelAlignment$floatingLabelBehavior$floatingLabelStyle$focusColor$focusedBorder$focusedErrorBorder$helperMaxLines$helperStyle$hintFadeDuration$hintMaxLines$hintStyle$hoverColor$iconColor$isCollapsed$isDense$labelStyle$prefixIconColor$prefixIconConstraints$prefixStyle$suffixIconColor$suffixIconConstraints$suffixStyle$visualDensity(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5){return this.K(this,A.S("call","$35$alignLabelWithHint$border$constraints$contentPadding$counterStyle$disabledBorder$enabledBorder$errorBorder$errorMaxLines$errorStyle$fillColor$filled$floatingLabelAlignment$floatingLabelBehavior$floatingLabelStyle$focusColor$focusedBorder$focusedErrorBorder$helperMaxLines$helperStyle$hintFadeDuration$hintMaxLines$hintStyle$hoverColor$iconColor$isCollapsed$isDense$labelStyle$prefixIconColor$prefixIconConstraints$prefixStyle$suffixIconColor$suffixIconConstraints$suffixStyle$visualDensity",0,[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5],["alignLabelWithHint","border","constraints","contentPadding","counterStyle","disabledBorder","enabledBorder","errorBorder","errorMaxLines","errorStyle","fillColor","filled","floatingLabelAlignment","floatingLabelBehavior","floatingLabelStyle","focusColor","focusedBorder","focusedErrorBorder","helperMaxLines","helperStyle","hintFadeDuration","hintMaxLines","hintStyle","hoverColor","iconColor","isCollapsed","isDense","labelStyle","prefixIconColor","prefixIconConstraints","prefixStyle","suffixIconColor","suffixIconConstraints","suffixStyle","visualDensity"],0))},
+$1$fontWeight(a){return this.K(this,A.S("call","$1$fontWeight",0,[a],["fontWeight"],0))},
+$1$fontSize(a){return this.K(this,A.S("call","$1$fontSize",0,[a],["fontSize"],0))},
+$1$foregroundColor(a){return this.K(this,A.S("call","$1$foregroundColor",0,[a],["foregroundColor"],0))},
+$5$autofocus$focusNode$mouseCursor$painter$size(a,b,c,d,e){return this.K(this,A.S("call","$5$autofocus$focusNode$mouseCursor$painter$size",0,[a,b,c,d,e],["autofocus","focusNode","mouseCursor","painter","size"],0))},
+$4$autofocus$child$focusNode$mouseCursor(a,b,c,d){return this.K(this,A.S("call","$4$autofocus$child$focusNode$mouseCursor",0,[a,b,c,d],["autofocus","child","focusNode","mouseCursor"],0))},
+$4$displayFeatures$padding$viewInsets$viewPadding(a,b,c,d){return this.K(this,A.S("call","$4$displayFeatures$padding$viewInsets$viewPadding",0,[a,b,c,d],["displayFeatures","padding","viewInsets","viewPadding"],0))},
+$4$color$fontSize$fontWeight$letterSpacing(a,b,c,d){return this.K(this,A.S("call","$4$color$fontSize$fontWeight$letterSpacing",0,[a,b,c,d],["color","fontSize","fontWeight","letterSpacing"],0))},
+$3$error$errorText$hintText(a,b,c){return this.K(this,A.S("call","$3$error$errorText$hintText",0,[a,b,c],["error","errorText","hintText"],0))},
+$2$suffixIcon$suffixIconConstraints(a,b){return this.K(this,A.S("call","$2$suffixIcon$suffixIconConstraints",0,[a,b],["suffixIcon","suffixIconConstraints"],0))},
+$4$overscroll$physics$platform$scrollbars(a,b,c,d){return this.K(this,A.S("call","$4$overscroll$physics$platform$scrollbars",0,[a,b,c,d],["overscroll","physics","platform","scrollbars"],0))},
+$2$bottom$top(a,b){return this.K(this,A.S("call","$2$bottom$top",0,[a,b],["bottom","top"],0))},
+$2$left$right(a,b){return this.K(this,A.S("call","$2$left$right",0,[a,b],["left","right"],0))},
+$2$isClosing(a,b){return this.K(this,A.S("call","$2$isClosing",0,[a,b],["isClosing"],0))},
+$8$enableDomStorage$enableJavaScript$headers$universalLinksOnly$useSafariVC$useWebView$webOnlyWindowName(a,b,c,d,e,f,g,h){return this.K(this,A.S("call","$8$enableDomStorage$enableJavaScript$headers$universalLinksOnly$useSafariVC$useWebView$webOnlyWindowName",0,[a,b,c,d,e,f,g,h],["enableDomStorage","enableJavaScript","headers","universalLinksOnly","useSafariVC","useWebView","webOnlyWindowName"],0))},
+$4$color$decoration$fontSize$fontWeight(a,b,c,d){return this.K(this,A.S("call","$4$color$decoration$fontSize$fontWeight",0,[a,b,c,d],["color","decoration","fontSize","fontWeight"],0))},
+$3$context$exception$stack(a,b,c){return this.K(this,A.S("call","$3$context$exception$stack",0,[a,b,c],["context","exception","stack"],0))},
+$2$exception$stack(a,b){return this.K(this,A.S("call","$2$exception$stack",0,[a,b],["exception","stack"],0))},
+$2$getTargetSize(a,b){return this.K(this,A.S("call","$2$getTargetSize",0,[a,b],["getTargetSize"],0))},
+$4$allowUpscaling$cacheHeight$cacheWidth(a,b,c,d){return this.K(this,A.S("call","$4$allowUpscaling$cacheHeight$cacheWidth",0,[a,b,c,d],["allowUpscaling","cacheHeight","cacheWidth"],0))},
+$1$queryParameters(a){return this.K(this,A.S("call","$1$queryParameters",0,[a],["queryParameters"],0))},
+$3$variante(a,b,c){return this.K(this,A.S("call","$3$variante",0,[a,b,c],["variante"],0))},
+$4$color$fontSize$fontWeight$height(a,b,c,d){return this.K(this,A.S("call","$4$color$fontSize$fontWeight$height",0,[a,b,c,d],["color","fontSize","fontWeight","height"],0))},
+$5$categoryKey$count$icon$isDark$label(a,b,c,d,e){return this.K(this,A.S("call","$5$categoryKey$count$icon$isDark$label",0,[a,b,c,d,e],["categoryKey","count","icon","isDark","label"],0))},
+$5$color$fontSize$fontWeight$height$letterSpacing(a,b,c,d,e){return this.K(this,A.S("call","$5$color$fontSize$fontWeight$height$letterSpacing",0,[a,b,c,d,e],["color","fontSize","fontWeight","height","letterSpacing"],0))},
+$5$color$decoration$fontFeatures$fontSize$fontWeight(a,b,c,d,e){return this.K(this,A.S("call","$5$color$decoration$fontFeatures$fontSize$fontWeight",0,[a,b,c,d,e],["color","decoration","fontFeatures","fontSize","fontWeight"],0))},
+$5$color$fontFeatures$fontSize$fontWeight$letterSpacing(a,b,c,d,e){return this.K(this,A.S("call","$5$color$fontFeatures$fontSize$fontWeight$letterSpacing",0,[a,b,c,d,e],["color","fontFeatures","fontSize","fontWeight","letterSpacing"],0))},
+$3$fontSize$fontWeight$letterSpacing(a,b,c){return this.K(this,A.S("call","$3$fontSize$fontWeight$letterSpacing",0,[a,b,c],["fontSize","fontWeight","letterSpacing"],0))},
+$4$color$fontFeatures$fontSize$fontWeight(a,b,c,d){return this.K(this,A.S("call","$4$color$fontFeatures$fontSize$fontWeight",0,[a,b,c,d],["color","fontFeatures","fontSize","fontWeight"],0))},
+$3$color$defaultColor$disabledColor(a,b,c){return this.K(this,A.S("call","$3$color$defaultColor$disabledColor",0,[a,b,c],["color","defaultColor","disabledColor"],0))},
+$3$backgroundColor$color$defaultColor(a,b,c){return this.K(this,A.S("call","$3$backgroundColor$color$defaultColor",0,[a,b,c],["backgroundColor","color","defaultColor"],0))},
+$3$color$defaultColor$selectedColor(a,b,c){return this.K(this,A.S("call","$3$color$defaultColor$selectedColor",0,[a,b,c],["color","defaultColor","selectedColor"],0))},
+$3$composing$selection$text(a,b,c){return this.K(this,A.S("call","$3$composing$selection$text",0,[a,b,c],["composing","selection","text"],0))},
+$2$defaultColor(a,b){return this.K(this,A.S("call","$2$defaultColor",0,[a,b],["defaultColor"],0))},
+$2$child$context(a,b){return this.K(this,A.S("call","$2$child$context",0,[a,b],["child","context"],0))},
+$3$estado$fechaVencimientoPlan$plan(a,b,c){return this.K(this,A.S("call","$3$estado$fechaVencimientoPlan$plan",0,[a,b,c],["estado","fechaVencimientoPlan","plan"],0))},
+$3$onDone$onError(a,b,c){return this.K(this,A.S("call","$3$onDone$onError",0,[a,b,c],["onDone","onError"],0))},
+$4$isLocal$mimeType(a,b,c,d){return this.K(this,A.S("call","$4$isLocal$mimeType",0,[a,b,c,d],["isLocal","mimeType"],0))},
+$6$color$icon$isDark$subtitle$title$value(a,b,c,d,e,f){return this.K(this,A.S("call","$6$color$icon$isDark$subtitle$title$value",0,[a,b,c,d,e,f],["color","icon","isDark","subtitle","title","value"],0))},
+$9$borderColor$cardBg$icon$iconBg$iconColor$isDark$onTap$subtitle$title(a,b,c,d,e,f,g,h,i){return this.K(this,A.S("call","$9$borderColor$cardBg$icon$iconBg$iconColor$isDark$onTap$subtitle$title",0,[a,b,c,d,e,f,g,h,i],["borderColor","cardBg","icon","iconBg","iconColor","isDark","onTap","subtitle","title"],0))},
+$5$color$decoration$decorationColor$fontSize$fontWeight(a,b,c,d,e){return this.K(this,A.S("call","$5$color$decoration$decorationColor$fontSize$fontWeight",0,[a,b,c,d,e],["color","decoration","decorationColor","fontSize","fontWeight"],0))},
+$1$5(a,b,c,d,e,f){return this.K(this,A.S("call","$1$5",0,[a,b,c,d,e,f],[],1))},
+$2$color$fontWeight(a,b){return this.K(this,A.S("call","$2$color$fontWeight",0,[a,b],["color","fontWeight"],0))},
+$9$borderColor$cardBg$icon$iconColor$isDark$subtitle$title$trailing(a,b,c,d,e,f,g,h,i){return this.K(this,A.S("call","$9$borderColor$cardBg$icon$iconColor$isDark$subtitle$title$trailing",0,[a,b,c,d,e,f,g,h,i],["borderColor","cardBg","icon","iconColor","isDark","subtitle","title","trailing"],0))},
+$1$maxScaleFactor(a){return this.K(this,A.S("call","$1$maxScaleFactor",0,[a],["maxScaleFactor"],0))},
+$1$border(a){return this.K(this,A.S("call","$1$border",0,[a],["border"],0))},
+$2$orElse(a,b){return this.K(this,A.S("call","$2$orElse",0,[a,b],["orElse"],0))},
+$5$icon$isDark$label$primaryColor$tab(a,b,c,d,e){return this.K(this,A.S("call","$5$icon$isDark$label$primaryColor$tab",0,[a,b,c,d,e],["icon","isDark","label","primaryColor","tab"],0))},
+$6$badge$icon$isDark$label$primaryColor$tab(a,b,c,d,e,f){return this.K(this,A.S("call","$6$badge$icon$isDark$label$primaryColor$tab",0,[a,b,c,d,e,f],["badge","icon","isDark","label","primaryColor","tab"],0))},
+$5$child$icon$isDark$subtitle$title(a,b,c,d,e){return this.K(this,A.S("call","$5$child$icon$isDark$subtitle$title",0,[a,b,c,d,e],["child","icon","isDark","subtitle","title"],0))},
+$6$desc$isDark$onChanged$primaryColor$title$value(a,b,c,d,e,f){return this.K(this,A.S("call","$6$desc$isDark$onChanged$primaryColor$title$value",0,[a,b,c,d,e,f],["desc","isDark","onChanged","primaryColor","title","value"],0))},
+$6$controller$icon$isDark$key$label$onChanged(a,b,c,d,e,f){return this.K(this,A.S("call","$6$controller$icon$isDark$key$label$onChanged",0,[a,b,c,d,e,f],["controller","icon","isDark","key","label","onChanged"],0))},
+$7$desc$isDark$key$onChanged$primaryColor$title$value(a,b,c,d,e,f,g){return this.K(this,A.S("call","$7$desc$isDark$key$onChanged$primaryColor$title$value",0,[a,b,c,d,e,f,g],["desc","isDark","key","onChanged","primaryColor","title","value"],0))},
+$5$controller$icon$isDark$label$onChanged(a,b,c,d,e){return this.K(this,A.S("call","$5$controller$icon$isDark$label$onChanged",0,[a,b,c,d,e],["controller","icon","isDark","label","onChanged"],0))},
+$3$color$fontSize$letterSpacing(a,b,c){return this.K(this,A.S("call","$3$color$fontSize$letterSpacing",0,[a,b,c],["color","fontSize","letterSpacing"],0))},
+$2$fontWeight$letterSpacing(a,b){return this.K(this,A.S("call","$2$fontWeight$letterSpacing",0,[a,b],["fontWeight","letterSpacing"],0))},
+$2$precioCosto$precioVenta(a,b){return this.K(this,A.S("call","$2$precioCosto$precioVenta",0,[a,b],["precioCosto","precioVenta"],0))},
+$3$cancelOnError$onDone(a,b,c){return this.K(this,A.S("call","$3$cancelOnError$onDone",0,[a,b,c],["cancelOnError","onDone"],0))},
+$3$cancelOnError$onError(a,b,c){return this.K(this,A.S("call","$3$cancelOnError$onError",0,[a,b,c],["cancelOnError","onError"],0))},
+$1$cameraDirection(a){return this.K(this,A.S("call","$1$cameraDirection",0,[a],["cameraDirection"],0))},
+$2$isRunning$torchState(a,b){return this.K(this,A.S("call","$2$isRunning$torchState",0,[a,b],["isRunning","torchState"],0))},
+$1$isStarting(a){return this.K(this,A.S("call","$1$isStarting",0,[a],["isStarting"],0))},
+$9$availableCameras$cameraDirection$cameraLensType$deviceOrientation$isInitialized$isRunning$isStarting$size$torchState(a,b,c,d,e,f,g,h,i){return this.K(this,A.S("call","$9$availableCameras$cameraDirection$cameraLensType$deviceOrientation$isInitialized$isRunning$isStarting$size$torchState",0,[a,b,c,d,e,f,g,h,i],["availableCameras","cameraDirection","cameraLensType","deviceOrientation","isInitialized","isRunning","isStarting","size","torchState"],0))},
+$8$cameraDirection$error$isInitialized$isRunning$isStarting$size$torchState$zoomScale(a,b,c,d,e,f,g,h){return this.K(this,A.S("call","$8$cameraDirection$error$isInitialized$isRunning$isStarting$size$torchState$zoomScale",0,[a,b,c,d,e,f,g,h],["cameraDirection","error","isInitialized","isRunning","isStarting","size","torchState","zoomScale"],0))},
+$1$deviceOrientation(a){return this.K(this,A.S("call","$1$deviceOrientation",0,[a],["deviceOrientation"],0))},
+$1$zoomScale(a){return this.K(this,A.S("call","$1$zoomScale",0,[a],["zoomScale"],0))},
+$1$torchState(a){return this.K(this,A.S("call","$1$torchState",0,[a],["torchState"],0))},
+$5$isDark$isSelected$label$onTap$primaryColor(a,b,c,d,e){return this.K(this,A.S("call","$5$isDark$isSelected$label$onTap$primaryColor",0,[a,b,c,d,e],["isDark","isSelected","label","onTap","primaryColor"],0))},
+$1$fechaVencimiento(a){return this.K(this,A.S("call","$1$fechaVencimiento",0,[a],["fechaVencimiento"],0))},
+$1$precioVenta(a){return this.K(this,A.S("call","$1$precioVenta",0,[a],["precioVenta"],0))},
+$3$color$decoration$fontSize(a,b,c){return this.K(this,A.S("call","$3$color$decoration$fontSize",0,[a,b,c],["color","decoration","fontSize"],0))},
+$4$isDark$isSelected$label$onTap(a,b,c,d){return this.K(this,A.S("call","$4$isDark$isSelected$label$onTap",0,[a,b,c,d],["isDark","isSelected","label","onTap"],0))},
+$1$forceRefresh(a){return this.K(this,A.S("call","$1$forceRefresh",0,[a],["forceRefresh"],0))},
+$2$fontSize$fontStyle(a,b){return this.K(this,A.S("call","$2$fontSize$fontStyle",0,[a,b],["fontSize","fontStyle"],0))},
+$4$color$fontSize$fontStyle$fontWeight(a,b,c,d){return this.K(this,A.S("call","$4$color$fontSize$fontStyle$fontWeight",0,[a,b,c,d],["color","fontSize","fontStyle","fontWeight"],0))},
+$4$dotColor(a,b,c,d){return this.K(this,A.S("call","$4$dotColor",0,[a,b,c,d],["dotColor"],0))},
+$5$icon$iconColor(a,b,c,d,e){return this.K(this,A.S("call","$5$icon$iconColor",0,[a,b,c,d,e],["icon","iconColor"],0))},
+$5$count$isDark$isSelected$label$onTap(a,b,c,d,e){return this.K(this,A.S("call","$5$count$isDark$isSelected$label$onTap",0,[a,b,c,d,e],["count","isDark","isSelected","label","onTap"],0))},
+$6$count$dotColor$isDark$isSelected$label$onTap(a,b,c,d,e,f){return this.K(this,A.S("call","$6$count$dotColor$isDark$isSelected$label$onTap",0,[a,b,c,d,e,f],["count","dotColor","isDark","isSelected","label","onTap"],0))},
+$6$count$icon$isDark$isSelected$label$onTap(a,b,c,d,e,f){return this.K(this,A.S("call","$6$count$icon$isDark$isSelected$label$onTap",0,[a,b,c,d,e,f],["count","icon","isDark","isSelected","label","onTap"],0))},
+$1$fontFamilyFallback(a){return this.K(this,A.S("call","$1$fontFamilyFallback",0,[a],["fontFamilyFallback"],0))},
+$3$isVisible(a,b,c){return this.K(this,A.S("call","$3$isVisible",0,[a,b,c],["isVisible"],0))},
+$1$offset(a){return this.K(this,A.S("call","$1$offset",0,[a],["offset"],0))},
+$2$offset$textGranularity(a,b){return this.K(this,A.S("call","$2$offset$textGranularity",0,[a,b],["offset","textGranularity"],0))},
+$2$continuous$offset(a,b){return this.K(this,A.S("call","$2$continuous$offset",0,[a,b],["continuous","offset"],0))},
+$1$anchoPapel(a){return this.K(this,A.S("call","$1$anchoPapel",0,[a],["anchoPapel"],0))},
+$6$color$icon$isDark$montoTexto$subtitulo$titulo(a,b,c,d,e,f){return this.K(this,A.S("call","$6$color$icon$isDark$montoTexto$subtitulo$titulo",0,[a,b,c,d,e,f],["color","icon","isDark","montoTexto","subtitulo","titulo"],0))},
+$6$actionLabel$color$isDark$monto$onAction$titulo(a,b,c,d,e,f){return this.K(this,A.S("call","$6$actionLabel$color$isDark$monto$onAction$titulo",0,[a,b,c,d,e,f],["actionLabel","color","isDark","monto","onAction","titulo"],0))},
+$5$color$isDark$monto$ocultarMonto$titulo(a,b,c,d,e){return this.K(this,A.S("call","$5$color$isDark$monto$ocultarMonto$titulo",0,[a,b,c,d,e],["color","isDark","monto","ocultarMonto","titulo"],0))},
+$2$backgroundColor$foregroundColor(a,b){return this.K(this,A.S("call","$2$backgroundColor$foregroundColor",0,[a,b],["backgroundColor","foregroundColor"],0))},
+$1$colorScheme(a){return this.K(this,A.S("call","$1$colorScheme",0,[a],["colorScheme"],0))},
+$6$color$descripcion$icon$isDark$monto$titulo(a,b,c,d,e,f){return this.K(this,A.S("call","$6$color$descripcion$icon$isDark$monto$titulo",0,[a,b,c,d,e,f],["color","descripcion","icon","isDark","monto","titulo"],0))},
+$3$metodoPago$montoRecibido$total(a,b,c){return this.K(this,A.S("call","$3$metodoPago$montoRecibido$total",0,[a,b,c],["metodoPago","montoRecibido","total"],0))},
+$1$stockActual(a){return this.K(this,A.S("call","$1$stockActual",0,[a],["stockActual"],0))},
+$3$cliente$metodoPago$total(a,b,c){return this.K(this,A.S("call","$3$cliente$metodoPago$total",0,[a,b,c],["cliente","metodoPago","total"],0))},
+$2$metodoPago$total(a,b){return this.K(this,A.S("call","$2$metodoPago$total",0,[a,b],["metodoPago","total"],0))},
+$4$isCompactVertical(a,b,c,d){return this.K(this,A.S("call","$4$isCompactVertical",0,[a,b,c,d],["isCompactVertical"],0))},
+$3$cantidad$playSound(a,b,c){return this.K(this,A.S("call","$3$cantidad$playSound",0,[a,b,c],["cantidad","playSound"],0))},
+$1$query(a){return this.K(this,A.S("call","$1$query",0,[a],["query"],0))},
+$2$cantidad(a,b){return this.K(this,A.S("call","$2$cantidad",0,[a,b],["cantidad"],0))},
+$4$fontFeatures$fontSize$fontWeight$letterSpacing(a,b,c,d){return this.K(this,A.S("call","$4$fontFeatures$fontSize$fontWeight$letterSpacing",0,[a,b,c,d],["fontFeatures","fontSize","fontWeight","letterSpacing"],0))},
+$3$fontFeatures$fontSize$fontWeight(a,b,c){return this.K(this,A.S("call","$3$fontFeatures$fontSize$fontWeight",0,[a,b,c],["fontFeatures","fontSize","fontWeight"],0))},
+$3$amount$isDark$label(a,b,c){return this.K(this,A.S("call","$3$amount$isDark$label",0,[a,b,c],["amount","isDark","label"],0))},
+$5$icon$iconColor$isDark$label$onTap(a,b,c,d,e){return this.K(this,A.S("call","$5$icon$iconColor$isDark$label$onTap",0,[a,b,c,d,e],["icon","iconColor","isDark","label","onTap"],0))},
+$4$icon$isDark$label$onTap(a,b,c,d){return this.K(this,A.S("call","$4$icon$isDark$label$onTap",0,[a,b,c,d],["icon","isDark","label","onTap"],0))},
+$6$badgeColor$badgeCount$icon$isDark$label$onTap(a,b,c,d,e,f){return this.K(this,A.S("call","$6$badgeColor$badgeCount$icon$isDark$label$onTap",0,[a,b,c,d,e,f],["badgeColor","badgeCount","icon","isDark","label","onTap"],0))},
+$1$dividerColor(a){return this.K(this,A.S("call","$1$dividerColor",0,[a],["dividerColor"],0))},
+$1$abrirGaveta(a){return this.K(this,A.S("call","$1$abrirGaveta",0,[a],["abrirGaveta"],0))},
+$1$impresionAutomatica(a){return this.K(this,A.S("call","$1$impresionAutomatica",0,[a],["impresionAutomatica"],0))},
+$1$modoConexion(a){return this.K(this,A.S("call","$1$modoConexion",0,[a],["modoConexion"],0))},
+$3$bluetoothDeviceAddress$bluetoothDeviceName$modoConexion(a,b,c){return this.K(this,A.S("call","$3$bluetoothDeviceAddress$bluetoothDeviceName$modoConexion",0,[a,b,c],["bluetoothDeviceAddress","bluetoothDeviceName","modoConexion"],0))},
+$1$shrinkWrapCart(a){return this.K(this,A.S("call","$1$shrinkWrapCart",0,[a],["shrinkWrapCart"],0))},
+$1$shrinkWrap(a){return this.K(this,A.S("call","$1$shrinkWrap",0,[a],["shrinkWrap"],0))},
+$5$items$metodo$pagadoCon$total$vuelto(a,b,c,d,e){return this.K(this,A.S("call","$5$items$metodo$pagadoCon$total$vuelto",0,[a,b,c,d,e],["items","metodo","pagadoCon","total","vuelto"],0))},
+$2$onError(a,b){return this.K(this,A.S("call","$2$onError",0,[a,b],["onError"],0))},
+$1$onlyDirtyChildren(a){return this.K(this,A.S("call","$1$onlyDirtyChildren",0,[a],["onlyDirtyChildren"],0))},
+$1$usedSemanticsIds(a){return this.K(this,A.S("call","$1$usedSemanticsIds",0,[a],["usedSemanticsIds"],0))},
+$1$isHidden(a){return this.K(this,A.S("call","$1$isHidden",0,[a],["isHidden"],0))},
+$1$config(a){return this.K(this,A.S("call","$1$config",0,[a],["config"],0))},
+$2$descendant$rect(a,b){return this.K(this,A.S("call","$2$descendant$rect",0,[a,b],["descendant","rect"],0))},
+$1$isRequired(a){return this.K(this,A.S("call","$1$isRequired",0,[a],["isRequired"],0))},
+$1$isKeyboardKey(a){return this.K(this,A.S("call","$1$isKeyboardKey",0,[a],["isKeyboardKey"],0))},
+$1$isSlider(a){return this.K(this,A.S("call","$1$isSlider",0,[a],["isSlider"],0))},
+$1$isLink(a){return this.K(this,A.S("call","$1$isLink",0,[a],["isLink"],0))},
+$1$3$onlyFirst(a,b,c,d){return this.K(this,A.S("call","$1$3$onlyFirst",0,[a,b,c,d],["onlyFirst"],1))},
+$1$oldLayer(a){return this.K(this,A.S("call","$1$oldLayer",0,[a],["oldLayer"],0))},
+$1$strokeAlign(a){return this.K(this,A.S("call","$1$strokeAlign",0,[a],["strokeAlign"],0))},
+$6(a,b,c,d,e,f){return this.K(this,A.S("call","$6",0,[a,b,c,d,e,f],[],0))},
+$6$oldLayer(a,b,c,d,e,f){return this.K(this,A.S("call","$6$oldLayer",0,[a,b,c,d,e,f],["oldLayer"],0))},
+$5$borderRadius$shape$textDirection(a,b,c,d,e){return this.K(this,A.S("call","$5$borderRadius$shape$textDirection",0,[a,b,c,d,e],["borderRadius","shape","textDirection"],0))},
+$6$blend$blendMode(a,b,c,d,e,f){return this.K(this,A.S("call","$6$blend$blendMode",0,[a,b,c,d,e,f],["blend","blendMode"],0))},
+$4$textDirection(a,b,c,d){return this.K(this,A.S("call","$4$textDirection",0,[a,b,c,d],["textDirection"],0))},
+$1$maximum(a){return this.K(this,A.S("call","$1$maximum",0,[a],["maximum"],0))},
+$3$color$endFraction$startFraction(a,b,c){return this.K(this,A.S("call","$3$color$endFraction$startFraction",0,[a,b,c],["color","endFraction","startFraction"],0))},
+$6$gapExtent$gapPercentage$gapStart$textDirection(a,b,c,d,e,f){return this.K(this,A.S("call","$6$gapExtent$gapPercentage$gapStart$textDirection",0,[a,b,c,d,e,f],["gapExtent","gapPercentage","gapStart","textDirection"],0))},
+$2$radius(a,b){return this.K(this,A.S("call","$2$radius",0,[a,b],["radius"],0))},
+$2$parentUsesSize(a,b){return this.K(this,A.S("call","$2$parentUsesSize",0,[a,b],["parentUsesSize"],0))},
+$1$width(a){return this.K(this,A.S("call","$1$width",0,[a],["width"],0))},
+$1$maxWidth(a){return this.K(this,A.S("call","$1$maxWidth",0,[a],["maxWidth"],0))},
+$1$maxHeight(a){return this.K(this,A.S("call","$1$maxHeight",0,[a],["maxHeight"],0))},
+$2$maxExtent$minExtent(a,b){return this.K(this,A.S("call","$2$maxExtent$minExtent",0,[a,b],["maxExtent","minExtent"],0))},
+$4$isScrolling$newPosition$oldPosition$velocity(a,b,c,d){return this.K(this,A.S("call","$4$isScrolling$newPosition$oldPosition$velocity",0,[a,b,c,d],["isScrolling","newPosition","oldPosition","velocity"],0))},
+$2$from$to(a,b){return this.K(this,A.S("call","$2$from$to",0,[a,b],["from","to"],0))},
+$2$scheduleNewFrame(a,b){return this.K(this,A.S("call","$2$scheduleNewFrame",0,[a,b],["scheduleNewFrame"],0))},
+$2$bottomNavigationBarTop$floatingActionButtonArea(a,b){return this.K(this,A.S("call","$2$bottomNavigationBarTop$floatingActionButtonArea",0,[a,b],["bottomNavigationBarTop","floatingActionButtonArea"],0))},
+$1$alternateScriptUrl(a){return this.K(this,A.S("call","$1$alternateScriptUrl",0,[a],["alternateScriptUrl"],0))},
+$3$videoElement$videoStream(a,b,c){return this.K(this,A.S("call","$3$videoElement$videoStream",0,[a,b,c],["videoElement","videoStream"],0))},
+h(a,b){return this.K(a,A.S("[]","h",0,[b],[],0))},
+bJ(){return this.K(this,A.S("toJson","bJ",0,[],[],0))},
+ag1(a){return this.K(this,A.S("_yieldStar@dart:async","ag1",0,[a],[],0))},
+bX(){return this.K(this,A.S("didRegisterListener","bX",0,[],[],0))},
+yV(){return this.K(this,A.S("didUnregisterListener","yV",0,[],[],0))},
+an(a,b){return this.K(a,A.S("-","an",0,[b],[],0))},
+ab(a,b){return this.K(a,A.S("*","ab",0,[b],[],0))},
+a7(a,b){return this.K(a,A.S("+","a7",0,[b],[],0))},
+aJ(a,b,c){return this.K(a,A.S("clamp","aJ",0,[b,c],[],0))},
+q6(a,b){return this.K(a,A.S(">","q6",0,[b],[],0))},
+t(a,b){return this.K(a,A.S("toStringAsFixed","t",0,[b],[],0))},
+bY(a,b){return this.K(a,A.S("/","bY",0,[b],[],0))},
+gE(a){return this.K(a,A.S("length","gE",1,[],[],0))}}
 A.aeS.prototype={
 l(a){return""},
 $idw:1}
@@ -62973,8 +62973,8 @@ d1(a){return this.hv().d1(a)},
 ga_(a){return this.hv().ga_(0)},
 gam(a){return this.hv().gam(0)},
 eR(a,b){var s=this.hv(),r=A.K(s).i("d8.E")
-if(b)s=A.Q(s,r)
-else{s=A.Q(s,r)
+if(b)s=A.R(s,r)
+else{s=A.R(s,r)
 s.$flags=1
 s=s}return s},
 f4(a){return this.eR(0,!0)},
@@ -65541,7 +65541,7 @@ return A.f(l,A.o(A.a([q,new A.X(B.a27,p,l),A.f(l,A.t9(n,l,l,B.m,l,3,!1,B.m,l,A.e
 Sv(a,b,c){var s,r,q,p,o=null
 if(b==null)s=a
 else{r=J.c7(a,new A.bhZ(b))
-s=A.Q(r,r.$ti.i("L.E"))}r=J.al(s)
+s=A.R(r,r.$ti.i("L.E"))}r=J.al(s)
 if(r.gal(s)){r=c?B.X:B.p
 q=b==="NUEVO_PEDIDO_WEB"
 if(q)p=B.cd
@@ -65666,7 +65666,7 @@ break}s=8
 return A.j(A.dV(),$async$q7)
 case 8:k=a3
 f=A.ab(a0).i("V<1,ay<z,@>>")
-c=A.Q(new A.V(a0,new A.azz(),f),f.i("ao.E"))
+c=A.R(new A.V(a0,new A.azz(),f),f.i("ao.E"))
 j=c
 i=B.af.fC(j,null)
 h=new A.aR(Date.now(),0,!1)
@@ -65761,7 +65761,7 @@ n=J.al(o)
 if(n.gal(o)){s=1
 break}l.a=!1
 n=n.hb(o,new A.azy(l,a),t.F)
-m=A.Q(n,n.$ti.i("ao.E"))
+m=A.R(n,n.$ti.i("ao.E"))
 s=l.a?4:5
 break
 case 4:p.d=null
@@ -65814,7 +65814,7 @@ if(s!=null)p.q(0,"usuarioRegistro",s)
 p.q(0,"fechaCreacion",q.as.ii())
 s=q.at
 r=A.ab(s).i("V<1,ay<z,@>>")
-s=A.Q(new A.V(s,new A.azY(),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.azY(),r),r.i("ao.E"))
 p.q(0,"detalles",s)
 p.q(0,"estadoSync",q.ax)
 p.q(0,"intentosSync",q.ay)
@@ -65824,7 +65824,7 @@ s=q.CW
 if(s!=null)p.q(0,"fechaUltimoIntento",s.ii())
 return p},
 b7F(){var s=this,r=s.at,q=A.ab(r).i("V<1,lm>")
-r=A.Q(new A.V(r,new A.azZ(),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.azZ(),q),q.i("ao.E"))
 return new A.PO(s.d,s.e,s.f,s.r,r,s.w,s.a,s.x,null,null)},
 b7G(){var s,r,q,p=this,o=null,n=p.Q
 if(n==null)n="Cajero Local"
@@ -65832,7 +65832,7 @@ s=p.w
 if(s==null)s="NOTA_VENTA"
 r=p.at
 q=A.ab(r).i("V<1,kC>")
-r=A.Q(new A.V(r,new A.aA_(),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.aA_(),q),q.i("ao.E"))
 return A.bTW(p.e,p.f,r,"COMPLETADA","OFFLINE_PENDIENTE",o,p.as,p.d,-1,p.r,o,o,p.b,o,o,"Guardado localmente. Pendiente de sincronizaci\xf3n autom\xe1tica.",o,o,s,p.z,o,n,o)}}
 A.azY.prototype={
 $1(a){return a.bJ()},
@@ -66140,7 +66140,7 @@ if(n.f!==d){s=1
 break}k="cajaya_offline_sales_queue_"+A.A(m)
 h=n.d
 g=A.ab(h).i("V<1,ay<z,@>>")
-f=A.Q(new A.V(h,new A.azR(),g),g.i("ao.E"))
+f=A.R(new A.V(h,new A.azR(),g),g.i("ao.E"))
 j=f
 s=9
 return A.j(l.fd("String",k,B.af.fC(j,null)),$async$uo)
@@ -66231,7 +66231,7 @@ j=0
 i=b.length
 A.fO().$1("[SyncManager] Iniciando sincronizaci\xf3n de "+A.A(i)+" ventas offline...")
 a0=A.ab(b).i("aC<1>")
-a1=A.Q(new A.aC(b,new A.azV(),a0),a0.i("L.E"))
+a1=A.R(new A.aC(b,new A.azV(),a0),a0.i("L.E"))
 h=a1
 if(J.aK(h)===0){b=b.length
 q=new A.pZ(b,b,"Las ventas en cola tienen errores permanentes. Rev\xedsalas en la bandeja offline.")
@@ -66601,7 +66601,7 @@ o=c?B.bx:B.p
 n=A.c(14)
 s=A.w(c?B.H:B.r,B.l,1)
 r=t.i4
-p=A.Q(new A.V(m,new A.aj3(b,p.ax.b,c),r),r.i("ao.E"))
+p=A.R(new A.V(m,new A.aj3(b,p.ax.b,c),r),r.i("ao.E"))
 return A.f(q,A.i(p,B.h,q,B.c,B.d,0,q),B.f,q,q,new A.h(o,q,s,n,q,q,q,B.k),q,q,q,q,B.cQ,q,q,q)},
 a5D(a,b,c,d,e,f,g,h,i,j){var s,r=null,q=A.c(16),p=A.w(b,B.l,1),o=f.k(0.12),n=A.c(10)
 n=A.f(r,A.J(e,f,r,r,17),B.f,r,r,new A.h(o,r,r,n,r,r,r,B.k),r,r,r,r,B.ar,r,r,r)
@@ -66640,7 +66640,7 @@ return A.r($async$$0,r)},
 $S:1}
 A.aj1.prototype={
 $2(a,b){var s=t.Df
-s=A.Q(new A.V(B.ag4,new A.aj0(this.a,this.b),s),s.i("ao.E"))
+s=A.R(new A.V(B.ag4,new A.aj0(this.a,this.b),s),s.i("ao.E"))
 return A.i(s,B.h,null,B.a0,B.d,0,null)},
 $S:360}
 A.aj0.prototype={
@@ -67189,11 +67189,11 @@ m=A.c(16)
 l=h?B.H:B.r
 s=A.bS(i,B.aw,!0,i,!0,B.F,i,A.bV(),j.d,i,i,i,i,i,2,A.aX(i,new A.aJ(4,o,new A.a8(n,1,B.l,-1)),i,B.dY,i,i,i,i,!0,new A.aJ(4,m,new A.a8(l,1,B.l,-1)),i,i,i,i,i,p,!0,i,i,i,i,new A.aJ(4,A.c(16),B.Uk),i,i,i,i,i,i,i,i,q,"0.00",i,i,i,i,i,i,i,i,i,!0,!0,!1,i,new A.X(B.a1s,r,i),i,i,i,i,i,i,i,i,i,i,i,i),B.I,!0,i,!0,i,!1,i,B.ax,i,i,i,i,i,B.bQ,i,i,i,1,i,i,!1,"\u2022",i,i,i,new A.b6T(j),i,!1,i,i,!1,i,!0,i,B.an,i,i,i,i,i,i,i,i,i,i,i,s,!0,B.W,i,B.a1,i,i,i,i)
 r=t.GL
-r=A.Q(new A.V(B.ago,new A.b6U(j,h),r),r.i("ao.E"))
+r=A.R(new A.V(B.ago,new A.b6U(j,h),r),r.i("ao.E"))
 r=A.i(r,B.h,i,B.c,B.d,0,i)
 q=A.b("Categor\xeda de Gasto Menor:",i,i,i,i,A.e().$3$color$fontSize$fontWeight(h?B.aa:B.v,12,B.q),i,i,i)
 p=t.fW
-p=A.Q(new A.V(B.agE,new A.b6V(j,h),p),p.i("ao.E"))
+p=A.R(new A.V(B.agE,new A.b6V(j,h),p),p.i("ao.E"))
 p=A.c9(B.aV,p,B.bk,8,8)
 o=A.b("Detalle / Observaci\xf3n (Opcional):",i,i,i,i,A.e().$3$color$fontSize$fontWeight(h?B.aa:B.v,12,B.q),i,i,i)
 n=A.e().$2$fontSize$fontWeight(13,B.y)
@@ -67694,7 +67694,7 @@ q=A.o(A.a([h,B.a7,s,B.a7,i,B.a7,A.i(A.a([p,o,n.a4v(q,B.ER,l,n.gaO3())],r),B.h,m,
 o=A.e5(m,m,m,m,m,m,m,m,m,B.z,m,m,m,B.fp,m,m,m,m,m,m,m)
 return A.bKD(!1,A.fq(m,k,A.fM(!0,A.ax(new A.bz(B.um,new A.X(B.w6,A.bg(A.o(A.a([j,q,A.eQ(B.a6x,m,A.b("Cerrar Sesi\xf3n Completa",m,m,m,m,A.e().$2$fontSize$fontWeight(13,B.q),m,m,m),new A.bcL(n,a),o)],r),B.h,m,B.a0,B.d),m,B.I,m,m,B.bF,B.Z),m),m),m,m),B.aq,!0),m,m),m,t.z)},
 SG(a,b){var s=A.ab(a).i("V<1,n>")
-s=A.Q(new A.V(a,new A.bcA(this,b),s),s.i("ao.E"))
+s=A.R(new A.V(a,new A.bcA(this,b),s),s.i("ao.E"))
 return A.i(s,B.h,null,B.o8,B.d,0,null)},
 a56(a,b){var s,r,q,p,o,n,m=null,l=this.w>0
 if(l)s=b?B.a_c:B.r
@@ -69176,7 +69176,7 @@ return A.j(A.bH8(k,m).eQ(0,B.l3),$async$zy)
 case 12:j=b
 if(j.b===200){i=B.af.b0(0,B.a3.b_(0,j.w),null)
 h=J.cX(i,new A.aki(),t.P)
-h=A.Q(h,h.$ti.i("ao.E"))
+h=A.R(h,h.$ti.i("ao.E"))
 q=h
 s=1
 break}h=A.a([],t.H7)
@@ -69304,7 +69304,7 @@ return A.j(J.c_M(n,"/terminales"),$async$OR)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.akh(),t.P)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}k=A.a([],t.H7)
@@ -71439,12 +71439,12 @@ p=q.a(a3.h(a5,"productos"))
 if(p==null)p=[]
 o=t.P
 n=J.cX(p,new A.aSm(),o).tH(0,new A.aSn())
-m=A.Q(n,n.$ti.i("L.E"))
+m=A.R(n,n.$ti.i("L.E"))
 l=q.a(a3.h(a5,"categorias"))
 if(l==null)l=[]
 n=t.N
 k=J.cX(l,new A.aSo(),n)
-j=A.Q(k,k.$ti.i("ao.E"))
+j=A.R(k,k.$ti.i("ao.E"))
 k=J.N(a4,a1)
 k=k==null?a0:J.a5(k)
 if(k==null){k=a3.h(a5,a1)
@@ -71454,7 +71454,7 @@ if(i==="POLLERIA"||i==="CHIFA"||i==="FASTFOOD"||B.b.j(i,"FAST")||i==="RESTAURANT
 h=q.a(a3.h(a5,"promociones"))
 if(h==null)h=[]
 a3=J.cX(h,new A.aSq(),o)
-g=A.Q(a3,a3.$ti.i("ao.E"))
+g=A.R(a3,a3.$ti.i("ao.E"))
 f=A.O(n,o)
 e=A.O(n,t.S)
 a2.a=0
@@ -71544,7 +71544,7 @@ this.db=A.d0(B.a0X,new A.aTs(this))},
 xK(a){var s="precioVenta",r="precioPromocional",q=J.al(a),p=typeof q.h(a,s)=="number"?A.cW(q.h(a,s)):0,o=typeof q.h(a,r)=="number"?A.cW(q.h(a,r)):null
 if(J.m(q.h(a,"tienePromocion"),!0)&&o!=null&&o>0&&o<p)return o
 return p},
-jo(){var s=this,r=s.ay,q=B.b.A(s.CW),p=s.y,o=A.ab(p).i("aC<1>"),n=A.Q(new A.aC(p,new A.aUi(s,r.toUpperCase(),q,q.toLowerCase()),o),o.i("L.E"))
+jo(){var s=this,r=s.ay,q=B.b.A(s.CW),p=s.y,o=A.ab(p).i("aC<1>"),n=A.R(new A.aC(p,new A.aUi(s,r.toUpperCase(),q,q.toLowerCase()),o),o.i("L.E"))
 r=s.ch
 if(r==="PRECIO_ASC"||r==="MENOR_PRECIO")B.i.dJ(n,new A.aUj(s))
 else if(r==="PRECIO_DESC"||r==="MAYOR_PRECIO")B.i.dJ(n,new A.aUk(s))
@@ -72023,7 +72023,7 @@ k=t.p
 d=A.a([],k)
 if(a4)B.i.u(d,A.a([a1.a5w(B.xb,a3,new A.aTf(a1)),B.E],k))
 c=t.N7
-c=A.Q(new A.V(s,new A.aTg(a1,a4,a3),c),c.i("ao.E"))
+c=A.R(new A.V(s,new A.aTg(a1,a4,a3),c),c.i("ao.E"))
 d.push(A.l(A.bg(A.i(c,B.h,a2,B.c,B.d,0,a2),a1.k1,B.I,a2,a2,B.bF,B.aK),1,a2))
 if(a4)B.i.u(d,A.a([B.E,a1.a5w(B.d9,a3,new A.aTh(a1))],k))
 return A.f(a2,A.i(d,B.h,a2,B.c,B.d,0,a2),B.f,a2,a2,a2,a2,a2,a2,new A.I(0,p,0,m),new A.I(l,0,l,0),a2,a2,a2)},
@@ -72904,7 +72904,7 @@ d=A.a([],h)
 if(a2.ch){c=A.i(A.a([B.aaa,B.Q,A.b("SELECCIONA TU PRESA FAVORITA",a3,a3,a3,a3,A.k().$4$color$fontSize$fontWeight$letterSpacing(B.O,12,B.n,0.5),a3,a3,a3)],h),B.h,a3,B.c,B.d,0,a3)
 b=a2.CW
 a=A.ab(b).i("V<1,f7>")
-b=A.Q(new A.V(b,new A.aU6(a2.a,b1,o),a),a.i("ao.E"))
+b=A.R(new A.V(b,new A.aU6(a2.a,b1,o),a),a.i("ao.E"))
 B.i.u(d,A.a([c,B.U,A.i(b,B.h,a3,B.c,B.d,0,a3)],h))}else{c=o?B.X:B.e
 b=A.c(12)
 a=A.w(B.O.k(0.35),B.l,1)
@@ -72917,12 +72917,12 @@ d.push(B.a_)
 c=a2.a
 b=t.fD
 a=b.i("ao.E")
-a0=A.Q(new A.V(B.xO,new A.aU7(c,o,b1),b),a)
+a0=A.R(new A.V(B.xO,new A.aU7(c,o,b1),b),a)
 d.push(A.c9(B.aV,a0,B.bk,6,6))
 d.push(B.S)
 d.push(A.b("Guarnici\xf3n de Papas",a3,a3,a3,a3,A.k().$3$color$fontSize$fontWeight(o?B.al:B.D,11.5,B.q),a3,a3,a3))
 d.push(B.a_)
-c=A.Q(new A.V(B.xW,new A.aU8(c,o,b1),b),a)
+c=A.R(new A.V(B.xW,new A.aU8(c,o,b1),b),a)
 d.push(A.c9(B.aV,c,B.bk,6,6))
 d.push(B.S)
 c=A.e().$2$color$fontSize(o?B.e:B.v,12)
@@ -73099,7 +73099,7 @@ k=a1.gaU6()
 k=A.b(k,a0,a0,a0,a0,A.e().$3$color$fontSize$fontWeight(q?B.p:B.X,13,B.y),B.ah,a0,a0)
 j=A.az(a0,a0,a1.gcp(),a0,a0,a0,a0,a0,a0,B.e,a0,a0,a0,a0,new A.M(A.c(14),B.t),a0,a0,a0,a0,a0)
 return new A.bK(s,a0,r,new A.bz(B.UJ,A.f(a0,A.o(A.a([m,B.a7,l,B.a_,k,B.bi,A.aw(A.cA(A.b(a1.gaUb(),a0,a0,a0,a0,a0,a0,a0,a0),a0,new A.aTJ(a4),j),a0,1/0)],t.p),B.h,a0,B.c,B.C),B.f,a0,a0,new A.h(p,a0,n,o,a0,a0,a0,B.k),a0,a0,a0,a0,B.a2g,a0,a0,a0),a0),a0)}r=A.K(s).i("bO<1>")
-i=A.Q(new A.bO(s,r),r.i("L.E"))
+i=A.R(new A.bO(s,r),r.i("L.E"))
 s=a2?B.R:B.bl
 r=a2?1:a0
 q=a2?0.88:0.85
@@ -73390,7 +73390,7 @@ p=r.r
 if(p!=null)q.q(0,"notas",p)
 p=r.w
 s=A.ab(p).i("V<1,ay<z,@>>")
-p=A.Q(new A.V(p,new A.aBc(),s),s.i("ao.E"))
+p=A.R(new A.V(p,new A.aBc(),s),s.i("ao.E"))
 q.q(0,"items",p)
 q.q(0,"total",r.x)
 q.q(0,"ahorroPromociones",r.y)
@@ -73561,7 +73561,7 @@ k=l.h(m,"nombre")
 k=k==null?a5:J.a5(k)
 l=l.h(m,"categoria")
 J.cO(q.bS(0,A.bJT(k,l==null?a5:J.a5(l)),new A.aSg()),m)}p=t.V5
-j=A.Q(new A.aC(A.a([1,2,3,4],t.t),new A.aSh(q),p),p.i("L.E"))
+j=A.R(new A.aC(A.a([1,2,3,4],t.t),new A.aSh(q),p),p.i("L.E"))
 p=a4.a
 i=p.r==="TODAS"&&p.z.length===0&&p.ax==="DESTACADOS"&&j.length>1
 a6=a4.ayf(a7,a6.b<500,s)
@@ -74153,7 +74153,7 @@ return A.j(n.a.bK(0,"/categorias"),$async$Ju)
 case 7:m=c
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 j=J.cX(l,new A.alS(),t.OP)
-i=A.Q(j,j.$ti.i("ao.E"))
+i=A.R(j,j.$ti.i("ao.E"))
 k=i
 if(a===$.alP){$.Jb=k
 $.alQ=new A.aR(Date.now(),0,!1)}q=k
@@ -74336,7 +74336,7 @@ return A.j(n.a.bK(0,l),$async$C6)
 case 7:k=a2
 if(k.b===200){j=B.af.b0(0,B.a3.b_(0,k.w),null)
 g=J.cX(j,new A.amc(),t.Jl)
-f=A.Q(g,g.$ti.i("ao.E"))
+f=A.R(g,g.$ti.i("ao.E"))
 i=f
 if(a0&&a===$.YH){$.Jn=i
 $.ama=new A.aR(Date.now(),0,!1)}q=i
@@ -74574,7 +74574,7 @@ case 1:return A.p(p.at(-1),r)}})
 return A.r($async$jj,r)},
 gaBs(){var s=B.b.A(this.at)
 s=J.c7(this.w,new A.aVB(this,s.toLowerCase()))
-s=A.Q(s,s.$ti.i("L.E"))
+s=A.R(s,s.$ti.i("L.E"))
 return s},
 a3R(a){var s
 A.eI()
@@ -74629,7 +74629,7 @@ r.toString
 A.cB(s,s,!0,s,new A.aVE(this,a),r,s,!0,!0,t.z)},
 gaFo(){var s=B.b.A(this.ay)
 s=J.c7(this.z,new A.aVI(this,s.toLowerCase()))
-s=A.Q(s,s.$ti.i("L.E"))
+s=A.R(s,s.$ti.i("L.E"))
 return s},
 RX(){A.eI()
 var s=this.c
@@ -74869,11 +74869,11 @@ if(o>0){n=""+o
 m.push(q.aBv("caseritos",q.ghU()?"Frecuentes ("+n+")":"Caseritos ("+n+")",a,B.j6,B.pq))}n=t.ps
 s=n.i("L.E")
 if(c){l=A.a([A.l(q.a5y(a),1,p),B.a4],l)
-n=A.Q(new A.hp(m,new A.aVw(),n),s)
+n=A.R(new A.hp(m,new A.aVw(),n),s)
 n.pop()
 B.i.u(l,n)
 return A.f(p,A.i(l,B.h,p,B.c,B.d,0,p),B.f,p,p,p,p,p,p,p,B.qc,p,p,p)}else{r=q.a5y(a)
-n=A.Q(new A.hp(m,new A.aVx(),n),s)
+n=A.R(new A.hp(m,new A.aVx(),n),s)
 n.pop()
 return A.f(p,A.o(A.a([r,B.V,A.bg(A.i(n,B.h,p,B.c,B.d,0,p),p,B.I,p,p,p,B.aK)],l),B.h,p,B.c,B.d),B.f,p,p,p,p,p,p,p,B.a1Q,p,p,p)}},
 a5y(a){var s=this,r=null,q=a?B.ap:B.eJ,p=A.c(14),o=A.w(a?B.H:B.r,B.l,1),n=A.e().$3$color$fontSize$fontWeight(a?B.e:B.v,13,B.y),m=s.ghU()?"Buscar cliente por nombre, tel\xe9fono o direcci\xf3n...":"Buscar por nombre, DNI o tel\xe9fono...",l=A.e().$2$color$fontSize(a?B.P:B.D,12.5),k=A.J(B.eM,a?B.P:B.D,r,r,16)
@@ -75667,7 +75667,7 @@ return A.j(n.a.bK(0,a),$async$Jv)
 case 7:m=e
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 i=J.cX(l,new A.arH(),t.oS)
-h=A.Q(i,i.$ti.i("ao.E"))
+h=A.R(i,i.$ti.i("ao.E"))
 k=h
 if(!b&&c===$.arE){$.yr=k
 $.arF=new A.aR(Date.now(),0,!1)}q=k
@@ -75916,14 +75916,14 @@ j=d.z
 n.push(A.i(A.a([m,A.f(c,A.i(A.a([A.an(c,c,c,B.xv,c,c,j>1?new A.bil(d):c,c,c,c,c,c),A.f(c,A.b(""+j,c,c,c,c,A.k().$2$fontSize$fontWeight(16,B.J),c,c,c),B.f,c,c,c,c,c,c,c,B.vW,c,c,c),A.an(c,c,c,B.j8,c,c,new A.bim(d),c,c,c,c,c)],o),B.h,c,B.c,B.C,0,c),B.f,c,c,new A.h(l,c,c,k,c,c,c,B.k),c,c,c,c,c,c,c,c)],o),B.h,c,B.c,B.d,0,c))
 n.push(B.V)
 m=t.oz
-m=A.Q(new A.V(A.a([1,2,3,4,6,12],t.t),new A.bin(d,b),m),m.i("ao.E"))
+m=A.R(new A.V(A.a([1,2,3,4,6,12],t.t),new A.bin(d,b),m),m.i("ao.E"))
 n.push(A.c9(B.aV,m,B.bk,6,6))
 n.push(B.ad)
 n.push(A.b("Tipo de Envase / Botella",c,c,c,c,A.k().$2$fontSize$fontWeight(12.5,B.q),c,c,c))
 n.push(B.V)
 m=d.ax
 l=A.ab(m).i("V<1,pd>")
-m=A.Q(new A.V(m,new A.bio(d,b),l),l.i("ao.E"))
+m=A.R(new A.V(m,new A.bio(d,b),l),l.i("ao.E"))
 n.push(A.c9(B.aV,m,B.bk,8,8))
 n.push(B.ad)
 m=A.b("Monto en Dinero Dejado (S/) *",c,c,c,c,A.k().$2$fontSize$fontWeight(12.5,B.q),c,c,c)
@@ -75938,7 +75938,7 @@ n.push(B.a_)
 m=t.N
 l=t.K
 k=t.kw
-m=A.Q(new A.V(A.a([A.ak(["tarifa",1,"label","S/ 1.00 (Personal)"],m,l),A.ak(["tarifa",2,"label","S/ 2.00 (Cerveza / 1L)"],m,l),A.ak(["tarifa",2.5,"label","S/ 2.50"],m,l),A.ak(["tarifa",3,"label","S/ 3.00 (Familiar)"],m,l),A.ak(["tarifa",5,"label","S/ 5.00 (Caja)"],m,l),A.ak(["tarifa",10,"label","S/ 10.00 (Bid\xf3n)"],m,l)],t.Mq),new A.biq(d,b),k),k.i("ao.E"))
+m=A.R(new A.V(A.a([A.ak(["tarifa",1,"label","S/ 1.00 (Personal)"],m,l),A.ak(["tarifa",2,"label","S/ 2.00 (Cerveza / 1L)"],m,l),A.ak(["tarifa",2.5,"label","S/ 2.50"],m,l),A.ak(["tarifa",3,"label","S/ 3.00 (Familiar)"],m,l),A.ak(["tarifa",5,"label","S/ 5.00 (Caja)"],m,l),A.ak(["tarifa",10,"label","S/ 10.00 (Bid\xf3n)"],m,l)],t.Mq),new A.biq(d,b),k),k.i("ao.E"))
 n.push(A.c9(B.aV,m,B.bk,6,6))
 n.push(B.ad)
 n.push(A.b("Notas u Observaciones (Opcional)",c,c,c,c,A.k().$2$fontSize$fontWeight(12.5,B.q),c,c,c))
@@ -76549,7 +76549,7 @@ g.push(A.b("M\xe9todo de Pago Recibido",a0,a0,a0,a0,A.e().$3$color$fontSize$font
 g.push(B.V)
 h=a.Q
 f=A.ab(h).i("V<1,f7>")
-h=A.Q(new A.V(h,new A.boS(a,a1),f),f.i("ao.E"))
+h=A.R(new A.V(h,new A.boS(a,a1),f),f.i("ao.E"))
 g.push(A.i(h,B.h,a0,B.c,B.d,0,a0))
 g.push(B.a7)
 g.push(A.c_(!1,a.e,A.aX(a0,new A.aJ(4,A.c(14),B.aX),a0,a0,a0,a0,a0,a0,!0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,"Ej. Pag\xf3 en efectivo en tienda...",a0,a0,a0,a0,a0,a0,a0,a0,"Nota u Observaci\xf3n (Opcional)",!0,!0,!1,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0),a0,a0,a0,a0,1,!1,a0,a0,a0,a0,B.W,B.a1,a0))
@@ -76684,7 +76684,7 @@ A.ux.prototype={
 bJ(){return A.ak(["idProducto",this.a,"cantidad",this.b,"precioUnitario",this.c],t.N,t.z)}}
 A.amy.prototype={
 bJ(){var s=this.c,r=A.ab(s).i("V<1,ay<z,@>>")
-s=A.Q(new A.V(s,new A.amz(),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.amz(),r),r.i("ao.E"))
 return A.ak(["idProveedor",this.a,"comprobante",this.b,"detalles",s],t.N,t.z)}}
 A.amz.prototype={
 $1(a){return a.bJ()},
@@ -76750,7 +76750,7 @@ return A.j(n.a.bK(0,"/compras"),$async$GT)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.amC(),t.AP)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}k=A.a([],t.EQ)
@@ -76855,7 +76855,7 @@ continue}if(q)if(!A.eF(h,f,0))q=A.eF(f,h,0)
 else q=!0
 else q=!1
 if(q)s.I(0,p)}}r=J.c7(d.w,new A.aYx(s))
-r=A.Q(r,r.$ti.i("L.E"))
+r=A.R(r,r.$ti.i("L.E"))
 return r},
 aNO(a,b){var s=B.b.A(a),r=B.b.A(b.toLowerCase())
 if(s==="20100107510"||B.b.j(r,"arca continental")||B.b.j(r,"coca")||B.b.j(r,"lindley"))return B.aiu
@@ -76997,7 +76997,7 @@ i=B.b.A(p.as+" "+j)
 h=i.length>50?B.b.a5(i,0,50):i
 l=o
 g=A.ab(m).i("V<1,ux>")
-g=A.Q(new A.V(m,new A.aYC(),g),g.i("ao.E"))
+g=A.R(new A.V(m,new A.aYC(),g),g.i("ao.E"))
 s=3
 return A.j(p.r.Q0(new A.amy(l,h,g)),$async$L2)
 case 3:f=b
@@ -77142,7 +77142,7 @@ i=A.b("Ning\xfan distribuidor seleccionado",g,g,g,g,A.e().$3$color$fontSize$font
 i=A.l(A.o(A.a([i,B.aO,A.b("Toca aqu\xed para seleccionar y filtrar sus productos para reposici\xf3n",g,g,g,g,A.e().$3$color$fontSize$fontWeight(a?B.p:B.D,11.5,B.at),g,g,g)],n),B.w,g,B.c,B.d),1,g)
 o.push(A.aq(!1,q,!0,A.f(g,A.i(A.a([j,B.a4,i,A.J(B.d9,a?B.p:B.al,g,g,18)],n),B.h,g,B.c,B.d,0,g),B.f,g,g,new A.h(m,g,k,l,g,g,g,B.k),g,g,g,g,B.aH,g,g,g),g,!0,g,g,g,g,g,g,g,g,g,g,p,g,g,g,g,g,g,g))}return A.f(g,A.o(o,B.w,g,B.c,B.d),B.f,g,g,new A.h(b,g,r,f,g,g,g,B.k),g,g,g,g,B.b_,g,g,g)},
 a4B(a,b,c,d){var s,r=null,q=A.c(22),p=A.w(c,B.l,1.2),o=A.b("Comprobante de Ingreso",r,r,r,r,A.e().$3$color$fontSize$fontWeight(d,14,B.n),r,r,r),n=a?B.ap:B.eJ,m=A.c(14),l=this.as,k=A.e().$3$color$fontSize$fontWeight(a?B.e:B.v,13,B.q),j=t.fo
-j=A.Q(new A.V(A.a(["Factura","Boleta","Gu\xeda","Nota"],t.s),new A.aX7(),j),j.i("ao.E"))
+j=A.R(new A.V(A.a(["Factura","Boleta","Gu\xeda","Nota"],t.s),new A.aX7(),j),j.i("ao.E"))
 s=t.p
 return A.f(r,A.o(A.a([o,B.U,A.i(A.a([A.f(r,new A.k6(A.qZ(r,r,r,!1,j,new A.aX8(this),k,l,t.N),r),B.f,r,r,new A.h(n,r,r,m,r,r,r,B.k),r,r,r,r,B.et,r,r,r),B.L,A.l(A.bS(r,B.aw,!1,r,!0,B.F,r,A.bV(),this.Q,r,r,r,r,r,2,B.adn,B.I,!0,r,!0,r,!1,r,B.ax,r,r,r,r,r,r,r,35,r,1,r,r,!1,"\u2022",r,r,r,r,r,!1,r,r,!1,r,!0,r,B.an,r,r,r,r,r,r,r,r,r,r,r,A.e().$2$fontSize$fontWeight(13.5,B.y),!0,B.W,r,B.a1,r,r,r,r),1,r)],s),B.h,r,B.c,B.d,0,r)],s),B.w,r,B.c,B.d),B.f,r,r,new A.h(b,r,p,q,r,r,r,B.k),r,r,r,r,B.b_,r,r,r)},
 axx(a,b,c,a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=this,e=null,d=f.c
@@ -77153,9 +77153,9 @@ d=f.dy
 if(d===0&&f.z!=null)q=f.uf(f.z)
 else{q=f.w
 if(d===1){d=J.c7(q,new A.aWW())
-q=A.Q(d,d.$ti.i("L.E"))}}if(r.length===0)p=q
+q=A.R(d,d.$ti.i("L.E"))}}if(r.length===0)p=q
 else{d=J.c7(q,new A.aWX(r))
-p=A.Q(d,d.$ti.i("L.E"))}o=J.x6(p,12).f4(0)
+p=A.R(d,d.$ti.i("L.E"))}o=J.x6(p,12).f4(0)
 d=A.c(22)
 n=A.w(c,B.l,1.2)
 m=A.l(A.b("B\xfasqueda y Selecci\xf3n de Mercader\xeda",1,B.G,e,e,A.e().$3$color$fontSize$fontWeight(a0,14,B.n),e,e,e),1,e)
@@ -77294,7 +77294,7 @@ o.toString
 o=A.G(o)
 s=p.y
 r=A.ab(s).i("aC<1>")
-q=A.Q(new A.aC(s,new A.aXx(p),r),r.i("L.E"))
+q=A.R(new A.aC(s,new A.aXx(p),r),r.i("L.E"))
 return A.e4(new A.aXy(p,a,q,B.i.dk(q,0,new A.aXz()),new A.aC(q,new A.aXA(),A.ab(q).i("aC<1>")).gE(0),o.ax.b))},
 St(a,b,c,d,e,f){var s=null,r=a?B.a8:B.e,q=A.c(16),p=A.w(a?B.H:B.r,B.l,1),o=t.p,n=A.i(A.a([new A.aV(1,B.ab,A.b(e,1,B.G,s,s,A.e().$3$color$fontSize$fontWeight(a?B.r:B.u,10.5,B.y),s,s,s),s),A.J(b,c,s,s,14)],o),B.h,s,B.a0,B.d,0,s),m=A.cb(B.R,A.b(f,s,s,s,s,A.k().$3$color$fontSize$fontWeight(a?B.e:B.v,15,B.J),s,s,s),B.aQ)
 return A.f(s,A.o(A.a([n,B.cw,m,A.b(d,1,B.G,s,s,A.e().$2$color$fontSize(a?B.r:B.u,9.5),s,s,s)],o),B.w,s,B.c,B.d),B.f,s,s,new A.h(r,s,p,q,s,s,s,B.k),s,s,s,s,B.dL,s,s,s)}}
@@ -77342,7 +77342,7 @@ A.aWL.prototype={
 $1(a){return new A.fb(new A.aWK(this.a,this.b,A.ap(a,B.az,t.w).w.a.a>=650,this.c,a),null)},
 $S:22}
 A.aWK.prototype={
-$2(a3,a4){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=this,d=null,c=A.G(a3).ax.b,b=e.b,a=b.x,a0=e.a,a1=A.ab(a).i("aC<1>"),a2=A.Q(new A.aC(a,new A.aWE(a0),a1),a1.i("L.E"))
+$2(a3,a4){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=this,d=null,c=A.G(a3).ax.b,b=e.b,a=b.x,a0=e.a,a1=A.ab(a).i("aC<1>"),a2=A.R(new A.aC(a,new A.aWE(a0),a1),a1.i("L.E"))
 a=e.c
 a1=a?B.R:B.bl
 s=a?1:d
@@ -77446,8 +77446,8 @@ if(a6===0&&a0.c.z!=null){a6=a0.c
 s=a6.uf(a6.z)}else{r=a0.c
 s=r.w
 if(a6===1){a6=J.c7(s,new A.aWh())
-s=A.Q(a6,a6.$ti.i("L.E"))}a6=r}a4=J.c7(s,new A.aWi(a4.toLowerCase()))
-q=A.Q(a4,a4.$ti.i("L.E"))
+s=A.R(a6,a6.$ti.i("L.E"))}a6=r}a4=J.c7(s,new A.aWi(a4.toLowerCase()))
+q=A.R(a4,a4.$ti.i("L.E"))
 a4=a0.d
 r=a4?B.R:B.bl
 p=a4?1:a1
@@ -77854,7 +77854,7 @@ $S:22}
 A.aYt.prototype={
 $2(a9,b0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2=this,a3=null,a4=A.G(a9),a5=a2.a,a6=a5.a,a7=a2.b,a8=a6==null?a7.w:a7.uf(a6)
 a6=J.c7(a8,new A.aYk())
-s=A.Q(a6,a6.$ti.i("L.E"))
+s=A.R(a6,a6.$ti.i("L.E"))
 a6=a2.c
 r=a6?B.R:B.bl
 q=a6?1:a3
@@ -78342,7 +78342,7 @@ m=c.r
 if(m.length!==0){l=q?B.ap:B.hX
 k=A.c(14)
 j=A.ab(m).i("V<1,X>")
-q=A.Q(new A.V(m,new A.aXq(e.a,q),j),j.i("ao.E"))
+q=A.R(new A.V(m,new A.aXq(e.a,q),j),j.i("ao.E"))
 B.i.u(b,A.a([B.U,A.f(d,A.o(q,B.h,d,B.c,B.d),B.f,d,d,new A.h(l,d,d,k,d,d,d,B.k),d,d,d,d,B.by,d,d,d)],f))}return A.f(d,A.o(b,B.w,d,B.c,B.d),B.f,d,d,new A.h(p,d,n,o,d,d,d,B.k),d,d,d,d,B.b_,d,d,d)},
 $S:49}
 A.aXq.prototype={
@@ -78680,7 +78680,7 @@ case 2:return s.azo(a,b,c)
 case 3:return s.azq(a,b,c)
 case 4:return s.azt(a,b,c)}},
 azz(a,b,c){var s,r,q,p,o,n,m,l,k=this,j=null,i=k.at,h=t.p,g=k.ow(A.o(A.a([k.wR(i,B.dZ,a,"Nombre Comercial de la Tienda",new A.b_4(k)),B.S,A.i(A.a([A.l(k.wR(k.ax,B.ln,a,"RUC / DNI Titular",new A.b_5(k)),1,j),B.L,A.l(k.wR(k.ay,B.hF,a,"Tel\xe9fono de Caja",new A.b_6(k)),1,j)],h),B.h,j,B.c,B.d,0,j),B.S,k.wR(k.ch,B.nz,a,"Direcci\xf3n Comercial",new A.b_7(k)),B.S,k.wR(k.CW,B.a4T,a,"Lema Comercial o Frase de Ticket",new A.b_8(k))],h),B.h,j,B.c,B.d),B.Eu,a,"Datos impresos en tickets f\xedsicos y visibles en tu cat\xe1logo digital","Perfil Comercial & SUNAT"),f=A.b("Selecciona el color corporativo que mejor represente a tu negocio:",j,j,j,j,A.e().$2$color$fontSize(a?B.al:B.D,12),j,j,j),e=t.aO
-e=A.Q(new A.V(B.aip,new A.b_9(k),e),e.i("ao.E"))
+e=A.R(new A.V(B.aip,new A.b_9(k),e),e.i("ao.E"))
 e=A.c9(B.aV,e,B.bk,8,8)
 s=A.b("VISTA PREVIA EN INTERFAZ POS",j,j,j,j,A.k().$4$color$fontSize$fontWeight$letterSpacing(a?B.al:B.D,11,B.n,0.5),j,j,j)
 r=a?B.pU:B.p
@@ -80150,13 +80150,13 @@ bJ(){var s=this
 return A.ak(["idProducto",s.a,"nombre",s.b,"codigo",s.c,"categoria",s.d,"imagenUrl",s.e,"stockActual",s.f,"precioCosto",s.r,"capitalInmovilizado",s.w,"diasSinVentas",s.x,"accionRecomendada",s.y],t.N,t.z)}}
 A.Zd.prototype={
 bJ(){var s,r,q=this,p=q.z,o=A.ab(p).i("V<1,ay<z,@>>")
-p=A.Q(new A.V(p,new A.ang(),o),o.i("ao.E"))
+p=A.R(new A.V(p,new A.ang(),o),o.i("ao.E"))
 o=q.Q
 s=A.ab(o).i("V<1,ay<z,@>>")
-o=A.Q(new A.V(o,new A.anh(),s),s.i("ao.E"))
+o=A.R(new A.V(o,new A.anh(),s),s.i("ao.E"))
 s=q.ax
 r=A.ab(s).i("V<1,ay<z,@>>")
-s=A.Q(new A.V(s,new A.ani(),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.ani(),r),r.i("ao.E"))
 return A.ak(["diasAnalizados",q.a,"totalVentas",q.b,"totalCostos",q.c,"margenBrutoSoles",q.d,"porcentajeMargenBruto",q.e,"ticketPromedioHoy",q.f,"ticketPromedioSemanal",q.r,"ticketPromedioPeriodo",q.w,"cantidadVentasHoy",q.x,"cantidadVentasPeriodo",q.y,"productosEstrella",p,"productosHueso",o,"totalCapitalInmovilizado",q.as,"totalProductosHueso",q.at,"distribucionHoraria",s,"horaPicoMaxima",q.ay,"horaValleMinima",q.ch,"recomendacionTurnos",q.CW],t.N,t.z)}}
 A.and.prototype={
 $1(a){var s,r,q,p,o,n,m,l,k,j,i=null
@@ -80369,7 +80369,7 @@ p=a?B.a8:B.e
 o=A.c(16)
 s=A.w(a?B.H:B.r,B.l,1)
 r=t.i4
-r=A.Q(new A.V(n,new A.b1U(this,a),r),r.i("ao.E"))
+r=A.R(new A.V(n,new A.b1U(this,a),r),r.i("ao.E"))
 return A.f(q,A.i(r,B.h,q,B.c,B.d,0,q),B.f,q,q,new A.h(p,q,s,o,q,q,q,B.k),q,q,q,q,B.ct,q,q,q)},
 a54(a,b){var s,r,q,p,o,n,m,l,k,j=null,i={},h=b?B.a8:B.e,g=b?B.H:B.r
 i.a=1
@@ -80382,7 +80382,7 @@ n=A.l(A.i(A.a([B.a6t,B.E,new A.aV(1,B.ab,A.b("Mapa de Calor de Horarios Pico",1,
 n=A.i(A.a([n,B.E,A.b("24 Horas",j,j,j,j,A.e().$3$color$fontSize$fontWeight(b?B.p:B.u,12,B.y),j,j,j)],o),B.h,j,B.a0,B.d,0,j)
 m=A.b("Afluencia de clientes por hora del d\xeda para optimizar turnos y abastecimiento.",j,j,j,j,A.e().$2$color$fontSize(b?B.p:B.u,12),j,j,j)
 l=A.ab(s).i("V<1,f7>")
-s=A.Q(new A.V(s,new A.b1I(i,this,b),l),l.i("ao.E"))
+s=A.R(new A.V(s,new A.b1I(i,this,b),l),l.i("ao.E"))
 s=A.a([n,B.a_,m,B.bi,A.aw(A.i(s,B.di,j,B.c,B.d,0,j),140,j),B.S],o)
 if(this.y!=null)B.i.u(s,A.a([new A.el(new A.b1J(this,a,b),j),B.S],o))
 n=b?B.dh:B.bP
@@ -80418,7 +80418,7 @@ else k.push(q.ayr(a,a0))
 return A.f(p,A.o(k,B.w,p,B.c,B.d),B.f,p,p,new A.h(o,p,l,m,p,p,p,B.k),p,p,p,p,B.d4,p,p,p)},
 ayq(a,b){var s,r=null,q={},p=q.a=a.z
 if(this.Q.length!==0){s=A.ab(p).i("aC<1>")
-p=A.Q(new A.aC(p,new A.b1K(this),s),s.i("L.E"))
+p=A.R(new A.aC(p,new A.b1K(this),s),s.i("L.E"))
 q.a=p
 s=p}else s=p
 s=s.length
@@ -80428,7 +80428,7 @@ s=A.b("A\xfan sin productos estrella en este periodo",r,r,r,r,A.k().$3$color$fon
 return new A.X(B.l7,A.ax(A.o(A.a([q,B.S,s,B.au,A.b("Conforme cobres en el POS, aqu\xed se listar\xe1n los productos con mayor margen bruto y frecuencia de venta.",r,r,r,r,A.e().$3$color$fontSize$fontWeight(b?B.p:B.u,12,B.y),B.ah,r,r)],t.p),B.h,r,B.c,B.d),r,r),r)}return A.dk(new A.b1L(q,b),s,r,B.eQ,B.Z,new A.b1M(b),!0)},
 ayr(a,b){var s,r=null,q={},p=q.a=a.Q
 if(this.Q.length!==0){s=A.ab(p).i("aC<1>")
-p=A.Q(new A.aC(p,new A.b1P(this),s),s.i("L.E"))
+p=A.R(new A.aC(p,new A.b1P(this),s),s.i("L.E"))
 q.a=p
 s=p}else s=p
 s=s.length
@@ -81083,7 +81083,7 @@ k=s.gdC()?B.ex:B.j1
 j.push(new A.fs("fiados",o,m,l,k,B.O,!1,!1,new A.b3Q(s)))
 if(!s.gdC())j.push(new A.fs("garantias",o,"Garant\xeda Botellas","Envases retornables",B.dn,B.m,!1,!1,new A.b3R(s)))
 return j},
-aNN(a){var s,r,q=this.KQ(a),p=A.ab(q).i("aC<1>"),o=A.Q(new A.aC(q,new A.b3t(this),p),p.i("L.E")),n=A.a([],t.O0)
+aNN(a){var s,r,q=this.KQ(a),p=A.ab(q).i("aC<1>"),o=A.R(new A.aC(q,new A.b3t(this),p),p.i("L.E")),n=A.a([],t.O0)
 for(q=this.fr,p=q.length,s=0;s<q.length;q.length===p||(0,A.T)(q),++s){r=B.i.eD(o,new A.b3u(q[s]))
 if(r!==-1&&!B.i.j(n,o[r]))n.push(o[r])}if(n.length===0&&o.length!==0){for(s=0;s<6;++s){r=B.i.eD(o,new A.b3v(B.GX[s]))
 if(r!==-1&&!B.i.j(n,o[r]))n.push(o[r])}if(n.length===0)n.push(B.i.ga_(o))}return n},
@@ -81091,18 +81091,18 @@ aNl(a,b){var s,r,q
 A.b6()
 s=this.KQ(b)
 r=A.ab(s).i("aC<1>")
-q=A.Q(new A.aC(s,new A.b3r(this),r),r.i("L.E"))
+q=A.R(new A.aC(s,new A.b3r(this),r),r.i("L.E"))
 A.e_(new A.b3s(this,b,q),a,680,t.z)},
 aN9(a,b){var s,r=null,q=a.y
 q=q>0?q:5
 s=this.c
 s.toString
 A.cB(r,r,!0,r,new A.b3e(this,b,a,a.x<=q),s,r,!0,!0,t.z)},
-M(a){var s,r,q,p=this,o=null,n=A.G(a),m=J.aK(p.y),l=J.x4(p.y,0,new A.b48()),k=J.x4(p.y,0,new A.b49()),j=J.c7(p.y,new A.b4a()),i=A.Q(j,j.$ti.i("L.E"))
+M(a){var s,r,q,p=this,o=null,n=A.G(a),m=J.aK(p.y),l=J.x4(p.y,0,new A.b48()),k=J.x4(p.y,0,new A.b49()),j=J.c7(p.y,new A.b4a()),i=A.R(j,j.$ti.i("L.E"))
 j=J.c7(p.y,new A.b4b())
-s=A.Q(j,j.$ti.i("L.E"))
+s=A.R(j,j.$ti.i("L.E"))
 j=J.c7(p.y,new A.b4c())
-r=A.Q(j,j.$ti.i("L.E"))
+r=A.R(j,j.$ti.i("L.E"))
 B.i.dJ(r,new A.b4d())
 j=A.ak([B.arW,new A.b4e(p),B.arL,new A.b4f(p),B.za,new A.b4g(p)],t.Vz,t.M)
 q=A.G(a)
@@ -81168,14 +81168,14 @@ q=A.a([new A.ah(0,B.M,B.K.k(a?0.25:0.06),B.jd,14)],t.V)
 p=t.p
 o=A.i(A.a([A.b("B\xdaSQUEDAS R\xc1PIDAS",i,i,i,i,A.k().$4$color$fontSize$fontWeight$letterSpacing(a?B.p:B.D,11,B.n,0.6),i,i,i),A.aq(!1,i,!0,A.b("Cerrar",i,i,i,i,A.e().$3$color$fontSize$fontWeight(B.m,12,B.q),i,i,i),i,!0,i,i,i,i,i,i,i,i,i,i,new A.b2F(j),i,i,i,i,i,i,i)],p),B.h,i,B.a0,B.d,0,i)
 n=t.Dv
-n=A.Q(new A.V(B.ahg,new A.b2G(j,a,f),n),n.i("ao.E"))
+n=A.R(new A.V(B.ahg,new A.b2G(j,a,f),n),n.i("ao.E"))
 return A.f(i,A.o(A.a([o,B.U,A.c9(B.aV,n,B.bk,8,8)],p),B.w,i,B.c,B.d),B.f,i,i,new A.h(g,i,r,s,q,i,i,B.k),i,i,i,B.vP,B.b5,i,i,i)}s=J.c7(j.y,new A.b2H(h))
 s=A.P1(s,5,s.$ti.i("L.E"))
-m=A.Q(s,A.K(s).i("L.E"))
+m=A.R(s,A.K(s).i("L.E"))
 s=j.KQ(a)
 r=A.ab(s).i("aC<1>")
 r=A.P1(new A.aC(s,new A.b2I(j,h),r),5,r.i("L.E"))
-l=A.Q(r,A.K(r).i("L.E"))
+l=A.R(r,A.K(r).i("L.E"))
 s=A.c(16)
 r=A.w(f,B.l,1)
 q=A.a([new A.ah(0,B.M,B.K.k(a?0.3:0.08),B.jd,16)],t.V)
@@ -81338,7 +81338,7 @@ q=A.c(8)
 p=A.b("Ver todas ("+h+")",m,m,m,m,A.k().$3$color$fontSize$fontWeight(b?B.b4:B.m,12.5,B.n),m,m,m)
 o=t.p
 return A.f(m,A.o(A.a([A.i(A.a([r,B.E,A.aq(!1,q,!0,new A.X(B.wa,A.i(A.a([p,B.eT,A.J(B.d9,b?B.b4:B.m,m,m,15)],o),B.h,m,B.c,B.C,0,m),m),m,!0,m,m,m,m,m,m,m,m,m,m,new A.b2v(n,b),m,m,m,m,m,m,m)],o),B.h,m,B.a0,B.d,0,m),B.S,A.e4(new A.b2w(n,a,g,k,b,j))],o),B.w,m,B.c,B.d),B.f,m,m,new A.h(l,m,s,i,m,m,m,B.k),m,m,m,m,B.b_,m,m,m)},
-a4w(a,b,a0,a1){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=a?B.a8:B.e,e=a?B.ag:B.a2,d=a?B.H:B.r,c=A.Q(a0,t.F)
+a4w(a,b,a0,a1){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=a?B.a8:B.e,e=a?B.ag:B.a2,d=a?B.H:B.r,c=A.R(a0,t.F)
 B.i.u(c,b)
 s=c.length
 r=a1.length
@@ -81358,7 +81358,7 @@ p=A.a([A.c9(B.kB,A.a([m,A.f(g,A.i(j,B.h,g,B.c,B.C,0,g),B.f,g,g,new A.h(e,g,k,l,g
 if(q===0){m=A.a([],i)
 if(c.length===0){c=h.gdC()?"\xa1Cocina y carta abastecidas!":"\xa1Inventario en estado \xf3ptimo!"
 m.push(h.a53(a,h.gdC()?"Todos los platos e insumos tienen disponibilidad.":"Todos los productos tienen existencias saludables.",c))}else{c=A.i8(c,0,A.lx(4,"count",t.S),A.ab(c).c)
-c=A.Q(new A.V(c,new A.b2h(e,a),c.$ti.i("V<ao.E,n>")),t.l)
+c=A.R(new A.V(c,new A.b2h(e,a),c.$ti.i("V<ao.E,n>")),t.l)
 c.push(B.au)
 l=B.m.k(a?0.18:0.09)
 k=a?B.b4:B.m
@@ -81368,7 +81368,7 @@ c.push(A.aw(A.ce(A.b(l,g,g,g,g,A.k().$2$fontSize$fontWeight(12.5,B.n),g,g,g),g,g
 B.i.u(m,c)}B.i.u(p,m)}else{c=A.a([],i)
 if(a1.length===0)c.push(h.a53(a,"Tus productos perecibles est\xe1n al d\xeda.","Sin lotes pr\xf3ximos a vencer"))
 else{m=A.i8(a1,0,A.lx(4,"count",t.S),A.ab(a1).c)
-m=A.Q(new A.V(m,new A.b2j(e,a),m.$ti.i("V<ao.E,n>")),t.l)
+m=A.R(new A.V(m,new A.b2j(e,a),m.$ti.i("V<ao.E,n>")),t.l)
 m.push(B.au)
 l=B.m.k(a?0.18:0.09)
 k=a?B.b4:B.m
@@ -81683,7 +81683,7 @@ else B.i.u(f,A.a([e.$2("ALMAC\xc9N","almacen"),B.S,e.$2(m,"ventas"),B.S,e.$2(l,"
 return new A.bK(d,p,c,new A.bz(B.uo,A.f(p,A.fM(!0,new A.bz(new A.ai(0,1/0,0,k.a.b*0.85),A.bg(A.o(f,B.w,p,B.c,B.C),p,B.I,p,B.an,p,B.Z),p),B.aq,!1),B.f,p,p,new A.h(h,p,a,b,p,p,p,B.k),p,p,p,p,p,p,p,p),p),p)},
 $S:46}
 A.b3q.prototype={
-$2(a,b){var s=this,r=null,q=s.b,p=A.ab(q).i("aC<1>"),o=A.Q(new A.aC(q,new A.b3m(b),p),p.i("L.E"))
+$2(a,b){var s=this,r=null,q=s.b,p=A.ab(q).i("aC<1>"),o=A.R(new A.aC(q,new A.b3m(b),p),p.i("L.E"))
 if(o.length===0)return B.b3
 q=s.c
 p=A.a([A.b(a,r,r,r,r,A.k().$4$color$fontSize$fontWeight$letterSpacing(q?B.p:B.D,11.5,B.n,0.7),r,r,r),B.V],t.p)
@@ -82035,7 +82035,7 @@ return s.aNl(r,this.b)},
 $S:0}
 A.b2w.prototype={
 $2(a,b){var s=this,r=s.b,q=s.c,p=A.ab(q).i("V<1,bU>")
-r=A.Q(new A.V(q,new A.b2t(s.a,(b.b-10*(r-1))/r,s.d,s.e,s.f),p),p.i("ao.E"))
+r=A.R(new A.V(q,new A.b2t(s.a,(b.b-10*(r-1))/r,s.d,s.e,s.f),p),p.i("ao.E"))
 return A.c9(B.aV,r,B.bk,10,10)},
 $S:252}
 A.b2t.prototype={
@@ -82627,7 +82627,7 @@ for(;;)switch(s){case 0:s=3
 return A.j(p.a.bK(0,"/bodegas/fiscal/boleta-consolidada/historial?limit="+a),$async$OO)
 case 3:n=c
 if(n.b===200){o=J.cX(B.af.b0(0,B.a3.b_(0,n.w),null),new A.akX(),t.Fx)
-o=A.Q(o,o.$ti.i("ao.E"))
+o=A.R(o,o.$ti.i("ao.E"))
 q=o
 s=1
 break}throw A.x(A.cv(A.de(n,"No se pudo obtener el historial de boletas consolidadas")))
@@ -82981,7 +82981,7 @@ return A.j(n.a.bK(0,"/bodegas"),$async$OS)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.akR(),t.Qo)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}p=2
@@ -83041,7 +83041,7 @@ return A.j(n.a.bK(0,"/bodegas/todos-los-pagos"),$async$OT)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.akS(),t.kQ)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}p=2
@@ -83203,7 +83203,7 @@ return A.j(n.a.bK(0,"/superadmin/starter-pack"),$async$FD)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.akP(),t.Ws)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}p=2
@@ -83260,7 +83260,7 @@ for(;;)switch(s){case 0:s=3
 return A.j(p.a.eF("/superadmin/starter-pack/restablecer",A.O(t.N,t.z)),$async$Qe)
 case 3:n=b
 if(n.b===200){o=J.cX(B.af.b0(0,B.a3.b_(0,n.w),null),new A.akU(),t.Ws)
-o=A.Q(o,o.$ti.i("ao.E"))
+o=A.R(o,o.$ti.i("ao.E"))
 q=o
 s=1
 break}throw A.x(A.cv(A.de(n,"No se pudo restablecer el Preset Starter Pack a valores de f\xe1brica")))
@@ -83317,7 +83317,7 @@ return A.j(n.a.bK(0,"/bodegas/mis-sugerencias-precio?estado="+a),$async$OP)
 case 7:m=c
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.akO(),t.zU)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}p=2
@@ -83431,7 +83431,7 @@ return A.j(n.a.bK(0,"/superadmin/sugerencias-precio"+A.A(m)),$async$OQ)
 case 7:l=b
 if(l.b===200){k=B.af.b0(0,B.a3.b_(0,l.w),null)
 j=J.cX(k,new A.akQ(),t.zU)
-j=A.Q(j,j.$ti.i("ao.E"))
+j=A.R(j,j.$ti.i("ao.E"))
 q=j
 s=1
 break}p=2
@@ -84908,7 +84908,7 @@ p===$&&A.d()
 s=this.f
 r=this.a.d
 q=A.ab(r).i("V<1,je>")
-r=A.Q(new A.V(r,new A.aN1(),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.aN1(),q),q.i("ao.E"))
 r.$flags=1
 return new A.dC(p,!1,A.bQD(B.bu,r,s),null)}}
 A.aN1.prototype={
@@ -85252,7 +85252,7 @@ for(;;)switch(s){case 0:s=3
 return A.j(p.a.bK(0,"/usuarios"),$async$rP)
 case 3:n=b
 if(n.b===200){o=J.cX(B.af.b0(0,B.a3.b_(0,n.w),null),new A.aLb(),t.gt)
-o=A.Q(o,o.$ti.i("ao.E"))
+o=A.R(o,o.$ti.i("ao.E"))
 q=o
 s=1
 break}q=A.a([],t.Cc)
@@ -85885,7 +85885,7 @@ n=t.p
 p=A.i(A.a([q,B.L,A.l(A.o(A.a([g,A.b(p,h,h,h,h,A.e().$2$color$fontSize(a?B.r:B.u,12),h,h,h)],n),B.w,h,B.c,B.d),1,h)],n),B.h,h,B.c,B.d,0,h)
 g=A.b("Cantidad a imprimir:",h,h,h,h,A.e().$2$fontSize$fontWeight(13,B.q),h,h,h)
 q=t.Q_
-q=A.Q(new A.V(A.a([1,5,10,20],t.t),new A.bcY(i),q),q.i("ao.E"))
+q=A.R(new A.V(A.a([1,5,10,20],t.t),new A.bcY(i),q),q.i("ao.E"))
 g=A.i(A.a([g,A.i(q,B.h,h,B.c,B.d,0,h)],n),B.h,h,B.a0,B.d,0,h)
 q=a?B.v:B.a2
 m=A.c(14)
@@ -86130,7 +86130,7 @@ n.push(B.aI)
 n.push(A.b("Tipo de Ajuste",f,f,f,f,A.e().$3$color$fontSize$fontWeight(e?B.e:B.v,12.5,B.q),f,f,f))
 n.push(B.V)
 b=A.ab(d).i("V<1,X>")
-d=A.Q(new A.V(d,new A.aML(g,e),b),b.i("ao.E"))
+d=A.R(new A.V(d,new A.aML(g,e),b),b.i("ao.E"))
 n.push(A.bg(A.i(d,B.h,f,B.c,B.d,0,f),f,B.I,f,f,f,B.aK))
 n.push(B.aI)
 d=e?B.ap:B.a2
@@ -86171,7 +86171,7 @@ d=g.y
 if(d.h(0,g.r)!=null){d=d.h(0,g.r)
 d.toString
 b=A.ab(d).i("V<1,qz>")
-d=A.Q(new A.V(d,new A.aMP(g,e),b),b.i("ao.E"))
+d=A.R(new A.V(d,new A.aMP(g,e),b),b.i("ao.E"))
 B.i.u(n,A.a([A.c9(B.aV,d,B.bk,6,6),B.V],o))}d=A.e().$1$fontSize(13)
 b=A.e().$2$color$fontSize(e?B.P:B.D,12.5)
 m=e?B.ap:B.uR
@@ -86316,7 +86316,7 @@ n=n==null?null:n.ii()
 s=p.e
 r=p.r
 q=A.ab(r).i("V<1,ay<z,@>>")
-r=A.Q(new A.V(r,new A.ak4(),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.ak4(),q),q.i("ao.E"))
 return A.ak(["idAuditoria",p.a,"titulo",p.b,"fechaInicio",o,"fechaCierre",n,"estado",s,"usuarioResponsable",p.f,"items",r],t.N,t.z)}}
 A.ak7.prototype={
 $1(a){return a.y>0},
@@ -86380,7 +86380,7 @@ n=J
 s=2
 return A.j(q.d.wd(),$async$Kc)
 case 2:p=n.cX(b,new A.aNO(),t.U4)
-o=A.Q(p,p.$ti.i("ao.E"))
+o=A.R(p,p.$ti.i("ao.E"))
 if(q.c!=null)q.p(new A.aNP(q,o))
 return A.q(null,r)}})
 return A.r($async$Kc,r)},
@@ -86428,7 +86428,7 @@ break}o=p.w
 if(o==null){s=1
 break}o=o.r
 n=A.ab(o).i("aC<1>")
-m=A.Q(new A.aC(o,new A.aNw(),n),n.i("L.E"))
+m=A.R(new A.aC(o,new A.aNw(),n),n.i("L.E"))
 if(m.length===0){p.c.J(t.q).f.W(B.au3)
 s=1
 break}o=p.c
@@ -86501,7 +86501,7 @@ r=s?A.an(f,f,f,B.f9,f,f,new A.aO9(a2),f,f,f,e,f):f
 q=s?0:16
 return A.fq(A.hX(f,!0,a,f,f,0,f,r,f,f,A.b(c,f,f,f,f,A.k().$2$fontSize$fontWeight(17,B.n),f,f,f),q),a1,B.eo,f,f)}a1=g.w.r
 r=A.ab(a1).i("aC<1>")
-i=A.Q(new A.aC(a1,new A.aOa(g),r),r.i("L.E"))
+i=A.R(new A.aC(a1,new A.aOa(g),r),r.i("L.E"))
 a1=b?B.dh:B.a2
 r=s?A.an(f,f,f,B.f9,f,f,new A.aOb(a2),f,f,f,e,f):f
 q=s?0:16
@@ -86844,7 +86844,7 @@ qE(a){var s
 if(this.oH(a)||this.qF(a))return!1
 s=a.f.toUpperCase()
 return B.b.j(s,"[MERMA]")||B.b.j(s,"[ROTURA]")||B.b.j(s,"[VENCIMIENTO]")||B.b.j(s,"[CONSUMO_INTERNO]")||B.b.j(s,"[SOBRANTE]")||B.b.j(s,"AJUSTE MANUAL")||B.b.j(s,"[AJUSTE")||B.b.j(a.d.toUpperCase(),"AJUSTE")},
-M(a){var s,r,q,p,o,n,m=this,l=null,k=A.G(a).ax.a===B.a9,j=J.c7(m.r,new A.bce(m)),i=A.Q(j,j.$ti.i("L.E")),h=J.c7(m.r,new A.bcf()).gE(0),g=J.c7(m.r,new A.bcg(m)).gE(0),f=J.c7(m.r,new A.bch(m)).gE(0),e=J.c7(m.r,new A.bci(m)).gE(0),d=J.c7(m.r,new A.bcj(m)).gE(0),c=J.c7(m.r,new A.bck(m)).gE(0)
+M(a){var s,r,q,p,o,n,m=this,l=null,k=A.G(a).ax.a===B.a9,j=J.c7(m.r,new A.bce(m)),i=A.R(j,j.$ti.i("L.E")),h=J.c7(m.r,new A.bcf()).gE(0),g=J.c7(m.r,new A.bcg(m)).gE(0),f=J.c7(m.r,new A.bch(m)).gE(0),e=J.c7(m.r,new A.bci(m)).gE(0),d=J.c7(m.r,new A.bcj(m)).gE(0),c=J.c7(m.r,new A.bck(m)).gE(0)
 j=A.iq(a,l,t.X)
 if(j==null)j=l
 else if(!j.gl1()){j=j.eB$
@@ -87398,7 +87398,7 @@ if(r==null)r="Ninguna"
 a2=c.x
 q=c.f
 if(!(a2==="TODOS")){a2=J.c7(q,new A.bfi(c))
-q=A.Q(a2,a2.$ti.i("L.E"))}a2=A.iq(a4,b,t.X)
+q=A.R(a2,a2.$ti.i("L.E"))}a2=A.iq(a4,b,t.X)
 if(a2==null)a2=b
 else if(!a2.gl1()){a2=a2.eB$
 a2=a2!=null&&a2.length!==0}else a2=!0
@@ -87620,7 +87620,7 @@ if(k==null){k=A.i(A.a([A.l(A.bS(d,B.aw,!1,d,!0,B.F,d,A.bV(),e.e,d,d,d,d,d,2,A.aX
 j=J.c7(e.x,new A.bp7(e))
 j=A.P1(j,5,j.$ti.i("L.E"))
 j=A.o5(j,new A.bp8(e),A.K(j).i("L.E"),t.hT)
-j=A.Q(j,A.K(j).i("L.E"))
+j=A.R(j,A.K(j).i("L.E"))
 B.i.u(l,A.a([k,B.V,A.aw(A.lX(j,d,d,d,d,B.Z,!1),140,d)],n))}else{j=A.c(14)
 i=A.w(B.m,B.l,1.4)
 h=k.at
@@ -87633,7 +87633,7 @@ l.push(A.b("2. Motivo de la baja:",d,d,d,d,A.k().$2$fontSize$fontWeight(13.5,B.n
 l.push(B.V)
 k=e.at
 j=A.ab(k).i("V<1,hZ>")
-k=A.Q(new A.V(k,new A.bpa(e,c),j),j.i("ao.E"))
+k=A.R(new A.V(k,new A.bpa(e,c),j),j.i("ao.E"))
 l.push(A.c9(B.aV,k,B.bk,8,8))
 l.push(B.aI)
 l.push(A.b("3. Cantidad y Valorizaci\xf3n Contable:",d,d,d,d,A.k().$2$fontSize$fontWeight(13.5,B.n),d,d,d))
@@ -87805,7 +87805,7 @@ return A.j(A.cd("cajaya_mermas_historico_v1"),$async$rV)
 case 11:m=b
 case 10:if(m!=null&&B.b.A(m).length!==0){l=B.af.b0(0,m,null)
 k=J.cX(l,new A.axL(),t.Io)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}p=2
@@ -87832,7 +87832,7 @@ s=6
 return A.j(A.a1_(),$async$Ck)
 case 6:o=c
 m=J.cX(a,new A.axH(),t.P)
-m=A.Q(m,m.$ti.i("ao.E"))
+m=A.R(m,m.$ti.i("ao.E"))
 n=B.af.fC(m,null)
 s=7
 return A.j(A.bM(o,n),$async$Ck)
@@ -87856,7 +87856,7 @@ d=J
 s=3
 return A.j(p.rV(),$async$MR)
 case 3:f=d.c7(b,new A.axJ(new A.aR(Date.now(),0,!1)))
-e=A.Q(f,f.$ti.i("L.E"))
+e=A.R(f,f.$ti.i("L.E"))
 f=t.N
 o=A.O(f,t.S)
 for(n=e.length,m=0,l=0,k=0;k<e.length;e.length===n||(0,A.T)(e),++k){j=e[k]
@@ -87925,7 +87925,7 @@ return A.j(n.a.bK(0,"/movimientos"),$async$H2)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.ayG(),t.Zc)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}k=A.a([],t.a4)
@@ -88074,22 +88074,22 @@ if(p.c==null){s=1
 break}if(o!=null&&o.length!==0)p.p(new A.bzP(p,o))
 case 1:return A.q(q,r)}})
 return A.r($async$Jo,r)},
-M(a1){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=A.G(a1).ax.a===B.a9,d=e?B.a8:B.e,c=e?B.H:B.r,b=g.r,a=A.ab(b).i("aC<1>"),a0=A.Q(new A.aC(b,new A.bzT(),a),a.i("L.E"))
+M(a1){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=A.G(a1).ax.a===B.a9,d=e?B.a8:B.e,c=e?B.H:B.r,b=g.r,a=A.ab(b).i("aC<1>"),a0=A.R(new A.aC(b,new A.bzT(),a),a.i("L.E"))
 b=g.r
 a=A.ab(b).i("aC<1>")
-s=A.Q(new A.aC(b,new A.bzU(),a),a.i("L.E"))
+s=A.R(new A.aC(b,new A.bzU(),a),a.i("L.E"))
 b=g.r
 a=A.ab(b).i("aC<1>")
-r=A.Q(new A.aC(b,new A.bzV(),a),a.i("L.E"))
+r=A.R(new A.aC(b,new A.bzV(),a),a.i("L.E"))
 b=g.r
 a=A.ab(b).i("aC<1>")
-q=A.Q(new A.aC(b,new A.bzW(),a),a.i("L.E"))
+q=A.R(new A.aC(b,new A.bzW(),a),a.i("L.E"))
 p=B.i.dk(a0,0,new A.bzX())
 o=B.i.dk(s,0,new A.bzY())
 n=B.i.dk(r,0,new A.bzZ())
 b=g.r
 a=A.ab(b).i("aC<1>")
-m=A.Q(new A.aC(b,new A.bA_(g),a),a.i("L.E"))
+m=A.R(new A.aC(b,new A.bA_(g),a),a.i("L.E"))
 B.i.dJ(m,new A.bA0())
 b=A.iq(a1,f,t.X)
 if(b==null)b=f
@@ -88376,7 +88376,7 @@ $0(){return this.a.w=!0},
 $S:0}
 A.bzO.prototype={
 $0(){var s,r=this.a,q=J.c7(this.b,new A.bzL())
-q=A.Q(q,q.$ti.i("L.E"))
+q=A.R(q,q.$ti.i("L.E"))
 r.r=q
 r.w=!1
 if(r.z!=null){s=B.i.eD(q,new A.bzM(r))
@@ -88960,7 +88960,7 @@ k=A.w(a8,B.l,1)
 j=a1.ax
 i=a4?B.ag:B.e
 h=J.cX(a1.as,new A.b6y(),t.kZ)
-h=A.Q(h,h.$ti.i("ao.E"))
+h=A.R(h,h.$ti.i("ao.E"))
 m.push(A.f(a2,new A.k6(A.qZ(i,a2,a2,!0,h,new A.b6z(a1),a2,j,t.S),a2),B.f,a2,a2,new A.h(a7,a2,k,l,a2,a2,a2,B.k),a2,a2,a2,a2,B.fo,a2,a2,a2))}if(a1.gT1()!=null){l=A.c(12)
 k=B.x.k(0.12)
 j=A.c(12)
@@ -89522,7 +89522,7 @@ k=A.w(a9,B.l,1)
 j=a2.CW
 i=a5?B.ag:B.e
 if(J.dm(a2.ax)){h=J.cX(a2.ax,new A.bjb(),t.kZ)
-h=A.Q(h,h.$ti.i("ao.E"))}else h=B.agy
+h=A.R(h,h.$ti.i("ao.E"))}else h=B.agy
 m.push(A.f(a3,new A.k6(A.qZ(i,a3,a3,!0,h,new A.bjj(a2),a3,j,t.S),a3),B.f,a3,a3,new A.h(a8,a3,k,l,a3,a3,a3,B.k),a3,a3,a3,a3,B.fo,a3,a3,a3))}if(a2.go!=null){l=B.x.k(0.12)
 k=A.c(12)
 j=A.w(B.x.k(0.3),B.l,1)
@@ -90059,7 +90059,7 @@ return A.j(n.a.bK(0,"/productos"),$async$xl)
 case 7:m=c
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 h=J.cX(l,new A.aCp(),t.F)
-g=A.Q(h,h.$ti.i("ao.E"))
+g=A.R(h,h.$ti.i("ao.E"))
 k=g
 if(a===$.MS){$.rK=k
 $.aCn=new A.aR(Date.now(),0,!1)
@@ -90210,7 +90210,7 @@ return A.j(n.a.bK(0,"/productos/marcas"),$async$Ao)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.aCq(),t.PV)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}p=2
@@ -90235,7 +90235,7 @@ i.q(0,g,(h==null?0:h)+1)}s=9
 break
 case 10:k=i.$ti.i("ea<1,2>")
 k=A.o5(new A.ea(i,k),new A.aCr(),k.i("L.E"),t.PV)
-f=A.Q(k,A.K(k).i("L.E"))
+f=A.R(k,A.K(k).i("L.E"))
 B.i.dJ(f,new A.aCs())
 q=f
 s=1
@@ -90296,7 +90296,7 @@ acg(){var s,r,q,p,o,n=this,m=t.N,l=A.ak(["Todos",n.w.length],m,t.S),k=A.bh(m)
 for(m=n.w,s=m.length,r=0;r<m.length;m.length===s||(0,A.T)(m),++r){q=A.Ys(m[r].c)
 k.I(0,q)
 p=l.h(0,q)
-l.q(0,q,(p==null?0:p)+1)}o=A.Q(k,k.$ti.i("d8.E"))
+l.q(0,q,(p==null?0:p)+1)}o=A.R(k,k.$ti.i("d8.E"))
 B.i.jU(o)
 m=A.a(["Todos"],t.s)
 B.i.u(m,o)
@@ -90494,7 +90494,7 @@ if(s){a0=A.a([new A.jg(A.o(m,B.h,c,B.c,B.C),c)],a0)
 if(d.y)a0.push(B.asX)
 else{m=d.x.length
 if(m===0)a0.push(new A.jg(d.ac2(b),c))
-else a0.push(new A.nc(B.a1G,new A.Fj(new A.nb(new A.bmx(d,b),m,!0,!0,!0,0,A.wX(),c),c),c))}a0=A.bJj(B.aFg,B.df,a0)}else{a0=A.Q(m,t.l)
+else a0.push(new A.nc(B.a1G,new A.Fj(new A.nb(new A.bmx(d,b),m,!0,!0,!0,0,A.wX(),c),c),c))}a0=A.bJj(B.aFg,B.df,a0)}else{a0=A.R(m,t.l)
 if(d.y)m=B.eo
 else{m=d.x.length===0?A.bg(d.ac2(b),c,B.I,c,c,B.df,B.Z):A.e4(new A.bmy(d,b))
 m=A.pN(m,B.m,new A.bmz(d))}a0.push(A.l(m,1,c))
@@ -90789,7 +90789,7 @@ s.y=!1},
 $S:0}
 A.bkZ.prototype={
 $0(){var s=this.a,r=this.b,q=A.ab(r).i("aC<1>")
-r=A.Q(new A.aC(r,new A.bkX(s,this.c),q),q.i("L.E"))
+r=A.R(new A.aC(r,new A.bkX(s,this.c),q),q.i("L.E"))
 s.x=r
 B.i.dJ(r,new A.bkY(s))},
 $S:0}
@@ -92204,7 +92204,7 @@ i=A.w(a0?B.u:B.r,B.l,1)
 h=c.Q
 g=a0?B.X:B.e
 f=J.cX(c.cx,new A.b0w(),t.b7)
-f=A.Q(f,f.$ti.i("ao.E"))
+f=A.R(f,f.$ti.i("ao.E"))
 l.push(A.f(b,new A.k6(A.qZ(g,b,b,!0,f,new A.b0x(c),b,h,t.N),b),B.f,b,b,new A.h(k,b,i,j,b,b,b,B.k),b,b,b,b,B.nn,b,b,b))}l.push(B.a7)
 B.i.u(m,l)}if(c.y==="MARCA"){l=A.a([A.b("MARCA DEL PRODUCTO",b,b,b,b,A.k().$3$color$fontSize$fontWeight(a0?B.r:B.u,11,B.n),b,b,b)],n)
 if(J.dm(c.db))l.push(A.b(""+J.aK(c.db)+" marcas en tu tienda",b,b,b,b,A.e().$3$color$fontSize$fontWeight(B.m,10.5,B.q),b,b,b))
@@ -92214,7 +92214,7 @@ k===$&&A.d()
 l=A.a([l,B.a_,new A.IN(new A.b0I(),new A.b0O(c,a0),new A.b0P(c),new A.b0Q(c),new A.b0R(a0),new A.br(k.a.a,B.aU,B.aG),b,t.tj),B.V],n)
 if(J.dm(c.db)){j=J.x6(c.db,6)
 i=j.$ti.i("V<ao.E,X>")
-j=A.Q(new A.V(j,new A.b0S(c,a0),i),i.i("ao.E"))
+j=A.R(new A.V(j,new A.b0S(c,a0),i),i.i("ao.E"))
 B.i.u(l,A.a([A.bg(A.i(j,B.h,b,B.c,B.d,0,b),b,B.I,b,b,b,B.aK),B.a_],n))}l.push(new A.d9(k,new A.b0T(c),b,b,t.ue))
 l.push(B.a7)
 B.i.u(m,l)}l=c.y
@@ -92266,7 +92266,7 @@ j=A.l(A.o(A.a([l,B.a_,A.c_(!1,k,A.aX(b,new A.aJ(4,A.c(14),B.aX),b,b,b,b,b,b,!0,b
 l=A.b("COLOR DEL BADGE",b,b,b,b,A.k().$3$color$fontSize$fontWeight(a0?B.r:B.u,11,B.n),b,b,b)
 i=c.dy
 h=A.ab(i).i("V<1,fK>")
-i=A.Q(new A.V(i,new A.b0E(c),h),h.i("ao.E"))
+i=A.R(new A.V(i,new A.b0E(c),h),h.i("ao.E"))
 m.push(A.i(A.a([j,B.a4,A.l(A.o(A.a([l,B.a_,A.c9(B.aV,i,B.bk,0,6)],n),B.w,b,B.c,B.d),5,b)],n),B.h,b,B.c,B.d,0,b))
 m.push(B.aI)
 m.push(A.b("PROGRAMACI\xd3N DE VIGENCIA (FECHA INICIO Y FIN)",b,b,b,b,A.k().$4$color$fontSize$fontWeight$letterSpacing(a0?B.r:B.u,11,B.n,0.5),b,b,b))
@@ -92737,7 +92737,7 @@ $S:456}
 A.Bi.prototype={
 V(){return new A.acc()}}
 A.acc.prototype={
-M(a){var s,r,q,p,o,n=this,m=null,l=J.c7(n.a.c,new A.bkS(n)),k=A.Q(l,l.$ti.i("L.E"))
+M(a){var s,r,q,p,o,n=this,m=null,l=J.c7(n.a.c,new A.bkS(n)),k=A.R(l,l.$ti.i("L.E"))
 l=n.a.d?B.v:B.e
 s=A.c(20)
 r=A.b("Seleccionar Producto",m,m,m,m,A.k().$2$fontSize$fontWeight(16,B.n),m,m,m)
@@ -92792,7 +92792,7 @@ return A.j(p.a.bK(0,"/promociones"),$async$FV)
 case 3:o=b
 n=o.b
 if(n===200){n=J.cX(B.af.b0(0,B.a3.b_(0,o.w),null),new A.aCv(),t.zo)
-n=A.Q(n,n.$ti.i("ao.E"))
+n=A.R(n,n.$ti.i("ao.E"))
 q=n
 s=1
 break}else throw A.x(A.cv("Error al cargar promociones: "+n))
@@ -92805,7 +92805,7 @@ return A.j(p.a.bK(0,"/promociones/sugerencias-hueso"),$async$P5)
 case 3:o=b
 n=o.b
 if(n===200){n=J.cX(B.af.b0(0,B.a3.b_(0,o.w),null),new A.aCw(),t._p)
-n=A.Q(n,n.$ti.i("ao.E"))
+n=A.R(n,n.$ti.i("ao.E"))
 q=n
 s=1
 break}else throw A.x(A.cv("Error al cargar sugerencias de combos: "+n))
@@ -92983,9 +92983,9 @@ if(!this.a.c)return this.axl(s)
 return A.e4(new A.bnq(this,s,r.ax.b))},
 a4M(a,b,c){var s=this,r=null,q=J.c7(s.f,new A.bmN()).gE(0),p=J.aK(s.f),o=J.x4(s.r,0,new A.bmO()),n=J.aK(s.r),m=J.dm(s.r)?J.x4(s.r,0,new A.bmP())/J.aK(s.r):16.5,l=a?B.ZE:B.bP,k=B.j.t(o,2),j=a?B.a_g:B.hr,i=B.j.t(m,1),h=a?B.Zk:B.mV,g=a?B.Yy:B.mO,f=A.a([new A.mq("Promociones Activas",""+q+" activas",""+p+" en total",B.x,B.cU,l,b),new A.mq("Capital en Huesos Detectado","S/ "+k,""+n+" productos estancados",B.z,B.bG,j,B.z),new A.mq("Ahorro Promedio Ofrecido",i+"% OFF","Visible en web y POS",B.x,B.nD,h,B.x),new A.mq("Impacto en Rotaci\xf3n","+2.8x M\xe1s R\xe1pido","Despacho t\xe1ctico en caja",B.br,B.bb,g,B.br)],t.Xd)
 if(c){l=t.PS
-l=A.Q(new A.V(f,new A.bmQ(s,a),l),l.i("ao.E"))
+l=A.R(new A.V(f,new A.bmQ(s,a),l),l.i("ao.E"))
 return A.i(l,B.h,r,B.c,B.d,0,r)}l=t.zy
-l=A.Q(new A.V(f,new A.bmR(s,a),l),l.i("ao.E"))
+l=A.R(new A.V(f,new A.bmR(s,a),l),l.i("ao.E"))
 return A.bg(A.i(l,B.h,r,B.c,B.d,0,r),r,B.I,r,r,B.bF,B.aK)},
 ac5(a,b){var s,r,q,p=null,o=b?B.X:B.e,n=A.c(16),m=A.w(b?B.u:B.r,B.l,1),l=A.a([new A.ah(0,B.M,B.K.k(b?0.25:0.03),B.bS,8)],t.V),k=A.c(12)
 k=A.f(p,A.J(a.e,a.r,p,p,20),B.f,p,p,new A.h(a.f,p,p,k,p,p,p,B.k),p,42,p,p,p,p,p,42)
@@ -92996,19 +92996,19 @@ return A.f(p,A.i(A.a([k,B.a4,A.l(A.o(A.a([s,B.aO,A.b(a.b,p,p,p,p,A.k().$3$color$
 ac6(a,b,c,d,e){var s=null,r=A.J(c,d,s,s,18),q=A.b(a,1,B.G,s,s,A.k().$3$color$fontSize$fontWeight(e?B.e:B.v,15,B.n),s,s,s),p=d.k(e?0.2:0.1),o=A.c(6)
 return A.i(A.a([r,B.E,new A.aV(1,B.ab,q,s),B.E,A.f(s,A.b(b,s,s,s,s,A.k().$3$color$fontSize$fontWeight(d,10.5,B.n),s,s,s),B.f,s,s,new A.h(p,s,s,o,s,s,s,B.k),s,s,s,s,B.bo,s,s,s)],t.p),B.h,s,B.c,B.d,0,s)},
 a4Z(a,b){var s=this,r=null,q=J.c7(s.f,new A.bn_()).gE(0),p=J.c7(s.f,new A.bn0()).gE(0),o=J.c7(s.f,new A.bn1()).gE(0),n=J.c7(s.f,new A.bn2()).gE(0),m=t.N,l=t.jZ
-m=A.Q(new A.V(A.a([A.ak(["key","ALL","label","Todas ("+J.aK(s.f)+")"],m,m),A.ak(["key","COMBOS","label","Combos D\xfao ("+q+")"],m,m),A.ak(["key","DESCUENTOS","label","Descuentos % ("+p+")"],m,m),A.ak(["key","DOS_POR_UNO","label","2x1 / 3x2 ("+o+")"],m,m),A.ak(["key","PAUSADAS","label","Pausadas ("+n+")"],m,m)],t.m0),new A.bn3(s,b,a),l),l.i("ao.E"))
+m=A.R(new A.V(A.a([A.ak(["key","ALL","label","Todas ("+J.aK(s.f)+")"],m,m),A.ak(["key","COMBOS","label","Combos D\xfao ("+q+")"],m,m),A.ak(["key","DESCUENTOS","label","Descuentos % ("+p+")"],m,m),A.ak(["key","DOS_POR_UNO","label","2x1 / 3x2 ("+o+")"],m,m),A.ak(["key","PAUSADAS","label","Pausadas ("+n+")"],m,m)],t.m0),new A.bn3(s,b,a),l),l.i("ao.E"))
 return A.bg(A.i(m,B.h,r,B.c,B.d,0,r),r,B.I,r,r,B.bF,B.aK)},
 a5x(a,b){var s=null,r=a?B.X:B.e,q=A.c(12),p=A.w(a?B.u:B.r,B.l,1),o=A.e().$2$color$fontSize(a?B.e:B.v,13),n=A.e().$2$color$fontSize(a?B.D:B.al,12.5),m=A.J(B.eM,a?B.al:B.D,s,s,16)
 return A.f(s,A.bS(s,B.aw,!1,s,!0,B.F,s,A.bV(),s,s,s,s,s,s,2,A.aX(s,B.cS,s,B.bt,s,s,s,s,!0,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,n,"Buscar por producto, marca o categor\xeda objetivo...",s,s,s,s,s,s,s,s,s,!0,!0,!1,s,m,s,s,s,s,s,s,this.x.length!==0?A.an(s,s,s,B.nH,s,s,new A.bnd(this),s,s,s,s,s):s,s,s,s,s,s),B.I,!0,s,!0,s,!1,s,B.ax,s,s,s,s,s,s,s,s,s,1,s,s,!1,"\u2022",s,new A.bne(this),s,s,s,!1,s,s,!1,s,!0,s,B.an,s,s,s,s,s,s,s,s,s,s,s,o,!0,B.W,s,B.a1,s,s,s,s),B.f,s,s,new A.h(r,s,p,q,s,s,s,B.k),s,s,s,s,s,s,s,s)},
 aNP(){var s=J.c7(this.f,new A.bnn(this))
-s=A.Q(s,s.$ti.i("L.E"))
+s=A.R(s,s.$ti.i("L.E"))
 return s},
 a5s(a,b){var s,r,q,p=null,o=this.aNP()
 if(o.length===0){s=A.J(B.cU,a?B.ac:B.P,p,p,40)
 r=A.b("No se encontraron promociones",p,p,p,p,A.k().$3$color$fontSize$fontWeight(a?B.e:B.v,15,B.q),p,p,p)
 q=this.x.length!==0?"Intenta con otros t\xe9rminos de b\xfasqueda.":"Crea una nueva promoci\xf3n para impulsar tus ventas."
 return A.f(B.R,A.o(A.a([s,B.S,r,B.au,A.b(q,p,p,p,p,A.e().$2$color$fontSize(a?B.p:B.u,12),B.ah,p,p)],t.p),B.h,p,B.c,B.d),B.f,p,p,p,p,p,p,p,B.Dr,p,p,p)}s=A.ab(o).i("V<1,X>")
-s=A.Q(new A.V(o,new A.bna(this,a,b),s),s.i("ao.E"))
+s=A.R(new A.V(o,new A.bna(this,a,b),s),s.i("ao.E"))
 return A.o(s,B.h,p,B.c,B.d)},
 ayZ(a,b,c){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=i.aQC(a.ay),f=b?B.X:B.e,e=A.c(16),d=a.cx
 if(d)s=b?B.u:B.r
@@ -93064,16 +93064,16 @@ q=A.b("Descongelamiento T\xe1ctico de Mercader\xeda",n,n,n,n,A.k().$3$color$font
 o=t.p
 return A.f(n,A.i(A.a([p,B.a4,A.l(A.o(A.a([q,B.aO,A.b("Empareja productos con m\xe1s de 30 d\xedas sin rotar junto a tus l\xedderes de venta para recuperar liquidez sin perder margen.",n,n,n,n,A.e().$2$color$fontSize(a?B.p:B.u,11),n,n,n)],o),B.w,n,B.c,B.d),1,n)],o),B.h,n,B.c,B.d,0,n),B.f,n,n,new A.h(n,n,r,s,n,new A.dK(B.bZ,B.cN,B.bH,m,n,n),n,B.k),n,n,n,n,B.b5,n,n,n)},
 a4Y(a,b){var s=this,r=null,q=J.c7(s.r,new A.bmU()).gE(0),p=J.c7(s.r,new A.bmV()).gE(0),o=J.c7(s.r,new A.bmW()).gE(0),n=t.N,m=t.jZ
-n=A.Q(new A.V(A.a([A.ak(["key","ALL","label","\u2728 Todos ("+J.aK(s.r)+")"],n,n),A.ak(["key","HUESO_ESTRELLA","label","\ud83d\ude80 Tractor Af\xedn ("+q+")"],n,n),A.ak(["key","ALTA_ROTACION","label","\u2b50 D\xfao Alta Salida ("+p+")"],n,n),A.ak(["key","LIQUIDACION_PAREJA","label","\ud83c\udff7\ufe0f Pack Liquidaci\xf3n ("+o+")"],n,n)],t.m0),new A.bmX(s,b,a),m),m.i("ao.E"))
+n=A.R(new A.V(A.a([A.ak(["key","ALL","label","\u2728 Todos ("+J.aK(s.r)+")"],n,n),A.ak(["key","HUESO_ESTRELLA","label","\ud83d\ude80 Tractor Af\xedn ("+q+")"],n,n),A.ak(["key","ALTA_ROTACION","label","\u2b50 D\xfao Alta Salida ("+p+")"],n,n),A.ak(["key","LIQUIDACION_PAREJA","label","\ud83c\udff7\ufe0f Pack Liquidaci\xf3n ("+o+")"],n,n)],t.m0),new A.bmX(s,b,a),m),m.i("ao.E"))
 return A.bg(A.i(n,B.h,r,B.c,B.d,0,r),r,B.I,r,r,B.bF,B.aK)},
 a5F(a,b){var s,r,q,p=this,o=null
 if(J.dd(p.r)){s=A.b("\xa1Excelente Rotaci\xf3n de Inventario!",o,o,o,o,A.k().$3$color$fontSize$fontWeight(a?B.e:B.v,15,B.n),o,o,o)
 return A.f(B.R,A.o(A.a([B.a7T,B.S,s,B.au,A.b("No tienes productos estancados por m\xe1s de 30 d\xedas. Tu capital est\xe1 circulando de forma saludable.",o,o,o,o,A.e().$2$color$fontSize(a?B.p:B.u,11.5),B.ah,o,o)],t.p),B.h,o,B.c,B.d),B.f,o,o,o,o,o,o,o,B.Dr,o,o,o)}s=J.c7(p.r,new A.bnh(p))
-r=A.Q(s,s.$ti.i("L.E"))
+r=A.R(s,s.$ti.i("L.E"))
 if(r.length===0){s=A.J(B.EC,a?B.fk:B.u,o,o,36)
 q=A.b("Sin sugerencias en esta secci\xf3n",o,o,o,o,A.k().$3$color$fontSize$fontWeight(a?B.e:B.v,14,B.q),o,o,o)
 return A.f(B.R,A.o(A.a([s,B.U,q,B.au,A.b('Prueba seleccionando "\u2728 Todos" para explorar las dem\xe1s combinaciones inteligentes.',o,o,o,o,A.e().$2$color$fontSize(a?B.p:B.u,11),B.ah,o,o)],t.p),B.h,o,B.c,B.d),B.f,o,o,o,o,o,o,o,B.a1S,o,o,o)}s=A.ab(r).i("V<1,X>")
-s=A.Q(new A.V(r,new A.bni(p,a,b),s),s.i("ao.E"))
+s=A.R(new A.V(r,new A.bni(p,a,b),s),s.i("ao.E"))
 return A.o(s,B.h,o,B.c,B.d)},
 azb(a6,a7,a8){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1=null,a2=a6.dx,a3=a2==="ALTA_ROTACION",a4=a2==="LIQUIDACION_PAREJA",a5=a2==="HUESO_ESTRELLA"
 if(a3)s=B.bK
@@ -93533,7 +93533,7 @@ m.push(B.U)
 m.push(A.b("Distribuidores oficiales frecuentes:",f,f,f,f,A.e().$3$color$fontSize$fontWeight(e?B.p:B.D,11,B.y),f,f,f))
 m.push(B.a_)
 l=t.jZ
-l=A.Q(new A.V(B.GJ,new A.bjx(g,e),l),l.i("ao.E"))
+l=A.R(new A.V(B.GJ,new A.bjx(g,e),l),l.i("ao.E"))
 m.push(A.bg(A.i(l,B.h,f,B.c,B.d,0,f),f,B.I,f,f,f,B.aK))
 m.push(B.ad)
 m.push(A.b("Raz\xf3n Social / Empresa *",f,f,f,f,A.e().$3$color$fontSize$fontWeight(e?B.p:B.u,13,B.q),f,f,f))
@@ -93690,7 +93690,7 @@ return A.j(n.a.bK(0,"/proveedores"),$async$Jw)
 case 7:m=c
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 j=J.cX(l,new A.aCC(),t.d1)
-i=A.Q(j,j.$ti.i("ao.E"))
+i=A.R(j,j.$ti.i("ao.E"))
 k=i
 if(a===$.aCz){$.MV=k
 $.aCA=new A.aR(Date.now(),0,!1)}q=k
@@ -94004,7 +94004,7 @@ return A.r($async$Im,r)},
 Bc(){var s=0,r=A.t(t.H),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5
 var $async$Bc=A.u(function(a6,a7){if(a6===1){o.push(a7)
 s=p}for(;;)switch(s){case 0:a3=J.c7(n.ax,new A.btT())
-a4=A.Q(a3,a3.$ti.i("L.E"))
+a4=A.R(a3,a3.$ti.i("L.E"))
 if(a4.length===0){s=1
 break}e=B.i.dk(a4,0,new A.btU())
 a3=n.c
@@ -94309,7 +94309,7 @@ return A.f(r,A.i(A.a([k,B.L,A.l(A.o(A.a([l,A.cb(B.bT,A.b(f,1,r,r,r,A.k().$3$colo
 Bl(a,b,c,d,e,f){return this.ox(a,b,c,d,e,f,null)},
 azj(a){var s,r,q,p,o=this,n=null,m=o.ch,l=B.b.A(m.a.a)
 l=J.c7(o.as,new A.bux(o,l.toLowerCase()))
-s=A.Q(l,l.$ti.i("L.E"))
+s=A.R(l,l.$ti.i("L.E"))
 l=a?B.a8:B.e
 r=A.c(16)
 q=A.w(a?B.u:B.P,B.l,1)
@@ -94404,7 +94404,7 @@ r.push(A.b7(B.a9d,a1,B.aC5,new A.bu2(a0,a6),A.az(a1,a1,B.m,a1,a1,a1,0,a1,a1,B.e,
 return A.f(a1,A.o(A.a([h,B.U,f,B.U,s,B.U,new A.bK(B.de,a1,a1,A.c9(B.SO,r,B.co,8,8),a1)],e),B.w,a1,B.c,B.d),B.f,a1,a1,new A.h(a4,a1,j,l,i,a1,a1,B.k),a1,a1,a1,a1,B.b5,a1,a1,a1)},
 azA(a){var s,r,q,p,o,n=this,m=null,l=n.cy,k=B.b.A(l.a.a)
 k=J.c7(n.at,new A.bvT(n,k.toLowerCase()))
-s=A.Q(k,k.$ti.i("L.E"))
+s=A.R(k,k.$ti.i("L.E"))
 k=a?B.a8:B.e
 r=A.c(16)
 q=A.w(a?B.u:B.P,B.l,1)
@@ -94436,9 +94436,9 @@ else{i=a.w
 i="Tienda: "+(i==null?"Sin bodega vinculada":i)}i=A.a([o,B.L,A.l(A.o(A.a([l,B.aO,A.b(i,1,B.G,j,j,A.e().$3$color$fontSize$fontWeight(b?B.p:B.u,11.5,B.y),j,j,j)],k),B.w,j,B.c,B.C),1,j),B.Q,A.an(j,j,j,B.abn,j,j,new A.bw0(this,a),j,j,j,"Restablecer Clave",B.bp)],k)
 if(!h)i.push(A.OU(j,B.x,j,j,!1,B.I,B.z,j,j,j,j,j,j,new A.bw1(this,a),j,j,j,j,j,j,j,j,a.f))
 return A.f(j,A.i(i,B.h,j,B.c,B.d,0,j),B.f,j,j,new A.h(r,j,p,q,j,j,j,B.k),j,j,j,j,B.aH,j,j,j)},
-azr(a){var s,r,q,p,o,n,m,l=this,k=null,j=l.dx,i=B.b.A(j.a.a),h=J.c7(l.ax,new A.bv2()),g=A.Q(h,h.$ti.i("L.E")),f=B.i.dk(g,0,new A.bv3())
+azr(a){var s,r,q,p,o,n,m,l=this,k=null,j=l.dx,i=B.b.A(j.a.a),h=J.c7(l.ax,new A.bv2()),g=A.R(h,h.$ti.i("L.E")),f=B.i.dk(g,0,new A.bv3())
 i=J.c7(l.ax,new A.bv4(l,i.toLowerCase()))
-s=A.Q(i,i.$ti.i("L.E"))
+s=A.R(i,i.$ti.i("L.E"))
 i=t.p
 h=A.a([],i)
 if(g.length!==0){r=t.W
@@ -94554,7 +94554,7 @@ q=t.p
 p=A.i(A.a([A.l(A.i(A.a([B.a7Q,B.L,new A.aV(1,B.ab,A.b("Volumen Global de Datos & Tablas",1,B.G,j,j,A.k().$2$fontSize$fontWeight(16,B.n),j,j,j),j)],q),B.h,j,B.c,B.d,0,j),1,j),B.E,A.cM(B.xh,j,B.aA1,new A.bu3(k),A.cg(j,j,j,j,j,j,j,j,j,j,j,j,B.c_,j,new A.M(A.c(10),B.t),j,j,j,j,B.bp))],q),B.h,j,B.a0,B.d,0,j)
 o=A.K(l).i("ea<1,2>")
 o=A.o5(new A.ea(l,o),new A.bu4(a),o.i("L.E"),t.dT)
-o=A.Q(o,A.K(o).i("L.E"))
+o=A.R(o,A.K(o).i("L.E"))
 return A.f(j,A.o(A.a([p,B.a7,A.c9(B.aV,o,B.bk,10,10)],q),B.w,j,B.c,B.d),B.f,j,j,new A.h(i,j,r,s,j,j,j,B.k),j,j,j,j,B.d4,j,j,j)},
 a52(a,b,c,d,e,f){var s=null,r=d?B.x:B.z,q=c?B.a8:B.e,p=A.c(16),o=A.w(r.k(0.3),B.l,1),n=r.k(0.12),m=A.c(10),l=t.p
 m=A.i(A.a([A.f(s,A.J(b,r,s,s,16),B.f,s,s,new A.h(n,s,s,m,s,s,s,B.k),s,s,s,s,B.ed,s,s,s),B.E,A.f(s,s,B.f,s,s,new A.h(r,s,s,s,s,s,s,B.a6),s,7,s,s,s,s,s,7),B.aM,new A.aV(1,B.ab,A.b(e,1,B.G,s,s,A.k().$3$color$fontSize$fontWeight(r,13,B.J),s,s,s),s)],l),B.h,s,B.c,B.d,0,s)
@@ -94574,10 +94574,10 @@ s=g.fx
 r=B.b.A(s.a.a)
 q=A.bh(t.N)
 for(p=J.bq(g.ay);p.F();){o=p.gU(p).e
-if(o.length!==0)q.I(0,o.toUpperCase())}n=A.Q(q,q.$ti.i("d8.E"))
+if(o.length!==0)q.I(0,o.toUpperCase())}n=A.R(q,q.$ti.i("d8.E"))
 B.i.jU(n)
 r=J.c7(g.ay,new A.bvn(g,r.toLowerCase()))
-m=A.Q(r,r.$ti.i("L.E"))
+m=A.R(r,r.$ti.i("L.E"))
 l=J.c7(g.ay,new A.bvo()).gE(0)
 r=a?B.a8:B.e
 p=A.c(16)
@@ -94828,7 +94828,7 @@ p=J.N(m.k2,"tasaAceptacionPorcentaje")
 if(p==null)p=J.N(m.k2,"tasaAceptacion")
 o=p!=null?A.A(p)+"%":"0%"
 k=J.c7(m.k3,new A.bvM(m))
-n=A.Q(k,k.$ti.i("L.E"))
+n=A.R(k,k.$ti.i("L.E"))
 return A.e4(new A.bvN(m,j,a,s,r,o,q,n))},
 Iu(a,b,c){var s,r=null,q=this.k4===a,p=A.b(b,r,r,r,r,r,r,r,r)
 if(q)s=B.e
@@ -94927,7 +94927,7 @@ l=r.a
 s.push(A.i(A.a([A.l(A.hl(h,h,B.Be,h,new A.btg(r,a2),l==="BASICO",h,h,h,h),1,h),B.E,A.l(A.hl(h,h,B.Bg,h,new A.bth(r,a2),l==="PRO",h,h,h,h),1,h)],a),B.h,h,B.c,B.d,0,h))
 s.push(B.V)
 l=t.aP
-l=A.Q(new A.V(A.a([14,30,60,90,180,365],t.t),new A.bti(r,a2),l),l.i("ao.E"))
+l=A.R(new A.V(A.a([14,30,60,90,180,365],t.t),new A.bti(r,a2),l),l.i("ao.E"))
 s.push(A.c9(B.aV,l,B.bk,0,6))
 s.push(B.a7)
 s.push(A.b("CREDENCIALES DE ACCESO DEL DUE\xd1O",h,h,h,h,A.e().$3$color$fontSize$fontWeight(f?B.p:B.u,11,B.n),h,h,h))
@@ -95251,7 +95251,7 @@ r=s.a
 r=A.i(A.a([A.l(A.hl(n,n,B.Be,n,new A.bsZ(s,b),r==="BASICO",n,n,n,n),1,n),B.E,A.l(A.hl(n,n,B.Bg,n,new A.bt_(s,b),r==="PRO",n,n,n,n),1,n)],g),B.h,n,B.c,B.d,0,n)
 q=A.b("D\xcdAS DE VIGENCIA ADICIONAL:",n,n,n,n,A.e().$3$color$fontSize$fontWeight(m?B.p:B.u,11,B.n),n,n,n)
 p=t.aP
-m=A.Q(new A.V(A.a([30,60,90,180,365],t.t),new A.bt0(s,b),p),p.i("ao.E"))
+m=A.R(new A.V(A.a([30,60,90,180,365],t.t),new A.bt0(s,b),p),p.i("ao.E"))
 m=A.o(A.a([j,B.V,r,B.ad,q,B.V,A.c9(B.aV,m,B.bk,0,6)],g),B.w,n,B.c,B.C)
 j=A.ce(B.bY,n,n,n,s.c?n:new A.bt1(f),n,n)
 r=A.az(n,n,B.aP,n,n,n,n,n,n,B.e,n,n,n,n,new A.M(A.c(16),B.t),n,n,n,n,n)
@@ -96535,7 +96535,7 @@ q=r.r
 if(q==null)q=new A.aR(Date.now(),0,!1)
 J.cO(a4.bS(0,""+A.bi(q)+"-"+B.b.az(B.B.l(A.bl(q)),2,"0")+"-"+B.b.az(B.B.l(A.bC(q)),2,"0"),new A.aR_()),r)}p=A.a([],t.aF)
 s=a4.$ti.i("bO<1>")
-o=A.Q(new A.bO(a4,s),s.i("L.E"))
+o=A.R(new A.bO(a4,s),s.i("L.E"))
 B.i.dJ(o,new A.aR0())
 for(s=o.length,n=0;n<o.length;o.length===s||(0,A.T)(o),++n){m=o[n]
 r=a4.h(0,m)
@@ -96569,7 +96569,7 @@ if(this.k_(a,new A.aR(Date.now(),0,!1))&&b!=null)return b
 for(s=J.bq(c);s.F();){r=s.gU(s)
 q=r.y
 if(q!=null&&A.bi(q)===A.bi(a)&&A.bl(q)===A.bl(a)&&A.bC(q)===A.bC(a))return r}s=J.c7(d,new A.aRx(this,a))
-p=A.Q(s,s.$ti.i("L.E"))
+p=A.R(s,s.$ti.i("L.E"))
 s=p.length
 if(s!==0){for(o=0,n=0,m=0,l=0,k=0,j=0,i=0,h=0,g=0;g<p.length;p.length===s||(0,A.T)(p),++g){f=p[g]
 if(f.x.toUpperCase()==="ANULADA")continue;++h
@@ -96686,7 +96686,7 @@ var $async$Jt=A.u(function(a,b){if(a===1)return A.p(b,r)
 for(;;)switch(s){case 0:m=p.fy
 l=p.x
 if(m){m=J.c7(l,new A.aRb(p))
-l=A.Q(m,m.$ti.i("L.E"))}if(J.dd(l)){p.c.J(t.q).f.W(B.atN)
+l=A.R(m,m.$ti.i("L.E"))}if(J.dd(l)){p.c.J(t.q).f.W(B.atN)
 s=1
 break}o=new A.aR(Date.now(),0,!1)
 n="ventas_cajaya_"+(""+A.bi(o)+B.b.az(B.B.l(A.bl(o)),2,"0")+B.b.az(B.B.l(A.bC(o)),2,"0"))+".csv"
@@ -96742,7 +96742,7 @@ b2=b1.c
 b3=a7.h(0,b2)
 if(b3==null)b3=0
 a7.q(0,b2,b3+b1.d)}a4=a7.$ti.i("ea<1,2>")
-b4=A.Q(new A.ea(a7,a4),a4.i("L.E"))
+b4=A.R(new A.ea(a7,a4),a4.i("L.E"))
 B.i.dJ(b4,new A.aR4())
 b5=l?null:k.at
 if(b5==null)b5=A.a([],t.Mb)
@@ -97182,7 +97182,7 @@ l=f?h:g.x
 if(l==null)l=0
 k=i.k_(i.fx,new A.aR(Date.now(),0,!1))
 f=J.c7(i.w,new A.aQb(i))
-j=A.Q(f,f.$ti.i("L.E"))
+j=A.R(f,f.$ti.i("L.E"))
 return A.e4(new A.aQc(i,a,g,e,s,r,q,p,o,n,m,l,k,j))},
 ayw(a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=b2+b8+b4+b5+b1,e=b0?B.dy:B.x,d=b0?B.v_:B.pv,c=b0?B.eq:B.bg,b=b0?B.uS:B.m,a=b0?B.d_:B.O,a0=a7>0,a1=a0?b6/a7:0,a2=h.gwS(),a3=t.p,a4=A.a([h.a5_(b0),B.a7],a3),a5=!a9
 if(a5){s=b0?B.bx:B.p
@@ -97378,9 +97378,9 @@ q=A.e5(k,k,k,k,k,k,k,k,k,k,k,B.aF,k,B.jR,k,k,k,k,B.dO,k,k)
 q=A.i(A.a([new A.aV(1,B.ab,r,k),B.Q,A.eQ(B.aaC,k,A.b("Limpiar todo",k,k,k,k,A.e().$3$color$fontSize$fontWeight(B.bm,11,B.q),k,k,k),l.gaMk(),q)],d),B.h,k,B.a0,B.d,0,k)
 r=t.rR
 p=r.i("ao.E")
-o=A.Q(new A.V(B.aht,new A.aQq(l,a3),r),p)
+o=A.R(new A.V(B.aht,new A.aQq(l,a3),r),p)
 o=A.l(A.o(o,B.h,k,B.c,B.d),1,k)
-r=A.Q(new A.V(B.ahD,new A.aQr(l,a3),r),p)
+r=A.R(new A.V(B.ahD,new A.aQr(l,a3),r),p)
 r=A.i(A.a([o,B.E,A.l(A.o(r,B.h,k,B.c,B.d),1,k)],d),B.w,k,B.c,B.d,0,k)
 p=l.axT(b,c,a3)
 o=A.az(k,k,B.x,k,k,k,0,k,k,B.e,k,k,k,k,new A.M(A.c(14),B.t),k,k,k,k,k)
@@ -97494,9 +97494,9 @@ return A.e4(new A.aQ7(g,d,c,s,e,a,f,b))},
 Bh(a,b,c,d,e,f){return this.wH(a,b,c,d,e,f,null)},
 ayh(a){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=h.fy,e=h.x
 if(f){f=J.c7(e,new A.aQF(h))
-e=A.Q(f,f.$ti.i("L.E"))}f=J.dc(e)
+e=A.R(f,f.$ti.i("L.E"))}f=J.dc(e)
 s=f.jL(e,new A.aQG(h))
-r=A.Q(s,s.$ti.i("L.E"))
+r=A.R(s,s.$ti.i("L.E"))
 s=h.gwS()
 q=A.c(12)
 p=!h.fy
@@ -97612,7 +97612,7 @@ B.i.u(p,A.a([A.f(h,A.i(A.a([B.a6p,B.E,A.l(A.o(k,B.w,h,B.c,B.d),1,h)],n),B.h,h,B.
 if(o.length!==0){m=b?B.ap:B.hX
 l=A.c(14)
 k=A.ab(o).i("V<1,X>")
-o=A.Q(new A.V(o,new A.aQX(b),k),k.i("ao.E"))
+o=A.R(new A.V(o,new A.aQX(b),k),k.i("ao.E"))
 p.push(A.f(h,A.o(o,B.h,h,B.c,B.d),B.f,h,h,new A.h(m,h,h,l,h,h,h,B.k),h,h,h,h,B.by,h,h,h))}p.push(B.S)
 o=A.a([],n)
 if(r.toUpperCase()!=="ANULADA"){m=b?B.r:B.u
@@ -97644,7 +97644,7 @@ r=A.c(8)
 q=A.w(c?B.H:B.r,B.l,0.8)
 m=A.J(n,o,l,l,12)
 return A.f(l,A.i(A.a([m,B.aM,A.b(a,l,l,l,l,A.e().$3$color$fontSize$fontWeight(c?B.r:B.u,11,B.y),l,l,l)],t.p),B.h,l,B.c,B.C,0,l),B.f,l,l,new A.h(s,l,q,r,l,l,l,B.k),l,l,l,l,B.hx,l,l,l)},
-aNs(a){var s,r,q,p,o,n=this,m=null,l=a.dy,k=A.ab(l).i("V<1,iU>"),j=A.Q(new A.V(l,new A.aRw(),k),k.i("ao.E"))
+aNs(a){var s,r,q,p,o,n=this,m=null,l=a.dy,k=A.ab(l).i("V<1,iU>"),j=A.R(new A.V(l,new A.aRw(),k),k.i("ao.E"))
 l=n.c
 l.toString
 k=a.w
@@ -97673,7 +97673,7 @@ $2(a,b){return a+b.a*b.b},
 $S:280}
 A.aRc.prototype={
 $0(){var s,r,q=this.a,p=q.ay,o=A.K(p).i("bO<1>")
-o=A.Q(new A.bO(p,o),o.i("L.E"))
+o=A.R(new A.bO(p,o),o.i("L.E"))
 s=o.length
 r=0
 for(;r<o.length;o.length===s||(0,A.T)(o),++r)p.q(0,o[r],0)
@@ -98796,7 +98796,7 @@ p.q(0,"fecha",q.b.ii())
 p.q(0,"etiqueta",q.c)
 s=q.d
 r=A.ab(s).i("V<1,ay<z,@>>")
-s=A.Q(new A.V(s,new A.aLn(),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.aLn(),r),r.i("ao.E"))
 p.q(0,"items",s)
 s=q.e
 if(s!=null)p.q(0,"cliente",s.bJ())
@@ -98861,7 +98861,7 @@ q.q(0,"clienteNombre",r.c)
 q.q(0,"metodoPago",r.d)
 p=r.e
 s=A.ab(p).i("V<1,ay<z,@>>")
-p=A.Q(new A.V(p,new A.aLq(),s),s.i("ao.E"))
+p=A.R(new A.V(p,new A.aLq(),s),s.i("ao.E"))
 q.q(0,"detalles",p)
 p=r.f
 if(p!=null)q.q(0,"tipoComprobante",p)
@@ -98986,7 +98986,7 @@ return A.j(n.a.bK(0,"/ventas"),$async$Ha)
 case 7:m=b
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.aLt(),t.MW)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}k=A.a([],t.T7)
@@ -99076,7 +99076,7 @@ return A.j(n.a.bK(0,"/ventas/caja-historial?dias="+a),$async$H_)
 case 7:m=c
 if(m.b===200){l=B.af.b0(0,B.a3.b_(0,m.w),null)
 k=J.cX(l,new A.aLs(),t.sF)
-k=A.Q(k,k.$ti.i("ao.E"))
+k=A.R(k,k.$ti.i("ao.E"))
 q=k
 s=1
 break}k=A.a([],t.aF)
@@ -99333,7 +99333,7 @@ k=s.h(0,l)
 s.q(0,l,(k==null?0:k)+1)}r=A.a(["Frecuentes"],t.s)
 if(p)r.push(i)
 r.push("Todos")
-p=A.Q(o,o.$ti.i("d8.E"))
+p=A.R(o,o.$ti.i("d8.E"))
 B.i.jU(p)
 B.i.u(r,p)
 j.y2=r
@@ -99343,16 +99343,16 @@ nr(){var s,r=this,q=B.b.A(r.p2.toLowerCase()),p=new A.j4(q),o=p.d0(p,new A.bEA()
 p=r.p4
 if(p==="Promociones"){p=r.as
 s=A.ab(p).i("aC<1>")
-p=A.Q(new A.aC(p,new A.bEB(r,q,o),s),s.i("L.E"))
+p=A.R(new A.aC(p,new A.bEB(r,q,o),s),s.i("L.E"))
 r.D=p
 return}if(p==="Frecuentes"){if(q.length!==0){p=r.b7
 s=A.ab(p).i("aC<1>")
-p=A.Q(new A.aC(p,new A.bEC(r,q,o),s),s.i("L.E"))
+p=A.R(new A.aC(p,new A.bEC(r,q,o),s),s.i("L.E"))
 r.D=p
 return}r.D=A.cL(r.b7,!0,t.F)
 return}p=r.as
 s=A.ab(p).i("aC<1>")
-p=A.Q(new A.aC(p,new A.bED(r,q,o),s),s.i("L.E"))
+p=A.R(new A.aC(p,new A.bED(r,q,o),s),s.i("L.E"))
 r.D=p},
 a8x(a){if(a==="Promociones")return B.cU
 return A.xC(a)},
@@ -99656,7 +99656,7 @@ if(q>=a)s.I(0,q)}p=B.j.h1(a/10)*10
 if(p>a&&p<=200)s.I(0,p)
 o=B.j.h1(a/50)*50
 if(o>a&&o<=200)s.I(0,o)
-n=A.Q(s,s.$ti.i("d8.E"))
+n=A.R(s,s.$ti.i("d8.E"))
 B.i.jU(n)
 return A.i8(n,0,A.lx(5,"count",t.S),A.ab(n).c).f4(0)},
 Ij(a,b,c,d,e){var s,r=this,q=null,p=r.at,o=B.i.eD(p,new A.bAU(a,e)),n=a.x
@@ -99800,7 +99800,7 @@ case 7:i=B.B.l(Date.now())
 h=Date.now()
 g=j
 f=A.ab(e).i("V<1,en>")
-e=A.Q(new A.V(e,new A.bEq(),f),f.i("ao.E"))
+e=A.R(new A.V(e,new A.bEq(),f),f.i("ao.E"))
 s=9
 return A.j(A.a5I(new A.nl(i,new A.aR(h,0,!1),g,e,m.ax,m.ay,m.ch,m.z,m.Q,m.y1)),$async$xJ)
 case 9:m.Dt()
@@ -100249,7 +100249,7 @@ o=B.b.az(B.B.l(B.B.b2(Date.now(),1e5)),5,"0")
 n=B.B.l($.bNi().pD(900)+100)
 i=p.at
 m=A.ab(i).i("V<1,ir>")
-l=A.Q(new A.V(i,new A.bCZ(),m),m.i("ao.E"))
+l=A.R(new A.V(i,new A.bCZ(),m),m.i("ao.E"))
 i=p.guI()
 m=p.gcm()
 k=p.dy
@@ -100335,7 +100335,7 @@ a=b?d:null
 if(b)b=p.z>0?"Descuento POS / Promociones":"Promociones activas"
 else b=null
 a0=A.ab(o).i("V<1,lm>")
-a0=A.Q(new A.V(o,new A.bEw(),a0),a0.i("ao.E"))
+a0=A.R(new A.V(o,new A.bEw(),a0),a0.i("ao.E"))
 a1=new A.PO(l,f,e,n,a0,k,i,c,a,b)
 s=$.mv().Q.a?8:10
 break
@@ -100392,7 +100392,7 @@ if(!(a1.length!==0))a1=!q.k1||B.b.A(q.k2.a.a).length===0?"P\xfablico General":B.
 if(a2!=null&&B.b.A(a2).length!==0)p=B.b.A(a2)
 else p=!q.k1||B.b.A(q.k3.a.a).length===0?null:B.b.A(q.k3.a.a)
 o=A.ab(a5).i("V<1,iU>")
-n=A.Q(new A.V(a5,new A.bCp(),o),o.i("ao.E"))
+n=A.R(new A.V(a5,new A.bCp(),o),o.i("ao.E"))
 o=b1==null
 m=o?null:b1.a
 l=a0.a
@@ -100429,7 +100429,7 @@ else s=!c.k1||B.b.A(c.k2.a.a).length===0?"P\xfablico General":B.b.A(c.k2.a.a)
 if(a!=null&&B.b.A(a).length!==0)r=B.b.A(a)
 else r=!c.k1||B.b.A(c.k3.a.a).length===0?b:B.b.A(c.k3.a.a)
 q=A.ab(a2).i("V<1,iU>")
-p=A.Q(new A.V(a2,new A.bEh(),q),q.i("ao.E"))
+p=A.R(new A.V(a2,new A.bEh(),q),q.i("ao.E"))
 q=c.c
 q.toString
 o=a4>0?a4:b
@@ -101162,7 +101162,7 @@ $1(a){return a.x>0},
 $S:7}
 A.bCn.prototype={
 $0(){var s=this.a,r=J.c7(this.b,new A.bCm())
-r=A.Q(r,r.$ti.i("L.E"))
+r=A.R(r,r.$ti.i("L.E"))
 s.y=r;++s.a3
 s.L6()},
 $S:0}
@@ -101390,7 +101390,7 @@ A.bDh.prototype={
 $2(a0,a1){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d=this,c=null,b=A.i2($.hd,t.Bo),a=d.a
 if(a.a.length===0)s=b
 else{r=A.ab(b).i("aC<1>")
-s=A.Q(new A.aC(b,new A.bDb(a),r),r.i("L.E"))}r=d.c
+s=A.R(new A.aC(b,new A.bDb(a),r),r.i("L.E"))}r=d.c
 q=r?B.R:B.bl
 p=r?1:c
 o=A.ap(a0,c,t.w).w
@@ -102057,7 +102057,7 @@ $2(b2,b3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6=this,a7
 b0=a6.c
 s=b0.as
 r=A.ab(s).i("aC<1>")
-q=A.Q(new A.aC(s,new A.bAB(a8,b0,a9,b1),r),r.i("L.E"))
+q=A.R(new A.aC(s,new A.bAB(a8,b0,a9,b1),r),r.i("L.E"))
 p=b0.y2
 s=a6.d
 r=s?B.R:B.bl
@@ -103448,7 +103448,7 @@ this.p(new A.bhP(this,a))},
 xF(a){if(this.c==null)return
 this.p(new A.bhO(this,a))},
 aBA(){var s=this.e,r=A.ab(s).i("V<1,en>")
-s=A.Q(new A.V(s,new A.bhs(),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.bhs(),r),r.i("ao.E"))
 return s},
 uj(){var s=this.f
 s.push(this.aBA())
@@ -103582,9 +103582,9 @@ m.lq("L\xedmite de cr\xe9dito excedido para "+d7.d+". Disponible: S/ "+B.j.t(b4,
 s=1
 break}}b5=A.ab(b1).i("aC<1>")
 b6=b5.i("L.E")
-b7=A.Q(new A.aC(b1,new A.bhy(),b5),b6)
+b7=A.R(new A.aC(b1,new A.bhy(),b5),b6)
 l=b7
-b8=A.Q(new A.aC(b1,new A.bhz(),b5),b6)
+b8=A.R(new A.aC(b1,new A.bhz(),b5),b6)
 k=b8
 b1=t.S
 b9=A.O(b1,t.i)
@@ -103646,11 +103646,11 @@ s=J.aK(l)!==0?17:18
 break
 case 17:b1=l
 b5=A.ab(b1).i("V<1,lm>")
-c9=A.Q(new A.V(b1,new A.bhD(),b5),b5.i("ao.E"))
+c9=A.R(new A.V(b1,new A.bhD(),b5),b5.i("ao.E"))
 a=c9
 b1=l
 b5=A.ab(b1).i("V<1,ir>")
-d0=A.Q(new A.V(b1,new A.bhE(),b5),b5.i("ao.E"))
+d0=A.R(new A.V(b1,new A.bhE(),b5),b5.i("ao.E"))
 a0=d0
 a1=A.bTV()
 b1=d7==null
@@ -103992,10 +103992,10 @@ for(l=m.length,s=0;s<m.length;m.length===l||(0,A.T)(m),++s){r=m[s].c
 q=B.b.A(r==null?"":r)
 if(q.length!==0)k.bS(0,A.bLG(q),new A.bgL(q))}if(p.as!=="TODOS"){l=o.a
 r=A.ab(l).i("aC<1>")
-m=A.Q(new A.aC(l,new A.bgM(p),r),r.i("L.E"))
+m=A.R(new A.aC(l,new A.bgM(p),r),r.i("L.E"))
 o.a=m}if(n.length!==0){l=o.a
 r=A.ab(l).i("aC<1>")
-m=A.Q(new A.aC(l,new A.bgN(n),r),r.i("L.E"))
+m=A.R(new A.aC(l,new A.bgN(n),r),r.i("L.E"))
 o.a=m}return A.e4(new A.bgO(o,p,b,a,k,c,p.gLO()))},
 wI(a,b,c){var s,r=null,q=this.as===a,p=A.b(b,r,r,r,r,r,r,r,r),o=q?B.n:B.y
 if(q)s=B.e
@@ -104697,7 +104697,7 @@ p=o?m:"Disponible: "+A.A(p.Zp(p.c.a.x))
 r.push(A.bS(m,B.aw,!o,m,!0,B.F,m,A.bV(),q,m,m,m,m,m,2,A.aX(m,new A.aJ(4,A.c(10),B.aX),m,m,m,m,m,m,!0,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,m,p,m,m,m,m,"1.5",m,m,m,m,m,m,m,m,"Cantidad (ej: 1.5)",!0,!0,!1,m,B.aaX,m,m,m,m,m,m,m,m,m,m,m,m),B.I,!0,m,!0,m,!1,m,B.ax,m,m,m,m,m,B.bQ,m,m,m,1,m,m,!1,"\u2022",m,m,m,new A.b5Y(n),m,!1,m,m,!1,m,!0,m,B.an,m,m,m,m,m,m,m,m,m,m,m,m,!0,B.W,m,B.a1,m,m,m,m))
 r.push(B.U)
 p=t.Dv
-q=A.Q(new A.V(A.a(["0.5","1","1.5","2","2.5"],t.s),new A.b5Z(n),p),p.i("ao.E"))
+q=A.R(new A.V(A.a(["0.5","1","1.5","2","2.5"],t.s),new A.b5Z(n),p),p.i("ao.E"))
 r.push(A.c9(B.aV,q,B.bk,6,6))
 q=n.r
 if(q!=null)B.i.u(r,A.a([B.V,A.b(q,m,m,m,m,A.e().$3$color$fontSize$fontWeight(B.z,12,B.q),m,m,m)],s))
@@ -104782,7 +104782,7 @@ s===$&&A.d()
 s=A.bS(o,B.aw,!1,o,!0,B.F,o,A.bV(),s,o,o,o,o,o,2,A.aX(o,new A.aJ(4,A.c(10),B.aX),o,o,o,o,o,o,!0,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,o,"Descripci\xf3n (ej: Pan)",!0,!0,!1,o,B.FE,o,o,o,o,o,o,o,o,o,o,o,o),B.I,!0,o,!0,o,!1,o,B.ax,o,o,o,o,o,o,o,o,o,1,o,o,!1,"\u2022",o,o,o,o,o,!1,o,o,!1,o,!0,o,B.an,o,o,o,o,o,o,o,o,o,o,o,o,!0,B.W,o,B.a1,o,o,o,o)
 r=p.a.d
 q=A.ab(r).i("V<1,qz>")
-r=A.Q(new A.V(r,new A.aMv(p),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.aMv(p),q),q.i("ao.E"))
 q=t.p
 r=A.a([m,B.U,s,B.U,A.c9(B.aV,r,B.bk,6,6)],q)
 m=p.f
@@ -104927,7 +104927,7 @@ s=o.e
 if(q.length===0){s===$&&A.d()
 p=s}else{s===$&&A.d()
 s=J.c7(s,new A.bri(q))
-p=A.Q(s,s.$ti.i("L.E"))}s=o.e
+p=A.R(s,s.$ti.i("L.E"))}s=o.e
 s===$&&A.d()
 if(J.dd(s))return A.ax(new A.X(B.b_,A.o(A.a([A.J(B.ex,d.k(0.5),n,n,38),B.U,A.b("No hay clientes registrados a\xfan.",n,n,n,n,A.e().$3$color$fontSize$fontWeight(c,14,B.q),n,n,n),B.a_,A.b("Registra a tu primer vecino para poder anotarle fiados.",n,n,n,n,A.e().$2$color$fontSize(d,12),B.ah,n,n),B.a7,A.b7(B.rc,n,B.aA4,new A.brj(o,a),A.az(n,n,B.m,n,n,n,n,n,n,B.e,n,n,n,n,new A.M(A.c(12),B.t),n,n,n,n,n))],t.p),B.h,n,B.c,B.C),n),n,n)
 s=J.al(p)
@@ -105103,7 +105103,7 @@ o.push(B.V)
 p=h.x
 p===$&&A.d()
 n=A.ab(p).i("V<1,hZ>")
-p=A.Q(new A.V(p,new A.brJ(h,f),n),n.i("ao.E"))
+p=A.R(new A.V(p,new A.brJ(h,f),n),n.i("ao.E"))
 o.push(A.c9(B.aV,p,B.bk,8,8))
 o.push(B.a7)
 o.push(A.b("T\xc9RMINO DE PAPAS",g,g,g,g,A.k().$4$color$fontSize$fontWeight$letterSpacing(f?B.aa:B.ac,11,B.J,0.6),g,g,g))
@@ -105111,7 +105111,7 @@ o.push(B.V)
 p=h.y
 p===$&&A.d()
 n=A.ab(p).i("V<1,hZ>")
-p=A.Q(new A.V(p,new A.brK(h,f),n),n.i("ao.E"))
+p=A.R(new A.V(p,new A.brK(h,f),n),n.i("ao.E"))
 o.push(A.c9(B.aV,p,B.bk,8,8))
 o.push(B.a7)
 o.push(A.b("INDICACI\xd3N DE COCINA (OPCIONAL)",g,g,g,g,A.k().$4$color$fontSize$fontWeight$letterSpacing(f?B.aa:B.ac,11,B.J,0.6),g,g,g))
@@ -107836,7 +107836,7 @@ n(){var s=this.d
 s===$&&A.d()
 s.n()
 this.atW()},
-M(a){var s,r,q,p=this,o=null,n=B.q1.cH(a),m=A.ax(A.bPs(new A.hc(!0,A.fQ(o,o,o,new A.aao(n,!0,o),B.Rk),o),p.gaJt()),1,1),l=A.ax(A.bPs(new A.hc(!0,A.fQ(o,o,o,new A.adw(n,!1,o),B.Rk),o),p.gaIT()),1,1),k=p.a.e,j=A.ab(k).i("V<1,dL>"),i=A.Q(new A.V(k,new A.b1v(),j),j.i("ao.E"))
+M(a){var s,r,q,p=this,o=null,n=B.q1.cH(a),m=A.ax(A.bPs(new A.hc(!0,A.fQ(o,o,o,new A.aao(n,!0,o),B.Rk),o),p.gaJt()),1,1),l=A.ax(A.bPs(new A.hc(!0,A.fQ(o,o,o,new A.adw(n,!1,o),B.Rk),o),p.gaIT()),1,1),k=p.a.e,j=A.ab(k).i("V<1,dL>"),i=A.R(new A.V(k,new A.b1v(),j),j.i("ao.E"))
 k=p.a
 j=k.c
 s=k.d
@@ -109296,7 +109296,7 @@ return n}}
 A.bLF.prototype={}
 A.MP.prototype={
 l(a){var s,r=this.a,q=A.dG(r).i("V<aQ.E,z>")
-r=A.Q(new A.V(r,new A.aC4(),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.aC4(),q),q.i("ao.E"))
 s=A.v6(r,"[","]")
 r=this.b
 r===$&&A.d()
@@ -109698,7 +109698,7 @@ r.y=null
 r.D1(s)
 $.iI.aL$.b6L(0,s.b)}r.a6v()},
 a6v(){var s=this.z,r=A.K(s).i("bQ<2>")
-s=A.Q(new A.bQ(s,r),r.i("L.E"))
+s=A.R(new A.bQ(s,r),r.i("L.E"))
 B.i.aM(s,this.gaR7())},
 ae7(){var s=this.x
 if(s!=null){s.a0(0)
@@ -109773,7 +109773,7 @@ kO(a){this.HD(a.gcc(),a.gcZ(a))},
 F8(a){this.Y(B.d6)},
 js(a){},
 ic(a){},
-Y(a){var s,r=this.f,q=A.Q(new A.bQ(r,A.K(r).i("bQ<2>")),t.SP)
+Y(a){var s,r=this.f,q=A.R(new A.bQ(r,A.K(r).i("bQ<2>")),t.SP)
 r.a1(0)
 for(r=q.length,s=0;s<q.length;q.length===r||(0,A.T)(q),++s)q[s].Y(a)},
 Qc(a,b){var s=this.f,r=s.h(0,a)
@@ -115425,7 +115425,7 @@ if(a3==null){a1.f=a4
 a3=a4}if(a4!==a3){a1.W2()
 a1.f=a4}a3=a1.a
 a3=a3.c
-if(a3!=null)r=A.Q(a3,t.l)
+if(a3!=null)r=A.R(a3,t.l)
 else r=A.a([],t.p)
 if(a1.a.e==null)a3=!a1.goE()&&a1.a.f!=null
 else a3=!0
@@ -115449,7 +115449,7 @@ q=a1.a
 m=q.id
 if(q.ch)q=r
 else{q=A.ab(r).i("V<1,b9>")
-q=A.Q(new A.V(r,new A.b5F(a1),q),q.i("ao.E"))}n=A.bQD(m,q,a3)}a3=a1.gaLo()
+q=A.R(new A.V(r,new A.b5F(a1),q),q.i("ao.E"))}n=A.bQD(m,q,a3)}a3=a1.gaLo()
 q=a1.a
 m=q.ay
 l=q.as
@@ -119997,7 +119997,7 @@ $R:3,
 $S:321}
 A.MB.prototype={
 S7(a){var s=t.Tr
-s=A.Q(new A.V(B.ahe,new A.aAh(a),s),s.i("ao.E"))
+s=A.R(new A.V(B.ahe,new A.aAh(a),s),s.i("ao.E"))
 return s},
 m(a,b){var s,r=this
 if(b==null)return!1
@@ -122055,7 +122055,7 @@ d=k.a.f
 d.toString
 k.B6(f,new A.bz(new A.ai(0,1/0,0,e),new A.KI(1,e,e,e,j,j,d,j),j),B.tK,!0,!1,!1,!1)}i.a=!1
 i.b=null
-if(k.ax!=null||k.at.length!==0){e=A.Q(k.at,t.l)
+if(k.ax!=null||k.at.length!==0){e=A.R(k.at,t.l)
 d=k.ax
 d=d==null?j:d.a
 if(d!=null)e.push(d)
@@ -122516,7 +122516,7 @@ b=l==null?a6:l.r
 if(b==null)b=20
 l=a5.a.c
 a=A.ab(l).i("V<1,n>")
-a0=A.Q(new A.V(l,new A.aG0(a5,B.Fb,n,a7),a),a.i("ao.E"))
+a0=A.R(new A.V(l,new A.aG0(a5,B.Fb,n,a7),a),a.i("ao.E"))
 l=new A.B(e.a,e.b).ab(0,4).b
 a1=Math.max(b+(d.gcg(d)+d.gcj(d)+l*2),40+l)
 switch(c.a){case 1:l=0
@@ -124680,7 +124680,7 @@ a4(){var s,r,q=this
 q.ak()
 s=q.a.c
 r=A.ab(s).i("V<1,jB<ae<ad>>>")
-s=A.Q(new A.V(s,new A.bxo(),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.bxo(),r),r.i("ao.E"))
 q.x=s
 q.y=A.d_(q.a.c.length,B.aq,!0,t.A0)},
 giO(){var s,r=null,q=this.c
@@ -125056,7 +125056,7 @@ s=r.e
 if(s!=null)s.n()
 r.a9()},
 LR(){var s=this.a.d,r=A.ab(s).i("V<1,n>")
-s=A.Q(new A.V(s,new A.bxp(),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.bxp(),r),r.i("ao.E"))
 this.f=A.c4e(s)},
 UY(){var s,r=this
 if(r.x>0||r.d.f===0)return
@@ -125156,7 +125156,7 @@ $S:0}
 A.bxr.prototype={
 $0(){var s,r,q=this.a,p=q.f
 p===$&&A.d()
-p=A.Q(p,t.l)
+p=A.R(p,t.l)
 p.$flags=1
 q=q.f=p
 p=this.b
@@ -126397,7 +126397,7 @@ m(a,b){var s=this
 if(b==null)return!1
 if(J.aE(b)!==A.a7(s))return!1
 return b instanceof A.ni&&A.BJ(b.d,s.d)&&b.a===s.a&&A.BJ(b.c,s.c)&&b.e.m(0,s.e)&&b.f===s.f&&b.r.m(0,s.r)&&b.w===s.w&&b.x.m(0,s.x)&&b.y===s.y&&b.Q.m(0,s.Q)&&b.as.m(0,s.as)&&b.at.m(0,s.at)&&b.ax.m(0,s.ax)&&b.ay.m(0,s.ay)&&b.ch.m(0,s.ch)&&b.CW.m(0,s.CW)&&b.cx.m(0,s.cx)&&b.cy.m(0,s.cy)&&b.db.m(0,s.db)&&b.dx.m(0,s.dx)&&b.dy.m(0,s.dy)&&b.fr.m(0,s.fr)&&b.fx.m(0,s.fx)&&b.fy.m(0,s.fy)&&b.go.m(0,s.go)&&b.id.m(0,s.id)&&b.k1.m(0,s.k1)&&b.k2.m(0,s.k2)&&b.k3.m(0,s.k3)&&b.k4.m(0,s.k4)&&b.ok.m(0,s.ok)&&b.p1.m(0,s.p1)&&J.m(b.p2,s.p2)&&b.p3.m(0,s.p3)&&b.p4.m(0,s.p4)&&b.R8.m(0,s.R8)&&b.RG.m(0,s.RG)&&b.rx.m(0,s.rx)&&b.ry.m(0,s.ry)&&b.to.m(0,s.to)&&b.x1.m(0,s.x1)&&b.x2.m(0,s.x2)&&b.xr.m(0,s.xr)&&b.y1.m(0,s.y1)&&b.y2.m(0,s.y2)&&b.ba.m(0,s.ba)&&b.b7.m(0,s.b7)&&b.D.m(0,s.D)&&b.a3.m(0,s.a3)&&b.a8.m(0,s.a8)&&b.ag.m(0,s.ag)&&b.ae.m(0,s.ae)&&b.aw.m(0,s.aw)&&b.ah.m(0,s.ah)&&b.aG.m(0,s.aG)&&b.b6.m(0,s.b6)&&b.aL.m(0,s.aL)&&b.aT.m(0,s.aT)&&b.by.m(0,s.by)&&b.cr.m(0,s.cr)&&b.cv.m(0,s.cv)&&b.c2.m(0,s.c2)&&b.L.m(0,s.L)&&b.H.m(0,s.H)&&b.aO.m(0,s.aO)&&b.aI.m(0,s.aI)&&b.dU.m(0,s.dU)&&b.cP.m(0,s.cP)&&b.aC.m(0,s.aC)&&b.cA.m(0,s.cA)&&b.eb.m(0,s.eb)&&b.en.m(0,s.en)&&b.du.m(0,s.du)&&b.fD.m(0,s.fD)&&b.fh.m(0,s.fh)&&b.O.m(0,s.O)&&b.af.m(0,s.af)&&b.B.m(0,s.B)&&b.c6.m(0,s.c6)&&b.ca.m(0,s.ca)&&b.bR.m(0,s.bR)},
-gN(a){var s=this,r=s.d,q=A.K(r),p=A.Q(new A.bO(r,q.i("bO<1>")),t.X)
+gN(a){var s=this,r=s.d,q=A.K(r),p=A.R(new A.bO(r,q.i("bO<1>")),t.X)
 B.i.u(p,new A.bQ(r,q.i("bQ<2>")))
 p.push(s.a)
 p.push(s.b)
@@ -127087,7 +127087,7 @@ if(!p){s=this.a
 r=c?B.i.gam(s):B.i.ga_(s)
 q=r.lw(0,b,c)
 if(q==null)q=b.lw(0,r,!c)
-if(q!=null){p=A.Q(s,t.RY)
+if(q!=null){p=A.R(s,t.RY)
 p[c?p.length-1:0]=q
 return new A.no(p)}}s=A.a([],t.N_)
 if(c)B.i.u(s,this.a)
@@ -127097,7 +127097,7 @@ if(!c)B.i.u(s,this.a)
 return new A.no(s)},
 I(a,b){return this.lw(0,b,!1)},
 aR(a,b){var s=this.a,r=A.ab(s).i("V<1,dU>")
-s=A.Q(new A.V(s,new A.aW4(b),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.aW4(b),r),r.i("ao.E"))
 return new A.no(s)},
 dw(a,b){return A.bUb(a,this,b)},
 dz(a,b){return A.bUb(this,a,b)},
@@ -127714,7 +127714,7 @@ No(a,b,c){var s=this
 return A.bJU(s.d.Y(c).QD(b),s.e.Y(c).QD(b),s.a,s.xv(),s.f,s.acL(b,c))},
 ahS(a,b){return this.No(0,b,null)},
 aR(a,b){var s=this,r=s.a,q=A.ab(r).i("V<1,C>")
-r=A.Q(new A.V(r,new A.auI(b),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.auI(b),q),q.i("ao.E"))
 return new A.dK(s.d,s.e,s.f,r,s.b,s.c)},
 Zs(a){var s=this
 return new A.dK(s.d,s.e,s.f,A.d_(s.a.length,a,!1,t.G),s.b,s.c)},
@@ -127748,7 +127748,7 @@ r=b.ge5()
 A.bWd(n,m)
 return new A.aq1(p,q.e*o,n,m,q.f,null,s,q.w*r)},
 aR(a,b){var s=this,r=s.a,q=A.ab(r).i("V<1,C>")
-r=A.Q(new A.V(r,new A.aCE(b),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.aCE(b),q),q.i("ao.E"))
 return new A.vF(s.d,s.e,s.f,s.r,s.w,r,s.b,s.c)},
 Zs(a){var s=this
 return new A.vF(s.d,s.e,s.f,s.r,s.w,A.d_(s.a.length,a,!1,t.G),s.b,s.c)},
@@ -128248,7 +128248,7 @@ l.c=a
 B.i.a1(l.b)
 p=l.a
 if(p.length===0)return
-o=A.Q(p,t.dW)
+o=A.R(p,t.dW)
 for(p=o.length,n=0;n<o.length;o.length===p||(0,A.T)(o),++n){s=o[n]
 try{s.b4O(a.pe(0),!1)}catch(m){r=A.am(m)
 q=A.bp(m)
@@ -128256,7 +128256,7 @@ l.amf(A.bG("by an image listener"),r,q)}}},
 vW(a,b,c,d,e){var s,r,q,p,o,n,m,l,k,j,i=this,h="image resource service"
 i.d=new A.bY(b,e,h,a,c,d)
 o=i.a
-o=A.Q(new A.ek(new A.V(o,new A.ats(),A.ab(o).i("V<1,~(W,dw?)?>")),t.kE),t.CF)
+o=A.R(new A.ek(new A.V(o,new A.ats(),A.ab(o).i("V<1,~(W,dw?)?>")),t.kE),t.CF)
 n=i.b
 B.i.u(o,n)
 B.i.a1(n)
@@ -128277,7 +128277,7 @@ b73(a){var s,r,q,p
 if(this.x)A.aM(A.aN(u.V))
 s=this.a
 if(s.length!==0){r=t.r7
-q=A.Q(new A.ek(new A.V(s,new A.att(),A.ab(s).i("V<1,~(Di)?>")),r),r.i("L.E"))
+q=A.R(new A.ek(new A.V(s,new A.att(),A.ab(s).i("V<1,~(Di)?>")),r),r.i("L.E"))
 for(s=q.length,p=0;p<q.length;q.length===s||(0,A.T)(q),++p)q[p].$1(a)}}}
 A.ats.prototype={
 $1(a){return a.c},
@@ -128667,9 +128667,9 @@ if(r!=null){q=p.r
 q.toString
 q.sAK(r.No(0,a,b))}r=s.d
 if(r!=null){if(p.w==null){p.w=r.length
-q=A.Q(new A.V(r,new A.brV(),A.ab(r).i("V<1,vr>")),t.Q2)
-p.z=q}if(s.e.ghN()){r=A.Q(new A.V(r,new A.brW(a),A.ab(r).i("V<1,a3>")),t.YT)
-p.x=r}else{r=A.Q(new A.V(r,new A.brX(p,a,b),A.ab(r).i("V<1,a1R>")),t.ke)
+q=A.R(new A.V(r,new A.brV(),A.ab(r).i("V<1,vr>")),t.Q2)
+p.z=q}if(s.e.ghN()){r=A.R(new A.V(r,new A.brW(a),A.ab(r).i("V<1,a3>")),t.YT)
+p.x=r}else{r=A.R(new A.V(r,new A.brX(p,a,b),A.ab(r).i("V<1,a1R>")),t.ke)
 p.y=r}}r=s.e
 if(!r.ghN())q=p.r!=null||p.w!=null
 else q=!1
@@ -129071,7 +129071,7 @@ if(!isFinite(o.a)||!isFinite(o.b))s=B.ahR
 else if(o.m(0,B.T))s=p.gacc()
 else{r=p.gacc()
 q=A.ab(r).i("V<1,vf>")
-r=A.Q(new A.V(r,new A.bxW(o),q),q.i("ao.E"))
+r=A.R(new A.V(r,new A.bxW(o),q),q.i("ao.E"))
 r.$flags=1
 s=r}p.w=o
 return p.r=s}}
@@ -129147,7 +129147,7 @@ r=p.e
 if(r==null)r=p.e=p.a.c.GQ()
 if(s.m(0,B.T))return r
 q=A.ab(r).i("V<1,i9>")
-q=A.Q(new A.V(r,new A.aKp(s),q),q.i("ao.E"))
+q=A.R(new A.V(r,new A.aKp(s),q),q.i("ao.E"))
 q.$flags=1
 return q},
 kA(a){if(a==null||a.length===0||A.ee(a,this.ch))return
@@ -129304,7 +129304,7 @@ if(!isFinite(p.a)||!isFinite(p.b))return A.a([],t.Lx)
 s=q.a.c.GR(a.a,a.b,b,c)
 if(p.m(0,B.T))r=s
 else{r=A.ab(s).i("V<1,i9>")
-r=A.Q(new A.V(s,new A.aKo(p),r),r.i("ao.E"))
+r=A.R(new A.V(s,new A.aKo(p),r),r.i("ao.E"))
 r.$flags=1
 r=r}return r},
 ti(a){return this.tj(a,B.p9,B.iz)},
@@ -129449,7 +129449,7 @@ A.a4.prototype={
 gi4(){var s,r=this.e
 if(!(this.f==null))if(r==null)r=null
 else{s=A.ab(r).i("V<1,z>")
-r=A.Q(new A.V(r,new A.aKs(this),s),s.i("ao.E"))}return r},
+r=A.R(new A.V(r,new A.aKs(this),s),s.i("ao.E"))}return r},
 guz(a){var s,r=this.f
 if(r!=null){s=this.d
 return s==null?null:B.b.bV(s,("packages/"+r+"/").length)}return this.d},
@@ -130609,7 +130609,7 @@ q.mi()
 s=q.aw
 s=q.H.tj(a,s.y,s.z)
 r=A.ab(s).i("V<1,i9>")
-s=A.Q(new A.V(s,new A.aDp(q),r),r.i("ao.E"))
+s=A.R(new A.V(s,new A.aDp(q),r),r.i("ao.E"))
 return s},
 eI(a){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=this
 e.jf(a)
@@ -131854,7 +131854,7 @@ s=this.r
 if(s!=null)s.Dp(a)},
 C8(a){var s,r,q=this.a
 if(q.a===0)return
-q=A.Q(new A.bQ(q,A.K(q).i("bQ<2>")),t.M)
+q=A.R(new A.bQ(q,A.K(q).i("bQ<2>")),t.M)
 s=q.length
 r=0
 for(;r<q.length;q.length===s||(0,A.T)(q),++r)q[r].$0()},
@@ -132684,7 +132684,7 @@ aj0(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5=this,a6=null
 if(a5.at==null)return
 try{d=a5.ch
 c=A.K(d).i("aC<d8.E>")
-b=A.Q(new A.aC(d,new A.aBm(a5),c),c.i("L.E"))
+b=A.R(new A.aC(d,new A.aBm(a5),c),c.i("L.E"))
 B.i.dJ(b,new A.aBn())
 s=b
 d.a1(0)
@@ -132710,7 +132710,7 @@ l.gdi().Yh(n)
 if(l.gdi().CW!=null){a0=l.gdi().CW
 a0.toString
 J.cO(m,a0)}}d=m
-d=A.Q(d,A.K(d).i("d8.E"))
+d=A.R(d,A.K(d).i("d8.E"))
 B.i.dJ(d,new A.aBo())
 c=d.length
 a=0
@@ -137235,7 +137235,7 @@ q.toString
 r.a7j(q);--s.b}s=r.y2
 q=A.K(s).i("bQ<2>")
 p=q.i("aC<L.E>")
-s=A.Q(new A.aC(new A.bQ(s,q),new A.aE6(),p),p.i("L.E"))
+s=A.R(new A.aC(new A.bQ(s,q),new A.aE6(),p),p.i("L.E"))
 B.i.aM(s,r.y1.gb6Q())},
 $S:342}
 A.aE6.prototype={
@@ -138552,7 +138552,7 @@ B.i.R(s,a)
 if(s.length===0){s=$.bX()
 s.fy=null
 s.go=$.b_}},
-aEA(a){var s,r,q,p,o,n,m,l,k,j=this.k4$,i=A.Q(j,t.ph)
+aEA(a){var s,r,q,p,o,n,m,l,k,j=this.k4$,i=A.R(j,t.ph)
 for(o=i.length,n=0;n<i.length;i.length===o||(0,A.T)(i),++n){s=i[n]
 try{if(B.i.j(j,s))s.$1(a)}catch(m){r=A.am(m)
 q=A.bp(m)
@@ -138672,7 +138672,7 @@ $.bX()}},
 ajk(){var s,r,q,p,o,n,m,l,k,j=this
 try{j.x2$=B.lX
 p=t.zv
-o=A.Q(j.rx$,p)
+o=A.R(j.rx$,p)
 n=o.length
 m=0
 for(;m<o.length;o.length===n||(0,A.T)(o),++m){s=o[m]
@@ -138680,7 +138680,7 @@ l=j.D$
 l.toString
 j.aak(s,l)}j.x2$=B.yL
 o=j.ry$
-k=A.Q(o,p)
+k=A.R(o,p)
 r=k
 B.i.a1(o)
 try{for(p=r,o=p.length,m=0;m<p.length;p.length===o||(0,A.T)(p),++m){q=p[m]
@@ -138865,7 +138865,7 @@ a7(a,b){var s,r,q,p,o,n,m,l=this.a,k=l.length
 if(k===0)return b
 s=b.a
 if(s.length===0)return this
-r=A.Q(this.b,t.Vc)
+r=A.R(this.b,t.Vc)
 q=b.b
 p=q.length
 if(p!==0)for(o=0;o<q.length;q.length===p||(0,A.T)(q),++o){n=q[o]
@@ -139114,7 +139114,7 @@ a3=b7.cx
 a4=b7.cy
 a5=b7.db
 a6=b7.dx
-a7=A.Q(q,q.$ti.i("d8.E"))
+a7=A.R(q,q.$ti.i("d8.E"))
 B.i.jU(a7)
 a8=b7.dy
 a9=b7.fr
@@ -139132,7 +139132,7 @@ adt(){var s=this.as
 if(s==null)return B.nS
 return s},
 aBe(){var s=this.adt(),r=A.ab(s).i("dy<1>"),q=r.i("V<ao.E,H>")
-r=A.Q(new A.V(new A.dy(s,r),new A.aHM(),q),q.i("ao.E"))
+r=A.R(new A.V(new A.dy(s,r),new A.aHM(),q),q.i("ao.E"))
 return new Int32Array(A.ic(r))},
 awu(b1,b2){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9=this,b0=a9.a1C()
 if(!a9.gb23()||a9.Q){s=$.bYE()
@@ -139177,7 +139177,7 @@ if(a4==null)a4=$.bNb()
 a5=o==null?$.bYF():o
 a6=b0.k1
 if(a6==null)a6=null
-else a6=A.Q(a6,A.K(a6).i("d8.E"))
+else a6=A.R(a6,A.K(a6).i("d8.E"))
 a7=b0.p2
 if(a7==null)a7=""
 a8=b0.p1
@@ -139207,7 +139207,7 @@ B.i.u(q,p)
 B.i.a1(p)}p.push(new A.tK(m,l,n))}if(o!=null)B.i.jU(p)
 B.i.u(q,p)
 s=t.rB
-s=A.Q(new A.V(q,new A.aHN(),s),s.i("ao.E"))
+s=A.R(new A.V(q,new A.aHN(),s),s.i("ao.E"))
 return s},
 aou(a){if(this.ay==null)return
 B.kG.jb(0,a.Qk(this.b)).cY(new A.aHU(),new A.aHV(this,a),t.a)},
@@ -139330,8 +139330,8 @@ if(l===0){m.toString
 n.push(m)
 m=null}}B.i.jU(n)
 if(r===B.cL){s=t.o_
-n=A.Q(new A.dy(n,s),s.i("ao.E"))}s=A.ab(n).i("hp<1,eq>")
-s=A.Q(new A.hp(n,new A.brT(),s),s.i("L.E"))
+n=A.R(new A.dy(n,s),s.i("ao.E"))}s=A.ab(n).i("hp<1,eq>")
+s=A.R(new A.hp(n,new A.brT(),s),s.i("L.E"))
 return s},
 apv(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3=this.c,a4=a3.length
 if(a4<=1)return a3
@@ -139359,9 +139359,9 @@ a2=A.a(a3.slice(0),A.ab(a3))
 B.i.dJ(a2,new A.brP())
 new A.V(a2,new A.brQ(),A.ab(a2).i("V<1,H>")).aM(0,new A.brS(A.bh(s),q,a1))
 a3=t.qn
-a3=A.Q(new A.V(a1,new A.brR(r),a3),a3.i("ao.E"))
+a3=A.R(new A.V(a1,new A.brR(r),a3),a3.i("ao.E"))
 a4=A.ab(a3).i("dy<1>")
-a3=A.Q(new A.dy(a3,a4),a4.i("ao.E"))
+a3=A.R(new A.dy(a3,a4),a4.i("ao.E"))
 return a3},
 $ieg:1}
 A.brT.prototype={
@@ -139414,7 +139414,7 @@ aov(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=this,d=e.b
 if(d.a===0)return
 s=A.bh(t.S)
 r=A.a([],t.QF)
-for(q=e.f,p=e.e,o=e.d,n=A.K(d).i("aC<d8.E>"),m=n.i("L.E");d.a!==0;){l=A.Q(new A.aC(d,new A.aHX(e),n),m)
+for(q=e.f,p=e.e,o=e.d,n=A.K(d).i("aC<d8.E>"),m=n.i("L.E");d.a!==0;){l=A.R(new A.aC(d,new A.aHX(e),n),m)
 d.a1(0)
 o.a1(0)
 B.i.dJ(l,new A.aHY())
@@ -140121,11 +140121,11 @@ A.pr.prototype={}
 A.asu.prototype={
 Xw(a){var s,r=this
 if(r.d){s=r.e
-if(s==null){s=A.Q(r.c,t.px)
+if(s==null){s=A.R(r.c,t.px)
 r.e=s}s.push(a)}else r.c.push(a)},
 Q7(a){var s,r=this
 if(r.d){s=r.e
-if(s==null){s=A.Q(r.c,t.px)
+if(s==null){s=A.R(r.c,t.px)
 r.e=s}B.i.R(s,a)}else B.i.R(r.c,a)},
 HX(){var s=0,r=A.t(t.H),q=this,p,o,n,m,l,k
 var $async$HX=A.u(function(a,b){if(a===1)return A.p(b,r)
@@ -140829,7 +140829,7 @@ if(a instanceof A.vH){o=a.c
 h.d.q(0,o.gmS(),o.ga_q())}else if(a instanceof A.EH)h.d.R(0,a.c.gmS())
 h.aTS(a)
 o=h.a
-n=A.Q(o,t.iS)
+n=A.R(o,t.iS)
 m=n.length
 l=0
 for(;l<n.length;n.length===m||(0,A.T)(n),++l){s=n[l]
@@ -141026,7 +141026,7 @@ s.xz()},
 a88(a){this.f.q(0,a.e,a)
 J.cH(this.gD0(),a.e,a.a)},
 afU(a,b){var s=this.f,r=this.r,q=A.K(r).i("bQ<2>"),p=new A.bQ(s,A.K(s).i("bQ<2>")).b0Y(0,new A.hp(new A.bQ(r,q),new A.aEE(),q.i("hp<L.E,hf>")))
-if(b){s=A.Q(p,A.K(p).i("L.E"))
+if(b){s=A.R(p,A.K(p).i("L.E"))
 s.$flags=1
 p=s}J.nB(p,a)},
 afT(a){return this.afU(a,!1)},
@@ -141460,11 +141460,11 @@ m.a.b89()}s=1
 break A
 case"TextInputClient.requestElementsInRect":n=J.kN(t.j.a(a.b),t.Ci)
 m=n.$ti.i("V<aQ.E,U>")
-o=A.Q(new A.V(n,new A.aKg(),m),m.i("ao.E"))
+o=A.R(new A.V(n,new A.aKg(),m),m.i("ao.E"))
 n=p.r
 m=A.K(n).i("bO<1>")
 l=m.i("hM<L.E,a6<@>>")
-n=A.Q(new A.hM(new A.aC(new A.bO(n,m),new A.aKh(p,o),m.i("aC<L.E>")),new A.aKi(p),l),l.i("L.E"))
+n=A.R(new A.hM(new A.aC(new A.bO(n,m),new A.aKh(p,o),m.i("aC<L.E>")),new A.aKi(p),l),l.i("L.E"))
 q=n
 s=1
 break A
@@ -141647,7 +141647,7 @@ q.dv("TextInput.setCaretRect",A.ak(["width",a.c-s,"height",a.d-r,"x",s,"y",r],t.
 aoX(a){var s,r=$.es().c
 r===$&&A.d()
 s=A.ab(a).i("V<1,a6<e7>>")
-s=A.Q(new A.V(a,new A.bke(),s),s.i("ao.E"))
+s=A.R(new A.V(a,new A.bke(),s),s.i("ao.E"))
 r.dv("TextInput.setSelectionRects",s,t.H).cY(new A.bkf(),new A.bkg(),t.a)},
 b8b(a){var s=$.es().c
 s===$&&A.d()
@@ -141747,7 +141747,7 @@ if(n)return A.eu(null,t.H)
 $.eC.fh$=o
 o.b.a1(0)
 for(n=b.length,r=0;r<n;++r);n=A.ab(b).i("V<1,ay<z,@>>")
-q=A.Q(new A.V(b,new A.aJE(),n),n.i("ao.E"))
+q=A.R(new A.V(b,new A.aJE(),n),n.i("ao.E"))
 o.c=a
 o.d=b
 $.Ak=o
@@ -142511,7 +142511,7 @@ q=o.f
 q.toString
 p=A.ab(q).i("aC<1>")
 p=A.eT(new A.aC(q,new A.aNj(o),p),p.i("L.E"))
-q=A.Q(p,A.K(p).i("d8.E"))
+q=A.R(p,A.K(p).i("d8.E"))
 return s.b3j(r,q)}}
 A.aNh.prototype={
 $1(a){var s,r=this
@@ -143683,7 +143683,7 @@ Oi(){var s=0,r=A.t(t.s1),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f,e,d,c,b
 var $async$Oi=A.u(function(a,a0){if(a===1){o.push(a0)
 s=p}for(;;)switch(s){case 0:g=!1
 f=n.cu$
-e=A.Q(f,t.X5)
+e=A.R(f,t.X5)
 d=e.length
 c=0
 case 3:if(!(c<e.length)){s=5
@@ -143717,7 +143717,7 @@ case 1:return A.q(q,r)
 case 2:return A.p(o.at(-1),r)}})
 return A.r($async$Oi,r)},
 b1l(){this.b_V($.bX().f.f)},
-b_V(a){var s,r,q,p,o,n,m=A.Q(this.cu$,t.X5),l=m.length,k=0
+b_V(a){var s,r,q,p,o,n,m=A.R(this.cu$,t.X5),l=m.length,k=0
 for(;k<m.length;m.length===l||(0,A.T)(m),++k){s=m[k]
 try{s.ai5(a)}catch(p){r=A.am(p)
 q=A.bp(p)
@@ -143727,7 +143727,7 @@ if(n!=null)n.$1(new A.bY(r,q,"widgets library",o,null,!1))}}},
 UX(a){return this.aKh(a)},
 aKh(a){var s=0,r=A.t(t.H),q=this,p,o,n,m,l,k,j,i,h
 var $async$UX=A.u(function(b,c){if(b===1)return A.p(c,r)
-for(;;)switch(s){case 0:j=A.Q(q.cu$,t.X5)
+for(;;)switch(s){case 0:j=A.R(q.cu$,t.X5)
 i=j.length
 h=0
 for(;h<j.length;j.length===i||(0,A.T)(j),++h){p=j[h]
@@ -143740,7 +143740,7 @@ if(k!=null)k.$1(m)}}return A.q(null,r)}})
 return A.r($async$UX,r)},
 F9(){var s=0,r=A.t(t.y),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f,e,d
 var $async$F9=A.u(function(a,b){if(a===1){o.push(b)
-s=p}for(;;)switch(s){case 0:g=A.Q(n.cu$,t.X5)
+s=p}for(;;)switch(s){case 0:g=A.R(n.cu$,t.X5)
 f=g.length
 e=0
 case 3:if(!(e<g.length)){s=5
@@ -143777,7 +143777,7 @@ return A.r($async$F9,r)},
 aK8(a){var s,r,q,p,o,n,m,l,k,j,i=this.j5$
 B.i.a1(i)
 s=A.bS4(a)
-o=A.Q(this.cu$,t.X5)
+o=A.R(this.cu$,t.X5)
 n=o.length
 m=0
 for(;m<o.length;o.length===n||(0,A.T)(o),++m){r=o[m]
@@ -143823,7 +143823,7 @@ Oh(a){return this.b1B(a)},
 b1B(a){var s=0,r=A.t(t.y),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f,e,d,c
 var $async$Oh=A.u(function(b,a0){if(b===1){o.push(a0)
 s=p}for(;;)switch(s){case 0:g=new A.lb(A.cS(a,0,null),null)
-f=A.Q(n.cu$,t.X5)
+f=A.R(n.cu$,t.X5)
 e=f.length
 d=0
 case 3:if(!(d<f.length)){s=5
@@ -143861,7 +143861,7 @@ aJu(a){var s=0,r=A.t(t.y),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f,e,d,c
 var $async$K_=A.u(function(b,a0){if(b===1){o.push(a0)
 s=p}for(;;)switch(s){case 0:e=J.al(a)
 d=new A.lb(A.cS(A.ci(e.h(a,"location")),0,null),e.h(a,"state"))
-e=A.Q(n.cu$,t.X5)
+e=A.R(n.cu$,t.X5)
 j=e.length
 i=0
 case 3:if(!(i<e.length)){s=5
@@ -144134,7 +144134,7 @@ l.hH$=s
 l.rC$=A.cdF()},
 ZA(){var s,r,q,p,o,n,m,l,k
 this.aro()
-p=A.Q(this.cu$,t.X5)
+p=A.R(this.cu$,t.X5)
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){s=p[n]
@@ -144145,7 +144145,7 @@ k=$.fI
 if(k!=null)k.$1(new A.bY(r,q,"widgets library",l,null,!1))}}},
 ZI(){var s,r,q,p,o,n,m,l,k
 this.arq()
-p=A.Q(this.cu$,t.X5)
+p=A.R(this.cu$,t.X5)
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){s=p[n]
@@ -144156,7 +144156,7 @@ k=$.fI
 if(k!=null)k.$1(new A.bY(r,q,"widgets library",l,null,!1))}}},
 ZC(){var s,r,q,p,o,n,m,l,k
 this.arp()
-p=A.Q(this.cu$,t.X5)
+p=A.R(this.cu$,t.X5)
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){s=p[n]
@@ -144167,7 +144167,7 @@ k=$.fI
 if(k!=null)k.$1(new A.bY(r,q,"widgets library",l,null,!1))}}},
 Oa(){var s,r,q,p,o,n,m,l,k
 this.arZ()
-p=A.Q(this.cu$,t.X5)
+p=A.R(this.cu$,t.X5)
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){s=p[n]
@@ -144178,7 +144178,7 @@ k=$.fI
 if(k!=null)k.$1(new A.bY(r,q,"widgets library",l,null,!1))}}},
 Zu(a){var s,r,q,p,o,n,m,l,k
 this.arH(a)
-p=A.Q(this.cu$,t.X5)
+p=A.R(this.cu$,t.X5)
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){s=p[n]
@@ -144189,7 +144189,7 @@ k=$.fI
 if(k!=null)k.$1(new A.bY(r,q,"widgets library",l,null,!1))}}},
 ZK(a){var s,r,q,p,o,n,m,l,k
 this.as2(a)
-p=A.Q(this.cu$,t.X5)
+p=A.R(this.cu$,t.X5)
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){s=p[n]
@@ -144200,7 +144200,7 @@ k=$.fI
 if(k!=null)k.$1(new A.bY(r,q,"widgets library",l,null,!1))}}},
 F7(){var s,r,q,p,o,n,m,l,k
 this.aty()
-p=A.Q(this.cu$,t.X5)
+p=A.R(this.cu$,t.X5)
 o=p.length
 n=0
 for(;n<p.length;p.length===o||(0,A.T)(p),++n){s=p[n]
@@ -147299,7 +147299,7 @@ $iaI:1}
 A.a9E.prototype={
 a2(){var s,r,q,p,o,n,m,l,k,j=this,i=j.f
 if(i.a.a===0)return
-o=A.Q(i,t.Su)
+o=A.R(i,t.Su)
 for(i=o.length,n=0;n<o.length;o.length===i||(0,A.T)(o),++n){s=o[n]
 try{if(j.f.a.aF(0,s)){m=j.b
 if(m==null)m=A.B7()
@@ -147893,7 +147893,7 @@ $2(a,b){return B.j.bd(a.b.b,b.b.b)},
 $S:369}
 A.aD4.prototype={
 $2(a,b){var s=a.b,r=A.ab(b).i("aC<1>")
-s=A.Q(new A.aC(b,new A.aD5(new A.a3(-1/0,s.b,1/0,s.d)),r),r.i("L.E"))
+s=A.R(new A.aC(b,new A.aD5(new A.a3(-1/0,s.b,1/0,s.d)),r),r.i("L.E"))
 return s},
 $S:894}
 A.aD5.prototype={
@@ -148275,7 +148275,7 @@ cM(a){return A.c4Z(this)}}
 A.B3.prototype={
 T(){return"_ElementLifecycle."+this.b}}
 A.a9W.prototype={
-aUR(){var s,r=this.b,q=A.Q(r,A.K(r).i("d8.E"))
+aUR(){var s,r=this.b,q=A.R(r,A.K(r).i("d8.E"))
 B.i.dJ(q,A.bMu())
 s=q
 r.a1(0)
@@ -149335,7 +149335,7 @@ if(o.a.get(this).cy.a)return
 o=this.b
 s=A.K(o).i("bQ<2>")
 r=s.i("aC<L.E>")
-o=A.Q(new A.aC(new A.bQ(o,s),new A.asE(),r),r.i("L.E"))
+o=A.R(new A.aC(new A.bQ(o,s),new A.asE(),r),r.i("L.E"))
 o.$flags=1
 q=o
 for(o=q.length,p=0;p<q.length;q.length===o||(0,A.T)(q),++p)q[p].a9e(B.ba)},
@@ -150541,7 +150541,7 @@ k=Math.max(0,l.c-s)
 l=Math.max(0,l.d-r)
 j=h.db
 i=A.ab(j).i("aC<1>")
-j=A.Q(new A.aC(j,new A.axu(a),i),i.i("L.E"))
+j=A.R(new A.aC(j,new A.axu(a),i),i.i("L.E"))
 return h.aZW(j,new A.I(e,c,q,g),new A.I(f,d,k,l),new A.I(o,n,m,p))},
 m(a,b){var s=this
 if(b==null)return!1
@@ -151535,7 +151535,7 @@ SY(){if($.cR.x2$===B.kj){var s=this.d
 s===$&&A.d()
 s=$.aH.aq$.x.h(0,s)
 this.p(new A.ayV(s==null?null:s.zb(t.CZ)))}s=this.db
-s=A.Q(s,A.K(s).i("d8.E"))
+s=A.R(s,A.K(s).i("d8.E"))
 B.i.aM(s,$.aH.gaY_())},
 a8d(a){var s,r,q
 for(s=this.e.a,r=A.ab(s),s=new J.fh(s,s.length,r.i("fh<1>")),r=r.c;s.F();){q=s.d
@@ -151575,7 +151575,7 @@ A.ayY.prototype={
 $0(){return A.a([],t.uD)},
 $S:133}
 A.ayZ.prototype={
-$0(){var s=A.Q(this.a,t.Ez)
+$0(){var s=A.R(this.a,t.Ez)
 return s},
 $S:133}
 A.az_.prototype={
@@ -152126,7 +152126,7 @@ o=o.b
 q=!o}else if(o.c)m.push(new A.tC(o,n,!1,o.r))}s=m.length
 r=n.a.d
 o=t.MV
-o=A.Q(new A.dy(m,o),o.i("ao.E"))
+o=A.R(new A.dy(m,o),o.i("ao.E"))
 o.$flags=1
 return new A.V0(s-p,r,!1,o,null)}}
 A.aAd.prototype={
@@ -153718,7 +153718,7 @@ this.Wk(this.a.f)},
 aIE(a){var s,r,q,p
 this.y.I(0,a.gmH(a))
 s=A.ab($.n7).i("aC<1>")
-r=A.Q(new A.aC($.n7,new A.aCZ(),s),s.i("L.E"))
+r=A.R(new A.aC($.n7,new A.aCZ(),s),s.i("L.E"))
 for(s=r.length,q=0;p=r.length,q<p;r.length===s||(0,A.T)(r),++q)r[q].Wj()
 this.ad1(p!==0?B.bd:this.a.e)},
 aIF(a){var s=this.y
@@ -154184,7 +154184,7 @@ gT6(a){var s=this.b
 return s===$?this.b=t.uF.a(A.bh(t.Ox)):s},
 a_3(a){var s,r,q,p=this.gT6(0)
 if(p.a!==0){s={}
-r=A.Q(p,A.K(p).i("d8.E"))
+r=A.R(p,A.K(p).i("d8.E"))
 q=r.length-1
 s.a=q
 return r[q].b4c(a).b8(new A.akk(s,this,r,a),t.y)}return this.a3y(a)}}
@@ -154560,7 +154560,7 @@ r.nG()},
 mc(){var s=0,r=A.t(t.oj),q,p=this,o,n,m
 var $async$mc=A.u(function(a,b){if(a===1)return A.p(b,r)
 for(;;)switch(s){case 0:p.rx.gZ()
-o=A.Q(p.R8,t.Ev)
+o=A.R(p.R8,t.Ev)
 n=o.length
 m=0
 case 3:if(!(m<o.length)){s=5
@@ -154943,7 +154943,7 @@ s=2
 return A.j(A.fx(n,t.H),$async$iV)
 case 2:return A.q(null,r)}})
 return A.r($async$iV,r)},
-fi(a){var s=A.Q(this.f,t.gv),r=s.length,q=0
+fi(a){var s=A.R(this.f,t.gv),r=s.length,q=0
 for(;q<s.length;s.length===r||(0,A.T)(s),++q)s[q].fi(a)},
 aH(a){this.f.push(a)
 a.X(0,this.gee())},
@@ -155164,7 +155164,7 @@ q.aeP(A.K(r).i("mT.E").a(r))
 return}}},
 ab8(a){var s,r,q,p,o,n,m,l,k=this.d
 if(k.b===0)return
-p=A.Q(k,t.Sx)
+p=A.R(k,t.Sx)
 for(k=p.length,o=0;o<p.length;p.length===k||(0,A.T)(p),++o){s=p[o]
 try{if(s.lL$!=null)J.c_P(s,a)}catch(n){r=A.am(n)
 q=A.bp(n)
@@ -158359,7 +158359,7 @@ s=new A.ayM(this)
 r=$.cR
 if(r.x2$===B.yL)A.hC(s)
 else r.ry$.push(s)}},
-aF5(){var s,r,q,p,o,n,m,l,k=this,j=k.Q,i=A.Q(j,A.K(j).i("d8.E"))
+aF5(){var s,r,q,p,o,n,m,l,k=this,j=k.Q,i=A.R(j,A.K(j).i("d8.E"))
 B.i.dJ(i,k.gE8())
 s=k.b
 k.b=A.a([],t.D1)
@@ -158425,7 +158425,7 @@ g=c.gajF()?new A.a3(0,0,0+c.gN1().a,0+c.gN1().b):b
 for(f=c.d;f<=c.c;++f){a=c.b[f]
 e=a.gv(a).d
 a=new A.V(e,new A.ayN(c,f,g),A.ab(e).i("V<1,a3>")).tH(0,new A.ayO())
-d=A.Q(a,a.$ti.i("L.E"))
+d=A.R(a,a.$ti.i("L.E"))
 B.i.u(h,d)}return new A.vW(m,i,!s.m(0,l)?B.oo:s.c,h,!0)},
 a43(a,b){var s,r=b>a
 for(;;){if(a!==b){s=this.b[a]
@@ -158797,7 +158797,7 @@ q.a=p
 n.d.aM(0,q.gMp(q))}s=r?null:s.at
 r=n.a.e
 if(!J.m(s,r==null?null:r.at)){s=n.d
-s=A.Q(s,A.K(s).i("d8.E"))
+s=A.R(s,A.K(s).i("d8.E"))
 s.$flags=1
 s=s
 r=s.length
@@ -158903,7 +158903,7 @@ gaac(){var s=this.c
 return s==null?this.c=A.c7G(this.b):s},
 aET(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g=a.b,f=this.gaac().h(0,g)
 if(f==null)f=A.a([],t.Na)
-f=A.Q(f,t.JX)
+f=A.R(f,t.JX)
 s=this.gaac().h(0,null)
 B.i.u(f,s==null?A.a([],t.Na):s)
 s=f.length
@@ -159301,7 +159301,7 @@ q=t.M0.a(i)
 p=new A.aII(a1,a,s,q,r)
 i=a.p2
 h=i.$ti.i("tH<1,kI<1,2>>")
-h=A.Q(new A.tH(i,h),h.i("L.E"))
+h=A.R(new A.tH(i,h),h.i("L.E"))
 g=h.length
 f=t.MR
 e=a.p1
@@ -159381,7 +159381,7 @@ lX(a,b,c){this.gai().FK(t.x.a(a),this.p3)},
 mV(a,b){this.gai().R(0,t.x.a(a))},
 cd(a){var s=this.p2,r=s.$ti.i("Bv<1,2>")
 r=A.oZ(new A.Bv(s,r),r.i("L.E"),t.lU)
-s=A.Q(r,A.K(r).i("L.E"))
+s=A.R(r,A.K(r).i("L.E"))
 B.i.aM(s,a)}}
 A.aII.prototype={
 $1(a){var s,r,q,p,o=this,n=o.b
@@ -159736,7 +159736,7 @@ if(o.a.d.length!==0){s=A.dD(a,B.oQ,t.Uh)
 s.toString
 r=o.a.d
 q=A.ab(r).i("V<1,j9>")
-p=A.Q(new A.V(r,new A.bxh(s),q),q.i("ao.E"))
+p=A.R(new A.V(r,new A.bxh(s),q),q.i("ao.E"))
 s=o.d
 s===$&&A.d()
 s.apj(o.a.c,p)}return B.b3}}
@@ -159825,7 +159825,7 @@ n=A.bh(n)
 for(o=m.a,o=o.gaB(o),s=this.c1,r=m.$ti.y[1];o.F();){q=s.h(0,r.a(o.gU(o)).eA)
 q.toString
 n.u(0,q)}o=A.K(p).i("aC<d8.E>")
-p=A.Q(new A.aC(p,new A.aEd(n),o),o.i("L.E"))
+p=A.R(new A.aC(p,new A.aEd(n),o),o.i("L.E"))
 return new A.acA(n,p)},
 mM(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g=t.pY.b(a)
 if(!g&&!t.oN.b(a))return
@@ -162653,9 +162653,9 @@ p=j+i+" "+p+"\n"
 d.a+=p}else i=b
 this.a7e(n.b,i,k,d)}},
 aFG(a,b,c){var s=new A.V(a,new A.aER(),A.ab(a).i("V<1,kE>")),r=t.vb
-if(b===c-1){r=A.Q(s,r)
+if(b===c-1){r=A.R(s,r)
 r.push(B.aG_)
-return r}else{r=A.Q(s,r)
+return r}else{r=A.R(s,r)
 r.push(B.aFZ)
 return r}},
 aAe(a,b){var s,r
@@ -162914,7 +162914,7 @@ $2(a,b){return A.aM(A.h6(null))},
 $S:1030}
 A.dQ.prototype={
 t2(a){var s=this,r=a.d
-if(r.e!=null){r=A.Q(s.a,t._W)
+if(r.e!=null){r=A.R(s.a,t._W)
 r.push(a)
 return s.yG(r)}return s.yG(A.bSF(s.a,r.a,a))},
 R(a,b){var s,r,q,p,o,n,m=this,l=m.a,k=A.bSG(l,b)
@@ -162974,7 +162974,7 @@ A.adD.prototype={
 bN(a){var s,r,q=A.a([],t.qz)
 A.a3w(a.a,new A.bqL(q))
 s=t.vD
-r=A.Q(new A.V(q,new A.bqM(this),s),s.i("ao.E"))
+r=A.R(new A.V(q,new A.bqM(this),s),s.i("ao.E"))
 return this.aUq(a.c.l(0),a.d,r)},
 aeB(a,b,c,d){var s,r,q,p=null
 try{s=B.af.gva()
@@ -163268,7 +163268,7 @@ p=$.ac()
 o.d!==$&&A.b8()
 o.d=new A.L0(k,!1,new A.lb(r,new A.pQ(e,n,n,B.rF)),q,p)
 r=A.a([],t.tc)
-r=A.Q(r,t.Cm)
+r=A.R(r,t.Cm)
 q=new A.L1(!1,s,$.bNa(),p)
 q.a=new A.aEN(new A.asj(o),c,b,s,m,!0,r,q.gaJj())
 o.c!==$&&A.b8()
@@ -164464,7 +164464,7 @@ t.nc.a(o)
 n=A.js(s?l:J.N(p,"width"))
 m=A.js(s?l:J.N(p,"height"))
 o=q.$ti.i("V<aQ.E,qF>")
-s=A.Q(new A.V(q,A.cdb(),o),o.i("ao.E"))
+s=A.R(new A.V(q,A.cdb(),o),o.i("ao.E"))
 return new A.jx(s,n==null||m==null?B.aF:new A.Y(n,m))}throw A.x(A.m1(B.ob,A.m0(l,l,B.ob.giD(0))))},
 aPJ(a,b){var s,r=null,q=!1
 if(a instanceof A.pJ){s=a.b
@@ -165064,7 +165064,7 @@ for(r=a.length,q=0;q<a.length;a.length===r||(0,A.T)(a),++q){p=A.c0m(a[q])
 if(p!=null)s.push(p)}if(s.length===0)return new v.G.BarcodeDetector()
 r=v.G.BarcodeDetector
 o=t.ar
-s=A.Q(new A.V(s,new A.akt(),o),o.i("ao.E"))
+s=A.R(new A.V(s,new A.akt(),o),o.i("ao.E"))
 return new r({formats:s})},
 aRw(a){var s,r,q,p=null,o=a.cornerPoints
 o=t.Lc.b(o)?o:new A.dp(o,A.ab(o).i("dp<1,aD>"))
@@ -165687,7 +165687,7 @@ n=l.l(0)}else if(q.kv(m)>0){o=!q.rL(m)
 n=m}else{if(!(m.length!==0&&q.Yp(m[0])))if(p)n+=q.gwl()
 n+=m}p=q.FN(m)}return n.charCodeAt(0)==0?n:n},
 qd(a,b){var s=A.a1Q(b,this.a),r=s.d,q=A.ab(r).i("aC<1>")
-r=A.Q(new A.aC(r,new A.amN(),q),q.i("L.E"))
+r=A.R(new A.aC(r,new A.amN(),q),q.i("L.E"))
 s.d=r
 q=s.b
 if(q!=null)B.i.hL(r,0,q)
@@ -177374,7 +177374,7 @@ return q})
 r($,"c3H","bN2",()=>new A.as9())
 s($,"cfE","fc",()=>A.bP6())
 s($,"cfS","WX",()=>{var q="Coca Cola",p="Gaseosas y Bebidas",o="packshots/coca_cola_500ml.png",n="Inca Kola",m="packshots/inka_kola_500ml.png",l="Backus",k="packshots/guarana_450ml.png",j="packshots/sporade.png",i="packshots/cifrut.png",h="San Luis",g="packshots/agua_san_luis.png",f="Red Bull",e="packshots/guarana.png",d="Pepsi",c="packshots/seven_up.png",b="Concordia",a="packshots/concordia_pina.png",a0="Kola Real",a1="Monster Energy",a2="Volt",a3="Frugos",a4="Pulp",a5="packshots/pulp_durazno.png",a6="Tampico",a7="Gatorade",a8="Cristal",a9="Bebidas Alcoh\xf3licas",b0="packshots/cerveza_cristal.png",b1="Pilsen Callao",b2="packshots/cerveza_pilsen.png",b3="Cusque\xf1a",b4="Ron Cartavio Black Botella 1 Litro",b5="Cartavio",b6="Santiago Queirolo",b7="Tabernero",b8="Four Loko",b9="Mike's",c0="Snacks y Piqueos",c1="Gloria",c2="L\xe1cteos y Derivados",c3="Nestl\xe9",c4="San Fernando",c5="Embutidos y Fiambrer\xeda",c6="Braedt",c7="Laive",c8="Coste\xf1o",c9="Abarrotes y Despensa",d0="Primor",d1="Molitalia",d2="AlaCena",d3="Don Vittorio",d4="Cuisine & Co.",d5="Bimbo",d6="Panader\xeda y Desayuno",d7="Golosinas y Chocolates",d8="D'Onofrio",d9="Victoria",e0="Field",e1="Ambrosoli",e2="Helados y Congelados",e3="Bol\xedvar",e4="Limpieza y Cuidado del Hogar",e5="Sapolio",e6="Colgate",e7="Cuidado Personal y Dental",e8="Elite",e9="Cigarrillos y Tabaco",f0="Costa",f1="Ajinomoto",f2="Ricocan",f3="Mascotas y Alimento",f4="Mimaskot",f5="Pedigree",f6="Ricocat",f7="Pringles",f8="Do\xf1a Gusta",f9="Sibarita",g0="Free Tea",g1="Duracell",g2="Otto Kunz",g3="Royal",g4="La Brasa",g5="Brasas y Pollos",g6="Chifa Express",g7="Arroces y Salteados",g8="Burger & Broaster",g9=t.s
-return A.a([A.S(p,A.a(["7750106000025"],g9),"coca_cola_500ml",o,A.a(["500ml","coca","cola","gaseosa","original","sabor"],g9),q,"Coca Cola Sabor Original 500ml"),A.S(p,A.a(["7751234567890","7750106002024","7750182001250"],g9),"coca_cola_3l","packshots/coca_cola_3l.png",A.a(["3l","3lt","3litros","coca","cola","gaseosa","original","familiar"],g9),q,"Coca Cola Sabor Original 3 Litros"),A.S(p,A.a(["7750106001010","7750106000018"],g9),"inka_kola_500ml",m,A.a(["500ml","dorada","gaseosa","inca","kola","original"],g9),n,"Inca Kola Sabor Original 500ml"),A.S(p,A.a(["7750106000013","7750182001243"],g9),"inka_kola_3l","packshots/inka_kola_3l.png",A.a(["3l","3lt","3litros","dorada","gaseosa","inca","kola","original","familiar"],g9),n,"Inca Kola Sabor Original 3 Litros"),A.S(p,A.a(["7750182220378","7750106004011"],g9),"fanta_500ml","packshots/fanta_500ml.png",A.a(["500ml","fanta","gaseosa","naranja"],g9),"Fanta","Gaseosa Fanta Naranja 500ml"),A.S(p,A.a(["7750182495301","7750106004028"],g9),"fanta_3l","packshots/fanta_3l.png",A.a(["3l","3lt","3litros","fanta","gaseosa","naranja","familiar"],g9),"Fanta","Gaseosa Fanta Naranja 3 Litros"),A.S(p,A.a(["7750182000321","7750106005018"],g9),"sprite_500ml","packshots/sprite_500ml.png",A.a(["500ml","gaseosa","lima","limon","sprite"],g9),"Sprite","Gaseosa Sprite Lima Lim\xf3n 500ml"),A.S(p,A.a(["7750182000222","7750106005025"],g9),"sprite_3l","packshots/sprite_3l.png",A.a(["3l","3lt","3litros","gaseosa","lima","limon","sprite","familiar"],g9),"Sprite","Gaseosa Sprite Lima Lim\xf3n 3 Litros"),A.S(p,A.a(["7753749003186","7750106007012"],g9),"guarana",k,A.a(["450ml","backus","gaseosa","guarana"],g9),l,"Gaseosa Guaran\xe1 Backus 450ml"),A.S(p,A.a(["7750670010238"],g9),"sporade",j,A.a(["625ml","bebida","rehidratante","sporade","tropical"],g9),"Sporade","Bebida Rehidratante Sporade Tropical 625ml"),A.S(p,A.a(["7750670010412"],g9),"cifrut",i,A.a(["3l","3litros","citrus","punch","cifrut","frutas","bebida"],g9),"Cifrut","Bebida de Frutas Cifrut Citrus Punch 3 Litros"),A.S(p,A.a(["77530967","775117011953","775386598917","775544203715","775620527268"],g9),"agua_san_mateo","packshots/agua_san_mateo_600ml.png",A.a(["600ml","agua","gas","manantial","mateo","mineral","san","sin"],g9),"San Mateo","Agua Mineral San Mateo Sin Gas 600ml"),A.S(p,A.a(["7750106003014","7750106003021"],g9),"agua_san_luis",g,A.a(["7l","7litros","agua","bidon","cano","gas","luis","mesa","san","sin"],g9),h,"Agua San Luis Sin Gas Bid\xf3n con Ca\xf1o 7 Litros"),A.S(p,A.a(["90162602"],g9),"red_bull","packshots/red_bull.png",A.a(["355ml","bull","energizante","lata","red"],g9),f,"Bebida Energizante Red Bull Lata 355ml"),A.S(p,A.a(["7750106001027"],g9),"inka_kola_1_5l","packshots/inka_kola.png",A.a(["1.5l","1.5lt","inka","kola","original","gaseosa"],g9),n,"Inca Kola Sabor Original 1.5 Litros"),A.S(p,A.a(["7750106001034"],g9),"inka_kola_zero_500ml",m,A.a(["500ml","zero","sin azucar","inka","kola","gaseosa"],g9),n,"Inca Kola Sin Az\xfacar Zero 500ml"),A.S(p,A.a(["7750106002017"],g9),"coca_cola_1_5l","packshots/coca_cola.png",A.a(["1.5l","1.5lt","coca","cola","original","gaseosa"],g9),q,"Coca Cola Sabor Original 1.5 Litros"),A.S(p,A.a(["7750106000032"],g9),"coca_cola_zero_500ml",o,A.a(["500ml","zero","sin azucar","coca","cola","gaseosa"],g9),q,"Coca Cola Sin Az\xfacar Zero 500ml"),A.S(p,A.a(["7753749003193"],g9),"guarana_3l",e,A.a(["3l","3lt","guarana","backus","familiar","gaseosa"],g9),l,"Gaseosa Guaran\xe1 Backus 3 Litros"),A.S(p,A.a(["7750670010245"],g9),"sporade_maracuya",j,A.a(["625ml","sporade","maracuya","rehidratante","bebida"],g9),"Sporade","Bebida Rehidratante Sporade Maracuy\xe1 625ml"),A.S(p,A.a(["7750670010429"],g9),"cifrut_500ml",i,A.a(["500ml","cifrut","citrus","punch","frutas","bebida"],g9),"Cifrut","Bebida de Frutas Cifrut Citrus Punch 500ml"),A.S(p,A.a(["7750106003014"],g9),"agua_san_luis_625ml",g,A.a(["625ml","agua","san","luis","sin","gas","mesa"],g9),h,"Agua San Luis 625ml Sin Gas"),A.S(p,A.a(["7750182000406"],g9),"pepsi_500ml","packshots/pepsi_500ml.png",A.a(["500ml","pepsi","gaseosa","original","sabor","negra"],g9),d,"Gaseosa Pepsi Sabor Original 500ml"),A.S(p,A.a(["7750182000413"],g9),"pepsi_1_5l","packshots/pepsi.png",A.a(["1.5l","1.5lt","pepsi","gaseosa","original","mediana"],g9),d,"Gaseosa Pepsi Sabor Original 1.5 Litros"),A.S(p,A.a(["7750182000420"],g9),"pepsi_3l","packshots/pepsi_3l.png",A.a(["3l","3lt","3litros","pepsi","gaseosa","original","familiar"],g9),d,"Gaseosa Pepsi Sabor Original 3 Litros"),A.S(p,A.a(["7750182000437"],g9),"seven_up_500ml",c,A.a(["500ml","7up","seven","up","lima","limon","gaseosa"],g9),"7Up","Gaseosa 7Up Lima Lim\xf3n 500ml"),A.S(p,A.a(["7750182000444"],g9),"seven_up_3l",c,A.a(["3l","3lt","3litros","7up","seven","up","lima","limon","familiar"],g9),"7Up","Gaseosa 7Up Lima Lim\xf3n 3 Litros"),A.S(p,A.a(["7750182000451"],g9),"concordia_pina_500ml",a,A.a(["500ml","concordia","pina","amarilla","gaseosa"],g9),b,"Gaseosa Concordia Pi\xf1a 500ml"),A.S(p,A.a(["7750182000468"],g9),"concordia_pina_3l",a,A.a(["3l","3lt","3litros","concordia","pina","amarilla","familiar"],g9),b,"Gaseosa Concordia Pi\xf1a 3 Litros"),A.S(p,A.a(["7750670010115"],g9),"kr_cola_3l","packshots/kr_cola.png",A.a(["3l","3lt","kr","kola","real","negra","cola","familiar"],g9),a0,"Gaseosa Kola Real KR Cola Negra 3 Litros"),A.S(p,A.a(["7750670010122"],g9),"kr_pina_3l","packshots/kr_pina.png",A.a(["3l","3lt","kr","kola","real","pina","amarilla","familiar"],g9),a0,"Gaseosa Kola Real KR Pi\xf1a 3 Litros"),A.S(p,A.a(["7753749003209"],g9),"guarana_lata_355ml",k,A.a(["355ml","guarana","backus","lata","gaseosa"],g9),l,"Gaseosa Guaran\xe1 Backus Lata 355ml"),A.S(p,A.a(["7753749003216"],g9),"guarana_1_5l",e,A.a(["1.5l","1.5lt","guarana","backus","mediana","gaseosa"],g9),l,"Gaseosa Guaran\xe1 Backus 1.5 Litros"),A.S(p,A.a(["7750106000049"],g9),"canada_dry_1_5l","packshots/canada_dry.png",A.a(["1.5l","canada","dry","ginger","ale","gaseosa"],g9),"Canada Dry","Gaseosa Canada Dry Ginger Ale 1.5L"),A.S(p,A.a(["70847811169"],g9),"monster_energy_473ml","packshots/monster_energy.png",A.a(["473ml","monster","energy","verde","lata","energizante"],g9),a1,"Bebida Energizante Monster Energy 473ml"),A.S(p,A.a(["70847022909"],g9),"monster_energy_ultra_473ml","packshots/monster_energy_ultra.png",A.a(["473ml","monster","ultra","white","blanca","zero","lata","energizante"],g9),a1,"Bebida Energizante Monster Ultra White 473ml"),A.S(p,A.a(["7750670010511"],g9),"volt_blue_300ml","packshots/volt_blue.png",A.a(["300ml","volt","blue","azul","energizante","aje"],g9),a2,"Bebida Energizante Volt Blue Energy 300ml"),A.S(p,A.a(["7750670010528"],g9),"volt_maca_300ml","packshots/volt_maca.png",A.a(["300ml","volt","maca","amarillo","energizante","aje"],g9),a2,"Bebida Energizante Volt Maca 300ml"),A.S(p,A.a(["7750670010535"],g9),"volt_ginseng_300ml","packshots/volt_ginseng.png",A.a(["300ml","volt","ginseng","rojo","energizante","aje"],g9),a2,"Bebida Energizante Volt Ginseng 300ml"),A.S(p,A.a(["7750106008019"],g9),"frugos_durazno_1l","packshots/frugos_durazno.png",A.a(["1l","1litro","frugos","valle","durazno","jugo","nectar"],g9),a3,"Jugo Frugos del Valle Durazno 1 Litro"),A.S(p,A.a(["7750106008033"],g9),"frugos_mango_1l","packshots/frugos_mango.png",A.a(["1l","1litro","frugos","valle","mango","jugo","nectar"],g9),a3,"Jugo Frugos del Valle Mango 1 Litro"),A.S(p,A.a(["7750106008040"],g9),"frugos_naranja_1l","packshots/frugos_naranja.png",A.a(["1l","1litro","frugos","valle","naranja","jugo","citrico"],g9),a3,"Jugo Frugos del Valle Naranja 1 Litro"),A.S(p,A.a(["7750670010320"],g9),"pulp_durazno_300ml",a5,A.a(["300ml","pulp","durazno","nectar","jugo","aje"],g9),a4,"N\xe9ctar Pulp Durazno Botella 300ml"),A.S(p,A.a(["7750670010313"],g9),"pulp_durazno_1l",a5,A.a(["1l","1litro","pulp","durazno","caja","nectar","aje"],g9),a4,"N\xe9ctar Pulp Durazno Caja 1 Litro"),A.S(p,A.a(["7750800001012"],g9),"tampico_1l","packshots/tampico.png",A.a(["1l","1litro","tampico","citrus","punch","frutas","jugo"],g9),a6,"Bebida de Frutas Tampico Citrus 1 Litro"),A.S(p,A.a(["7750800001029"],g9),"tampico_3l","packshots/tampico_3l.png",A.a(["3l","3lt","3litros","tampico","galonera","citrus","familiar"],g9),a6,"Bebida de Frutas Tampico Citrus 3 Litros"),A.S(p,A.a(["7750670010016"],g9),"agua_cielo_625ml","packshots/agua_cielo.png",A.a(["625ml","cielo","agua","pura","sin","gas","aje"],g9),"Cielo","Agua Cielo Sin Gas 625ml"),A.S(p,A.a(["7750670010030"],g9),"agua_cielo_7l","packshots/agua_cielo_7l.png",A.a(["7l","7litros","bidon","cielo","agua","pura","sin","gas"],g9),"Cielo","Agua Cielo Sin Gas Bid\xf3n 7 Litros"),A.S(p,A.a(["7750182000604"],g9),"gatorade_cool_blue_500ml","packshots/gatorade_cool_blue.png",A.a(["500ml","gatorade","cool","blue","azul","rehidratante","isot\xf3nica"],g9),a7,"Bebida Rehidratante Gatorade Cool Blue 500ml"),A.S(p,A.a(["7750182000611"],g9),"gatorade_tropical_500ml","packshots/gatorade_tropical.png",A.a(["500ml","gatorade","tropical","rojo","rehidratante","isot\xf3nica"],g9),a7,"Bebida Rehidratante Gatorade Tropical 500ml"),A.S(a9,A.a(["7753749003650","7750111006021"],g9),"cerveza_cristal",b0,A.a(["330ml","bicolor","botella","cerveza","cristal"],g9),a8,"Cerveza Cristal Bicolor Botella 330ml"),A.S(a9,A.a(["7753749001984","7750111006212"],g9),"cerveza_cristal_lata","packshots/cerveza_cristal_lata.png",A.a(["355ml","cerveza","cristal","lata"],g9),a8,"Cerveza Cristal Lata 355ml"),A.S(a9,A.a(["7753749005968","7750111006014"],g9),"cerveza_pilsen",b2,A.a(["305ml","botellas","callao","cerveza","pilsen","sixpack","pack"],g9),b1,"Cerveza Pilsen Callao Six Pack Botellas 305ml"),A.S(a9,A.a(["7750106006015"],g9),"cerveza_cusquena","packshots/cerveza_cusquena.png",A.a(["473ml","cerveza","cusquena","lata","trigo"],g9),b3,"Cerveza Cusque\xf1a Trigo Lata 473ml"),A.S(a9,A.a(["7753749005357","7750106006022"],g9),"cerveza_cusquena_dorada","packshots/cerveza_cusquena_dorada.png",A.a(["310ml","botella","cerveza","cusquena","dorada"],g9),b3,"Cerveza Cusque\xf1a Dorada Botella 310ml"),A.S(a9,A.a(["7750111006045"],g9),"cerveza_stella","packshots/cerveza_stella.png",A.a(["330ml","artois","botella","cerveza","stella"],g9),"Stella Artois","Cerveza Stella Artois Botella 330ml"),A.S(a9,A.a(["7750111006052","7750148000012"],g9),"ron_cartavio","packshots/ron_cartavio.png",A.a(["1l","1litro","750ml","black","botella","cartavio","ron"],g9),b5,b4),A.S(a9,A.a(["7750111006014"],g9),"cerveza_pilsen_630ml",b2,A.a(["630ml","pilsen","callao","retornable","cerveza","botella"],g9),b1,"Cerveza Pilsen Callao 630ml Retornable"),A.S(a9,A.a(["7750111006038"],g9),"cerveza_pilsen_lata_355ml",b2,A.a(["355ml","pilsen","callao","lata","cerveza"],g9),b1,"Cerveza Pilsen Callao 355ml Lata"),A.S(a9,A.a(["7750111006021"],g9),"cerveza_cristal_650ml",b0,A.a(["650ml","cristal","retornable","cerveza","botella"],g9),a8,"Cerveza Cristal 650ml Retornable"),A.S(a9,A.a(["750106419166"],g9),"cerveza_corona_355ml","packshots/cerveza_corona.png",A.a(["355ml","corona","extra","botella","cerveza","importada"],g9),"Corona","Cerveza Corona Extra Botella 355ml"),A.S(a9,A.a(["7750174000018"],g9),"pisco_queirolo_750ml","packshots/pisco_queirolo.png",A.a(["750ml","pisco","queirolo","quebranta","pisco peruano"],g9),b6,"Pisco Queirolo Quebranta 750ml"),A.S(a9,A.a(["7750170000012"],g9),"vino_tabernero_750ml","packshots/vino_tabernero.png",A.a(["750ml","vino","tabernero","borgona","tinto"],g9),b7,"Vino Tabernero Borgo\xf1a Tinto 750ml"),A.S(a9,A.a(["5000267014005"],g9),"whisky_red_label","packshots/whisky_johnnie_walker.png",A.a(["750ml","whisky","johnnie","walker","red","label"],g9),"Johnnie Walker","Whisky Johnnie Walker Red Label 750ml"),A.S(a9,A.a(["849607000100"],g9),"four_loko_gold","packshots/four_loko_gold.png",A.a(["473ml","four","loko","gold","dorado","12%","lata","alcopop"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Gold Lata 473ml"),A.S(a9,A.a(["849607000117"],g9),"four_loko_sandia","packshots/four_loko_sandia.png",A.a(["473ml","four","loko","sandia","rojo","watermelon","12%","lata"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Sand\xeda Lata 473ml"),A.S(a9,A.a(["849607000124"],g9),"four_loko_blue","packshots/four_loko_blue.png",A.a(["473ml","four","loko","blue","azul","uva","12%","lata"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Blue Lata 473ml"),A.S(a9,A.a(["849607000131"],g9),"four_loko_black","packshots/four_loko_black.png",A.a(["473ml","four","loko","black","negro","12%","lata"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Black Lata 473ml"),A.S(a9,A.a(["7750111006502"],g9),"mikes_hard_lemonade","packshots/mikes_hard_lemonade.png",A.a(["350ml","mikes","mike","hard","lemonade","limonada","lata","5%"],g9),b9,"Bebida Preparada Mike's Hard Lemonade 350ml"),A.S(a9,A.a(["7750111006519"],g9),"mikes_fresa","packshots/mikes_fresa.png",A.a(["350ml","mikes","mike","hard","fresa","strawberry","lata","rosada"],g9),b9,"Bebida Preparada Mike's Hard Strawberry 350ml"),A.S(a9,A.a(["7750111006526"],g9),"mikes_maracuya","packshots/mikes_maracuya.png",A.a(["350ml","mikes","mike","hard","maracuya","passion","lata"],g9),b9,"Bebida Preparada Mike's Hard Maracuy\xe1 350ml"),A.S(a9,A.a(["5000291020010","5000291020027"],g9),"smirnoff_ice","packshots/smirnoff_ice.png",A.a(["275ml","355ml","smirnoff","ice","vodka","limon","botella"],g9),"Smirnoff","Bebida Preparada Smirnoff Ice Original 275ml"),A.S(a9,A.a(["7750170000203"],g9),"chilcano_tabernero","packshots/chilcano_tabernero.png",A.a(["310ml","chilcano","tabernero","pisco","lata","preparado"],g9),b7,"Chilcano de Pisco Tabernero Lata 310ml"),A.S(a9,A.a(["7750170000302"],g9),"pisco_sour_tabernero","packshots/pisco_sour_tabernero.png",A.a(["700ml","pisco","sour","tabernero","coctel","botella"],g9),b7,"Pisco Sour Tabernero Botella 700ml"),A.S(c0,A.a(["7758574005541","7750106009999","7750106009982"],g9),"lays_clasicas","packshots/lays_clasicas_140g.png",A.a(["140g","clasicas","fritas","lays","papas","sal","snack"],g9),"Lay's","Papas Fritas Lay's Cl\xe1sicas Sal Bolsa 140g"),A.S(c0,A.a(["7750106009975"],g9),"lays_onduladas","packshots/lays_onduladas.png",A.a(["130g","clasicas","lays","ondas","onduladas","papas"],g9),"Lay's","Papas Fritas Lay's Ondas Cl\xe1sicas Bolsa 130g"),A.S(c0,A.a(["7758574004230","7750106009968"],g9),"piqueo_snax","packshots/piqueo_snax_55g.png",A.a(["55g","mix","original","piqueo","snack","snax"],g9),"Piqueo Snax","Snack Piqueo Snax Original Bolsa 55g"),A.S(c0,A.a(["7758574005619","7750106009944","7750106009937"],g9),"cheese_tris","packshots/cheese_tris_44g.png",A.a(["44g","cheese","maiz","queso","snack","tris"],g9),"Cheese Tris","Snack Cheese Tris Queso Bolsa 44g"),A.S(c0,A.a(["7758574004445","7750106009951"],g9),"doritos_queso","packshots/doritos_queso_45g.png",A.a(["45g","atrevido","chips","doritos","mega","queso","tortilla"],g9),"Doritos","Tortilla Chips Doritos Queso Atrevido 45g"),A.S(c0,A.a(["7750106009913","7750106009906"],g9),"cuates_picantes","packshots/cuates_picantes_100g.png",A.a(["100g","cuates","hojuelas","maiz","picante","tortillas"],g9),"Cuates","Hojuelas de Ma\xedz Los Cuates Picante 100g"),A.S(c0,A.a(["7750106009920"],g9),"tortees_picantes","packshots/tortees_picantes.png",A.a(["71g","karinto","picante","snack","tortees"],g9),"Karinto","Tor-Tees Sabor Picante Bolsa 71g"),A.S(c0,A.a(["7750106009890"],g9),"mani_karinto","packshots/mani_karinto.png",A.a(["200g","crocante","karinto","mani","salado"],g9),"Karinto","Man\xed Salado Crocante Karinto 200g"),A.S(c0,A.a(["7750106009883"],g9),"chifle_piurano","packshots/chifle_piurano.png",A.a(["750g","chifles","maxima","piurano","platano"],g9),"M\xe1xima","Chifles M\xe1xima Estilo Piurano Bolsa 750g"),A.S(c2,A.a(["7750108003013","7750243000012","7750108003112"],g9),"leche_gloria_azul","packshots/leche_gloria_azul.png",A.a(["395g","400g","azul","entera","evaporada","gloria","leche"],g9),c1,"Leche Gloria Azul Evaporada Entera 395g"),A.S(c2,A.a(["7750108003020"],g9),"leche_gloria_roja","packshots/leche_gloria_roja.png",A.a(["395g","400g","entera","gloria","leche","roja"],g9),c1,"Leche Gloria Roja Entera 395g"),A.S(c2,A.a(["7750108003037"],g9),"leche_gloria_light","packshots/leche_gloria_light.png",A.a(["395g","400g","gloria","leche","light","semidescremada"],g9),c1,"Leche Gloria Light 395g"),A.S(c2,A.a(["7750108003044"],g9),"leche_gloria_sin_lactosa","packshots/leche_gloria_sin_lactosa.png",A.a(["395g","400g","gloria","lactosa","leche","sin"],g9),c1,"Leche Gloria Sin Lactosa 395g"),A.S(c2,A.a(["7750108003051","7750108003150"],g9),"leche_chocolatada_gloria","packshots/leche_chocolatada_gloria.png",A.a(["1l","946ml","caja","chocolate","chocolatada","gloria","leche","uht"],g9),c1,"Leche Chocolatada Gloria UHT Caja 946ml"),A.S(c2,A.a(["7750108003099"],g9),"leche_condensada_nestle","packshots/leche_condensada_nestle.png",A.a(["393g","condensada","lata","leche","nestle"],g9),c3,"Leche Condensada Nestl\xe9 Lata 393g"),A.S(c2,A.a(["7750108003068","7750108003082"],g9),"yogur_gloria_fresa","packshots/yogur_gloria_fresa.png",A.a(["1kg","1l","bebible","fresa","gloria","yogur","yogurt"],g9),c1,"Yogurt Bebible Gloria Fresa Botella 1Kg"),A.S(c2,A.a(["7751271033718","7750108003075"],g9),"yogur_gloria_vainilla","packshots/yogur_gloria_vainilla.png",A.a(["1kg","1l","gloria","vainilla","yogur","yogurt"],g9),c1,"Yogurt Gloria Vainilla Botella 1Kg"),A.S(c5,A.a(["7750107002030"],g9),"salchicha_huachana","packshots/salchicha_huachana.png",A.a(["250g","fernando","huachana","salchicha","san"],g9),c4,"Salchicha Huachana San Fernando 250g"),A.S(c5,A.a(["7750107002047"],g9),"tocino_braedt","packshots/tocino_braedt.png",A.a(["170g","ahumado","braedt","tiras","tocino"],g9),c6,"Tocino Ahumado en Tiras Braedt 170g"),A.S(c5,A.a(["7750107002054"],g9),"chorizo_parrillero","packshots/chorizo_parrillero.png",A.a(["chorizo","fernando","pack","parrillero","san"],g9),c4,"Chorizo Parrillero San Fernando pack x4"),A.S(c5,A.a(["7750107002061"],g9),"queso_edam","packshots/queso_edam.png",A.a(["180g","200g","edam","laive","queso","tajadas"],g9),c7,"Queso Edam Laive Tajadas 180g"),A.S(c5,A.a(["7750107002078"],g9),"queso_fresco_bonle","packshots/queso_fresco_bonle.png",A.a(["400g","bonle","fresco","gloria","queso"],g9),c1,"Queso Fresco Bonl\xe9 Gloria 400g"),A.S(c5,A.a(["7750107002085"],g9),"jamon_del_pais","packshots/jamon_del_pais.png",A.a(["150g","braedt","jamon","pais"],g9),c6,"Jam\xf3n del Pa\xeds Braedt 150g"),A.S(c5,A.a(["7750107002023"],g9),"jamonada_san_fernando","packshots/jamonada_san_fernando.png",A.a(["450g","fernando","jamonada","pollo","san"],g9),c4,"Jamonada de Pollo San Fernando 450g"),A.S(c5,A.a(["7750107002016"],g9),"hot_dog_san_fernando","packshots/hot_dog_san_fernando.png",A.a(["500g","dog","fernando","hot","pollo","san"],g9),c4,"Hot Dog de Pollo San Fernando 500g"),A.S(c9,A.a(["7750109004041","7755139246890","7755139161759","7750109004141","7750109004240"],g9),"arroz_costeno","packshots/arroz_costeno.png",A.a(["1kg","3kg","5kg","750g","arroz","costeno","extra"],g9),c8,"Arroz Extra Coste\xf1o Bolsa 3kg"),A.S(c9,A.a(["7758950001099","7754294000071","7750109004058"],g9),"arroz_faraon","packshots/arroz_faraon.png",A.a(["5kg","750g","anejo","arroz","extra","faraon","naranja"],g9),"Fara\xf3n","Arroz Extra A\xf1ejo Fara\xf3n Saco 5kg"),A.S(c9,A.a(["7750109004065","7750109004102"],g9),"aceite_primor","packshots/aceite_primor.png",A.a(["1l","900ml","aceite","premium","primor","vegetal"],g9),d0,"Aceite Vegetal Primor Premium 900ml"),A.S(c9,A.a(["7750114002088","7750114002095"],g9),"fideos_spaghetti_molitalia","packshots/fideos_spaghetti_molitalia.png",A.a(["500g","fideos","molitalia","pasta","spaghetti","tallarin"],g9),d1,"Fideos Molitalia Spaghetti 500g"),A.S(c9,A.a(["7750114006079","7750114006086"],g9),"salsa_uchucuta_alacena","packshots/salsa_uchucuta_alacena.png",A.a(["400g","85g","alacena","crema","doypack","rocoto","salsa","uchucuta"],g9),d2,"Salsa de Rocoto Uchucuta AlaCena Doypack 400g"),A.S(c9,A.a(["7750109004010"],g9),"fideos_spaghetti_don_vittorio","packshots/fideos_spaghetti_don_vittorio.png",A.a(["450g","950g","don","fideos","spaghetti","vittorio"],g9),d3,"Fideos Spaghetti Don Vittorio Duopack 950g"),A.S(c9,A.a(["7750109004027","7750109004225"],g9),"fideos_codito_don_vittorio","packshots/fideos_codito_don_vittorio.png",A.a(["250g","450g","codo","codito","don","fideos","rayado","vittorio"],g9),d3,"Fideos Don Vittorio Codo Rayado 250g"),A.S(c9,A.a(["7750109004034","7750109004218"],g9),"fideos_canuto_lavaggi","packshots/fideos_canuto_lavaggi.png",A.a(["450g","canuto","cuisine","fideos","lavaggi","rayado"],g9),d4,"Fideos Cuisine & Co. Canuto Rayado 450g"),A.S(c9,A.a(["7750109004072","7750109004172"],g9),"atun_primor","packshots/atun_primor.png",A.a(["140g","170g","aceite","atun","primor","trozos"],g9),d0,"Trozos de At\xfan Primor en Aceite 140g"),A.S(c9,A.a(["7750885020343","7750109004089"],g9),"atun_fanny","packshots/atun_fanny.png",A.a(["140g","170g","aceite","atun","fanny","trozos","filete"],g9),"Fanny","Trozos de At\xfan en Aceite Vegetal Fanny 140g"),A.S(c9,A.a(["7750243072366","7750109004164","7750109004190"],g9),"mayonesa_alacena","packshots/mayonesa_alacena.png",A.a(["850g","950g","95g","alacena","doypack","mayonesa","regular"],g9),d2,"Mayonesa AlaCena Regular Doypack 850g"),A.S(c9,A.a(["7750243030335","7750109004140","7750114009146"],g9),"crema_tari","packshots/crema_tari.png",A.a(["400g","85g","aji","alacena","crema","doypack","tari"],g9),d2,"Crema de Aj\xed Tar\xed AlaCena Doypack 400g"),A.S(d6,A.a(["7750727014189","7750116011018","7750116011117"],g9),"pan_bimbo_blanco","packshots/pan_bimbo_blanco.png",A.a(["400g","590g","650g","bimbo","blanco","familiar","molde","pan"],g9),d5,"Pan de Molde Bimbo Blanco Familiar 590g"),A.S(d6,A.a(["7501000133404"],g9),"pan_bimbo_artesano","packshots/pan_bimbo_artesano.png",A.a(["500g","artesano","barra","bimbo","gruesa","molde","pan","rebanada"],g9),d5,"Pan Bimbo Artesano Rebanada Gruesa 500g"),A.S(d6,A.a(["7750116011025"],g9),"pan_bimbo_integral","packshots/pan_bimbo_integral.png",A.a(["400g","620g","bimbo","integral","molde","pan"],g9),d5,"Pan de Molde 100% Integral Bimbo 620g"),A.S(d6,A.a(["7750116011056"],g9),"avena_tres_ositos","packshots/avena_tres_ositos.png",A.a(["135g","250g","500g","avena","ositos","precocida","tres"],g9),"Tres Ositos","Avena Cl\xe1sica Precocida Tres Ositos Bolsa 500g"),A.S(d6,A.a(["7750116011049","7750116011148"],g9),"cafe_nescafe","packshots/cafe_nescafe.png",A.a(["100g","50g","cafe","frasco","nescafe","soluble","tradicion"],g9),"Nescaf\xe9","Caf\xe9 Soluble Nescaf\xe9 Tradici\xf3n Frasco 50g"),A.S(d6,A.a(["7750116011032"],g9),"mermelada_gloria","packshots/mermelada_gloria.png",A.a(["310g","fresa","gloria","mermelada","vaso"],g9),c1,"Mermelada de Fresa Gloria Vaso 310g"),A.S(d7,A.a(["7613036615303","7750115010011","7750115010110"],g9),"chocolate_sublime","packshots/chocolate_sublime.png",A.a(["100g","30g","chocolate","clasico","leche","nestle","sublime","tableta"],g9),c3,"Chocolate con Leche Sublime Cl\xe1sico Tableta 100g"),A.S(d7,A.a(["7750115010028"],g9),"chocolate_triangulo","packshots/chocolate_triangulo.png",A.a(["30g","50g","brownie","chocolate","donofrio","triangulo"],g9),d8,"Brownie Cl\xe1sico Tri\xe1ngulo D'Onofrio 50g"),A.S(d7,A.a(["7622202217494","7622201685683","7750115010080"],g9),"galleta_oreo","packshots/galleta_oreo.png",A.a(["108g","135g","36g","galleta","galletas","oreo","original","taco","tubo"],g9),"Oreo","Galletas Oreo Original Taco 135g"),A.S(d7,A.a(["7750115010059","7750115010158","7750115010257","7750115010301","7750115010318","7750115010356","7750115010373","7750115010380","7750115010397","7750243010115","7750243010122","7750243010139","7750243010146","7750243010153","7750243010160","7750243010177"],g9),"galleta_casino","packshots/galleta_casino.png",A.a(["129g","68g","alfajor","casino","chocolate","coco","fresa","galleta","galletas","lucuma","menta","torre","vainilla","victoria"],g9),d9,"Galletas Casino Sabor a Fresa 129g"),A.S(d7,A.a(["7750115010066"],g9),"galleta_margarita","packshots/galleta_margarita.png",A.a(["246g","80g","clasica","galleta","galletas","margarita","victoria"],g9),d9,"Galletas Margarita Victoria Pack x6 246g"),A.S(d7,A.a(["7750115010073","7750115010325","7750115010363","7750243077637"],g9),"galleta_tentacion","packshots/galleta_tentacion.png",A.a(["258g","70g","chocolate","coco","galleta","galletas","naranja","tentacion","vainilla","victoria"],g9),d9,"Galletas Tentaci\xf3n Chocolate Victoria Pack x6 258g"),A.S(d7,A.a(["7750115010042"],g9),"galleta_dona_pepa","packshots/galleta_dona_pepa.png",A.a(["23g","chocolate","dona","field","galleta","grageas","pepa"],g9),e0,"Galleta Do\xf1a Pepa Field 23g"),A.S(d7,A.a(["7750115010035"],g9),"galleta_cua_cua","packshots/galleta_cua_cua.png",A.a(["18g","chocolate","cua","field","galleta","wafer"],g9),e0,"Wafer Cua Cua Field Chocolate 18g"),A.S(d7,A.a(["7750115010097"],g9),"halls_menta","packshots/halls_menta.png",A.a(["fuerte","halls","menta","pastillas"],g9),"Halls","Pastillas Halls Extra Fuerte Menta"),A.S(d7,A.a(["7750115010103"],g9),"caramelos_chicho","packshots/caramelos_chicho.png",A.a(["100g","390g","ambrosoli","caramelos","chicho","fruta","gajos","surtidos"],g9),e1,"Caramelos Ambrosoli Gajos Surtidos Bolsa 390g"),A.S(e2,A.a(["7750110005178"],g9),"helado_sandwich_donofrio","packshots/helado_sandwich_donofrio.png",A.a(["chocolate","donofrio","galleta","helado","sandwich","vainilla"],g9),d8,"Helado D'Onofrio S\xe1ndwich Cl\xe1sico"),A.S(e2,A.a(["7750110005348","7750110005048"],g9),"helado_bombones","packshots/helado_bombones.png",A.a(["bombones","caja","chocolate","donofrio","helado","x8"],g9),d8,"Helado Bombones D'Onofrio Caja x8"),A.S(e2,A.a(["7750110005185"],g9),"helado_morochas","packshots/helado_morochas.png",A.a(["donofrio","galleta","helado","morochas","paleta"],g9),d8,"Helado Morochas D'Onofrio Paleta"),A.S(e2,A.a(["7750110005017"],g9),"helado_sublime","packshots/helado_sublime.png",A.a(["donofrio","helado","paleta","sublime"],g9),d8,"Helado Sublime D'Onofrio Paleta"),A.S(e2,A.a(["7750110005062"],g9),"helado_jet","packshots/helado_jet.png",A.a(["chocolate","donofrio","helado","jet","paleta"],g9),d8,"Helado Jet Chocolate D'Onofrio Paleta"),A.S(e2,A.a(["7613287065261","7750110005031"],g9),"helado_frio_rico","packshots/helado_frio_rico.png",A.a(["cono","donofrio","frio","helado","multipack","rico","vainilla"],g9),d8,"Helado Fr\xedo Rico D'Onofrio Multipack Vainilla Caja x4"),A.S(e2,A.a(["7613287023568","7750110005048"],g9),"helado_peziduri_tricolor","packshots/helado_peziduri_tricolor.png",A.a(["1l","2.2l","900ml","donofrio","helado","peziduri","pote","tricolor"],g9),d8,"Helado Peziduri Tricolor D'Onofrio Pote 900ml"),A.S(e2,A.a(["7750110005055"],g9),"helado_peziduri_vainilla","packshots/helado_peziduri_vainilla.png",A.a(["1l","900ml","donofrio","helado","peziduri","pote","vainilla"],g9),d8,"Helado Peziduri Vainilla D'Onofrio Pote 900ml"),A.S(e2,A.a(["7750110005024"],g9),"helado_sin_parar","packshots/helado_sin_parar.png",A.a(["900ml","chips","cuisine","donofrio","helado","lucuma","parar","sin"],g9),d4,"Helado Cuisine & Co. L\xfacuma Chips 900ml"),A.S(e4,A.a(["7750114009015","7750114009114"],g9),"detergente_bolivar","packshots/detergente_bolivar.png",A.a(["2.6kg","850g","9kg","activo","blanco","bolivar","cuidado","detergente","total"],g9),e3,"Detergente Bol\xedvar Cuidado Total Bolsa 9kg"),A.S(e4,A.a(["7750114009022"],g9),"detergente_ace","packshots/detergente_ace.png",A.a(["1.7kg","800g","ace","detergente","polvo","regular"],g9),"Ace","Detergente Ace Regular Bolsa 1.7kg"),A.S(e4,A.a(["7750114009039","7750243080590"],g9),"detergente_opal","packshots/detergente_opal.png",A.a(["730g","750g","detergente","opal","ultra"],g9),"Opal","Detergente Opal Ultra Bolsa 730g"),A.S(e4,A.a(["7750114009046"],g9),"suavizante_suavitel","packshots/suavizante_suavitel.png",A.a(["2.3l","850ml","fresca","primavera","suavizante","suavitel"],g9),"Suavitel","Suavizante Suavitel Fresca Primavera 2.3L"),A.S(e4,A.a(["7750114009053"],g9),"limpiador_poett","packshots/limpiador_poett.png",A.a(["4.5l","900ml","lavanda","limpiador","liquido","maxigalon","poett"],g9),"Poett","Limpiador L\xedquido Poett Lavanda Maxigal\xf3n 4.5L"),A.S(e4,A.a(["7750114009060","7750114009169"],g9),"lejia_clorox","packshots/lejia_clorox.png",A.a(["1l","2l","clorox","desinfectante","lejia","tradicional"],g9),"Clorox","Lej\xeda Clorox Tradicional 1 Litro"),A.S(e4,A.a(["7759918006163","7750114009077","7750114009213"],g9),"lavavajilla_ayudin","packshots/lavavajilla_ayudin.png",A.a(["350g","900ml","ayudin","lavavajilla","lima","limon","liquido","pasta"],g9),"Ayud\xedn","Lavavajilla L\xedquido Ayud\xedn Lima Lim\xf3n 900ml"),A.S(e4,A.a(["7750114009084"],g9),"lavavajilla_sapolio","packshots/lavavajilla_sapolio.png",A.a(["800g","lavavajilla","limon","pasta","sapolio"],g9),e5,"Lavavajilla en Pasta Sapolio Lim\xf3n 800g"),A.S(e7,A.a(["7750113008025"],g9),"colgate_total12","packshots/colgate_total12.png",A.a(["12","75ml","colgate","crema","dental","total"],g9),e6,"Crema Dental Colgate Total 12 Limpieza 75ml"),A.S(e7,A.a(["7750113008032"],g9),"colgate_triple_accion","packshots/colgate_triple_accion.png",A.a(["150ml","75ml","accion","colgate","crema","dental","triple"],g9),e6,"Crema Dental Colgate Triple Acci\xf3n 150ml"),A.S(e7,A.a(["7750113008049"],g9),"cepillo_colgate","packshots/cepillo_colgate.png",A.a(["cepillo","colgate","dental","medio","zag","zig"],g9),e6,"Cepillo Dental Colgate Zig Zag Medio"),A.S(e7,A.a(["7750113008056"],g9),"jabon_dove","packshots/jabon_dove.png",A.a(["90g","blanco","dove","jabon","tocador"],g9),"Dove","Jab\xf3n de Tocador Dove Blanco 90g"),A.S(e7,A.a(["7750113008063"],g9),"jabon_camay","packshots/jabon_camay.png",A.a(["125g","camay","clasico","jabon","romantica","unid"],g9),"Camay","Jab\xf3n Camay Cl\xe1sico 125g"),A.S(e7,A.a(["7750113008070"],g9),"shampoo_head_shoulders","packshots/shampoo_head_shoulders.png",A.a(["1l","375ml","head","hidratacion","shampoo","shoulders"],g9),"Head & Shoulders","Shampoo Head & Shoulders Hidrataci\xf3n 1L"),A.S(e7,A.a(["7750113008087"],g9),"shampoo_pantene","packshots/shampoo_pantene.png",A.a(["400ml","700ml","pantene","restauracion","shampoo"],g9),"Pantene","Shampoo Pantene Restauraci\xf3n 700ml"),A.S(e7,A.a(["7750113008094"],g9),"desodorante_rexona","packshots/rexona_men.png",A.a(["150ml","aerosol","antibacterial","desodorante","men","rexona"],g9),"Rexona","Desodorante Rexona Men Antibacterial Aerosol 150ml"),A.S(e7,A.a(["7750113008100"],g9),"desodorante_rexona_women","packshots/rexona_women.png",A.a(["150ml","aerosol","desodorante","rexona","women"],g9),"Rexona","Desodorante Rexona Women Aerosol 150ml"),A.S(e7,A.a(["7750113008162","7750113008179"],g9),"papel_higienico_paracas","packshots/papel_higienico_paracas.png",A.a(["black","clasico","higienico","papel","paracas","premium","rollos","x4"],g9),"Paracas","Papel Higi\xe9nico Paracas Black Premium x4 rollos"),A.S(e7,A.a(["7750113008117"],g9),"papel_higienico_suave","packshots/papel_higienico_suave.png",A.a(["higienico","papel","rindemax","rollos","suave"],g9),"Suave","Papel Higi\xe9nico Suave Rindemax x4 rollos"),A.S(e7,A.a(["7750113008124"],g9),"papel_higienico_elite","packshots/papel_higienico_elite.png",A.a(["doble","elite","higienico","hoja","papel","rollos"],g9),e8,"Papel Higi\xe9nico Elite Doble Hoja x4 rollos"),A.S(e9,A.a(["7751201001169","7750112007011"],g9),"cigarros_marlboro_20","packshots/cigarros_marlboro_20.png",A.a(["20","cajetilla","cigarros","cigarrillos","hamilton","marlboro","mix","summer"],g9),"Marlboro","Cigarrillos Marlboro Summer Mix Cajetilla 20"),A.S(e9,A.a(["77561725","7750112007028"],g9),"cigarros_lucky_strike","packshots/cigarros_lucky_strike.png",A.a(["20","box","cigarros","click","double","lucky","strike"],g9),"Lucky Strike","Cigarros Lucky Strike Double Click Box x20"),A.S(e9,A.a(["7750112007035"],g9),"cigarros_pall_mall","packshots/cigarros_pall_mall.png",A.a(["20","box","cigarros","click","mall","pall"],g9),"Pall Mall","Cigarros Pall Mall Click Box x20"),A.S(d6,A.a(["7613036615501"],g9),"milo_nestle_400g","packshots/milo_nestle_400g.png",A.a(["milo","nestle","achocolatada","lata","400g","desayuno"],g9),c3,"Bebida Achocolatada Milo Nestl\xe9 Lata 400g"),A.S(d7,A.a(["7613036615518"],g9),"chocolate_princesa","packshots/chocolate_princesa.png",A.a(["princesa","chocolate","donofrio","mani","30g"],g9),d8,"Chocolate Princesa D'Onofrio Cl\xe1sico 30g"),A.S(d7,A.a(["7750115010202"],g9),"galleta_picaras","packshots/galleta_picaras.png",A.a(["picaras","galleta","costa","chocolate","40g"],g9),f0,"Galleta P\xedcaras Ba\xf1adas en Chocolate 40g"),A.S(c9,A.a(["7750109004300"],g9),"ajinomen_pollo","packshots/ajinomen_pollo.png",A.a(["ajinomen","sopa","pollo","ajinomoto","fideos","80g"],g9),f1,"Sopa Instant\xe1nea Ajinomen Pollo 80g"),A.S(c9,A.a(["7750243030410"],g9),"ketchup_alacena_380g","packshots/ketchup_alacena_380g.png",A.a(["ketchup","alacena","salsa","tomate","doypack","380g"],g9),d2,"Ketchup AlaCena Doypack 380g"),A.S(c9,A.a(["7750109004317"],g9),"sillao_kikko_500ml","packshots/sillao_kikko_500ml.png",A.a(["sillao","kikko","soya","salsa","500ml"],g9),"Kikko","Sillao Kikko Cl\xe1sico Botella 500ml"),A.S(c9,A.a(["7750109004324"],g9),"atun_campomar_170g","packshots/atun_campomar_170g.png",A.a(["atun","campomar","filete","conserva","170g"],g9),"Campomar","Filete de At\xfan Campomar en Aceite Vegetal 170g"),A.S(c2,A.a(["7750108003204"],g9),"huevos_la_calera_x15","packshots/huevos_la_calera_x15.png",A.a(["huevos","pardos","calera","bandeja","15"],g9),"La Calera","Huevos Pardos La Calera Bandeja x15 unidades"),A.S(c2,A.a(["7613036615525"],g9),"leche_ideal_cremosa","packshots/leche_ideal_cremosa.png",A.a(["leche","ideal","cremosa","nestle","evaporada","395g"],g9),c3,"Leche Evaporada Ideal Cremosa Nestl\xe9 395g"),A.S(c0,A.a(["7750670010917"],g9),"inka_chips_sal_marina","packshots/inka_chips_sal_marina.png",A.a(["inka","chips","papas","sal","marina","135g"],g9),"Inka Chips","Papas Artesanales Inka Chips Sal Marina 135g"),A.S(p,A.a(["7750182000710"],g9),"powerade_mountain_blast","packshots/powerade_mountain_blast.png",A.a(["powerade","mountain","blast","rehidratante","500ml"],g9),"Powerade","Bebida Rehidratante Powerade Mountain Blast 500ml"),A.S(e4,A.a(["7750114009206"],g9),"suavizante_downy_750ml","packshots/suavizante_downy_750ml.png",A.a(["downy","suavizante","amanecer","ropa","750ml"],g9),"Downy","Suavizante Downy Amanecer Botella 750ml"),A.S(e4,A.a(["7750114009213"],g9),"jabon_bolivar_azul","packshots/jabon_bolivar_azul.png",A.a(["jabon","bolivar","lavar","ropa","azul","190g"],g9),e3,"Jab\xf3n de Lavar Ropa Bol\xedvar Cl\xe1sico Azul 190g"),A.S(f3,A.a(["7753176005159"],g9),"ricocan_cordero_1kg","packshots/ricocan_cordero_1kg.png",A.a(["ricocan","perro","cordero","adulto","1kg","mascota"],g9),f2,"Comida para Perro Ricocan Adulto Raza Peque\xf1a Cordero 1kg"),A.S(f3,A.a(["7753176001434"],g9),"ricocan_adulto_multi_1kg","packshots/ricocan_adulto_multi_1kg.png",A.a(["ricocan","perro","multi","multisabores","adulto","1kg"],g9),f2,"Comida para Perro Ricocan Adulto Multisabores 1kg"),A.S(f3,A.a(["7753176004107"],g9),"ricocan_cachorro_1kg","packshots/ricocan_cachorro_1kg.png",A.a(["ricocan","perro","cachorro","cachorros","1kg"],g9),f2,"Comida para Perro Ricocan Cachorros Carne y Leche 1kg"),A.S(f3,A.a(["7753176005104"],g9),"ricocan_pate_cordero_330g","packshots/ricocan_pate_cordero_330g.png",A.a(["ricocan","pate","lata","cordero","330g","perro"],g9),f2,"Pat\xe9 para Perro Ricocan Adulto Cordero Lata 330g"),A.S(f3,A.a(["7753176000567"],g9),"ricocan_pate_cachorro_330g","packshots/ricocan_pate_cachorro_330g.png",A.a(["ricocan","pate","lata","cachorro","330g","perro"],g9),f2,"Pat\xe9 para Perro Ricocan Cachorro Lata 330g"),A.S(f3,A.a(["7753176003049"],g9),"ricocan_sobre_cordero_100g","packshots/ricocan_sobre_cordero_100g.png",A.a(["ricocan","sobre","trocitos","salsa","cordero","100g"],g9),f2,"Sobre Ricocan Trocitos en Salsa Cordero 100g"),A.S(f3,A.a(["7750885026376"],g9),"mimaskot_adulto_carne_1kg","packshots/mimaskot_adulto_carne_1kg.png",A.a(["mimaskot","perro","adulto","carne","1kg"],g9),f4,"Comida para Perro Mimaskot Adulto Carne 1kg"),A.S(f3,A.a(["7750885026345"],g9),"mimaskot_adulto_carne_3kg","packshots/mimaskot_adulto_carne_3kg.png",A.a(["mimaskot","perro","adulto","carne","3kg"],g9),f4,"Comida para Perro Mimaskot Adulto Carne Bolsa 3kg"),A.S(f3,A.a(["7750885026512"],g9),"mimaskot_cachorro_1kg","packshots/mimaskot_cachorro_1kg.png",A.a(["mimaskot","perro","cachorro","cachorros","1kg"],g9),f4,"Comida para Perro Mimaskot Cachorros 1kg"),A.S(f3,A.a(["7613287613356"],g9),"dogui_adulto_1_5kg","packshots/dogui_adulto_1_5kg.png",A.a(["dogui","purina","perro","adulto","1.5kg"],g9),"Dogui","Comida para Perro Dogui Adultos Todas las Razas 1.5kg"),A.S(f3,A.a(["2050044506523"],g9),"dog_chow_sobre_carne_100g","packshots/dog_chow_sobre_carne_100g.png",A.a(["dog","chow","purina","sobre","carne","100g","perro"],g9),"Dog Chow","Tripack Sobre Dog Chow Adultos Carne 3x100g"),A.S(f3,A.a(["7896029004326"],g9),"pedigree_sobre_carne_100g","packshots/pedigree_sobre_carne_100g.png",A.a(["pedigree","sobre","carne","salsa","100g","perro"],g9),f5,"Sobre Pedigree Adulto Carne en Salsa 100g"),A.S(f3,A.a(["7896029004357"],g9),"pedigree_sobre_pollo_100g","packshots/pedigree_sobre_pollo_100g.png",A.a(["pedigree","sobre","pollo","salsa","100g","perro"],g9),f5,"Sobre Pedigree Adulto Pollo en Salsa 100g"),A.S(f3,A.a(["23100051048"],g9),"pedigree_adulto_2kg","packshots/pedigree_adulto_2kg.png",A.a(["pedigree","perro","adulto","carne","2kg"],g9),f5,"Comida para Perro Pedigree Adulto Carne Bolsa 2kg"),A.S(f3,A.a(["7753176005548"],g9),"ricocat_adulto_1kg","packshots/ricocat_adulto_1kg.png",A.a(["ricocat","gato","adulto","atun","sardina","1kg"],g9),f6,"Comida para Gato Ricocat Adulto At\xfan y Sardina 1kg"),A.S(f3,A.a(["7753176007337"],g9),"ricocat_pate_180g","packshots/ricocat_pate_180g.png",A.a(["ricocat","pate","gato","lata","180g"],g9),f6,"Pat\xe9 para Gato Ricocat Adulto Lata 180g"),A.S(f3,A.a(["7753176003100"],g9),"ricocat_sobre_salmon_85g","packshots/ricocat_sobre_salmon_85g.png",A.a(["ricocat","sobre","gato","salmon","85g"],g9),f6,"Sobre Ricocat Trozos Salm\xf3n en Salsa 85g"),A.S(d6,A.a(["7622201714819"],g9),"galleta_soda_field_x6","packshots/galleta_soda_field_x6.png",A.a(["soda","field","galleta","sixpack","salada"],g9),e0,"Galletas Soda Field Cl\xe1sica Six-Pack x6"),A.S(c0,A.a(["7622202232756"],g9),"galleta_ritz_70g","packshots/galleta_ritz_70g.png",A.a(["ritz","galleta","salada","70g"],g9),"Ritz","Galletas Saladas Ritz Cl\xe1sica 70g"),A.S(d7,A.a(["7613035803138"],g9),"galleta_morochas_x6","packshots/galleta_morochas_x6.png",A.a(["morochas","galleta","chocolate","nestle","sixpack"],g9),c3,"Galletas Morochas Nestl\xe9 Six-Pack x6"),A.S(c0,A.a(["38000184888"],g9),"pringles_original_104g","packshots/pringles_original_104g.png",A.a(["pringles","papas","original","lata","104g"],g9),f7,"Papas Pringles Original Lata 104g"),A.S(c9,A.a(["7750243049566"],g9),"mostaza_alacena","packshots/mostaza_alacena.png",A.a(["mostaza","alacena","salsa","doypack","220g","400g"],g9),d2,"Mostaza AlaCena Doypack 220g"),A.S(c9,A.a(["7753121001892"],g9),"vinagre_tinto_venturo_600ml","packshots/vinagre_tinto_venturo_600ml.png",A.a(["vinagre","tinto","venturo","600ml"],g9),"Venturo","Vinagre Tinto Venturo Botella 600ml"),A.S(c9,A.a(["7758003000161"],g9),"lenteja_costeno_500g","packshots/lenteja_costeno_500g.png",A.a(["lenteja","lentejas","costeno","menestra","500g"],g9),c8,"Lenteja Coste\xf1o Bolsa 500g"),A.S(c9,A.a(["7755139542183"],g9),"frijol_canario_costeno_500g","packshots/frijol_canario_costeno_500g.png",A.a(["frijol","frejol","canario","costeno","menestra","500g"],g9),c8,"Frijol Canario Coste\xf1o Bolsa 500g"),A.S(c9,A.a(["7758003087193"],g9),"arveja_partida_costeno_500g","packshots/arveja_partida_costeno_500g.png",A.a(["arveja","partida","costeno","menestra","500g"],g9),c8,"Arveja Partida Coste\xf1o Bolsa 500g"),A.S(c9,A.a(["7758003370110"],g9),"garbanzo_costeno_500g","packshots/garbanzo_costeno_500g.png",A.a(["garbanzo","costeno","menestra","500g"],g9),c8,"Garbanzo Coste\xf1o Bolsa 500g"),A.S(c9,A.a(["7750243227247"],g9),"harina_blanca_flor_1kg","packshots/harina_blanca_flor_1kg.png",A.a(["harina","blanca","flor","preparada","1kg"],g9),"Blanca Flor","Harina Preparada Blanca Flor Bolsa 1kg"),A.S(d6,A.a(["7613030498698"],g9),"manjar_nestle_200g","packshots/manjar_nestle_200g.png",A.a(["manjar","blanco","dulce","leche","nestle","200g"],g9),c3,"Manjar Blanco Nestl\xe9 Doypack 200g"),A.S(c2,A.a(["7750151009614"],g9),"yogur_laive_fresa_800g","packshots/yogur_laive_fresa_800g.png",A.a(["yogur","yogurt","laive","fresa","800g"],g9),c7,"Yogur Frutado Laive Fresa Botella 800g"),A.S(d6,A.a(["8445291642126"],g9),"mini_paneton_donofrio_80g","packshots/mini_paneton_donofrio_80g.png",A.a(["paneton","mini","donofrio","80g"],g9),d8,"Mini Panet\xf3n D'Onofrio Bolsa 80g"),A.S(e4,A.a(["7501032938215"],g9),"ambientador_glade_lavanda","packshots/ambientador_glade_lavanda.png",A.a(["glade","ambientador","aerosol","lavanda","400ml"],g9),"Glade","Ambientador Glade Aerosol Campos de Lavanda 400ml"),A.S(e7,A.a(["7751493010139"],g9),"panales_huggies_g","packshots/panales_huggies_g.png",A.a(["panales","huggies","natural","care","bebe","talla"],g9),"Huggies","Pa\xf1ales Huggies Natural Care Talla G x66"),A.S(e7,A.a(["7759185011327"],g9),"panales_babysec_g","packshots/panales_babysec_g.png",A.a(["panales","babysec","premium","bebe"],g9),"Babysec","Pa\xf1ales Babysec Super Premium Talla G x66"),A.S(e7,A.a(["7702031291565"],g9),"shampoo_johnsons_baby","packshots/shampoo_johnsons_baby.png",A.a(["shampoo","johnsons","baby","bebe","200ml"],g9),"Johnson's","Shampoo Original Johnson's Baby 200ml"),A.S(e7,A.a(["7702010921681"],g9),"jabon_protex_avena_x6","packshots/jabon_protex_avena_x6.png",A.a(["jabon","protex","antibacterial","avena"],g9),"Protex","Jab\xf3n Protex Antibacterial Avena Pack x6"),A.S(e7,A.a(["7500435116800"],g9),"gillette_prestobarba3","packshots/gillette_prestobarba3.png",A.a(["gillette","prestobarba","afeitar","rastrillo"],g9),"Gillette","M\xe1quina de Afeitar Gillette Prestobarba 3"),A.S(e7,A.a(["7506306237315"],g9),"shampoo_sedal_ceramidas","packshots/shampoo_sedal_ceramidas.png",A.a(["shampoo","sedal","ceramidas","340ml"],g9),"Sedal","Shampoo Sedal Ceramidas 340ml"),A.S(e7,A.a(["7702035800664"],g9),"listerine_cool_mint","packshots/listerine_cool_mint.png",A.a(["listerine","enjuague","bucal","menta","180ml"],g9),"Listerine","Enjuague Bucal Listerine Cool Mint 180ml"),A.S(e7,A.a(["7804653341656"],g9),"papel_toalla_gigante","packshots/papel_toalla_gigante.png",A.a(["papel","toalla","gigante","doble","hoja"],g9),"Home Care","Papel Toalla Doble Hoja Gigante"),A.S(d6,A.a(["7750463001733"],g9),"cafe_altomayo_450g","packshots/cafe_altomayo_450g.png",A.a(["cafe","altomayo","molido","clasico","450g"],g9),"Altomayo","Caf\xe9 Molido Altomayo Cl\xe1sico 450g"),A.S(d6,A.a(["7752087129305"],g9),"cafe_kirma_180g","packshots/cafe_kirma_180g.png",A.a(["cafe","kirma","instantaneo","180g"],g9),"Kirma","Caf\xe9 Instant\xe1neo Kirma Cl\xe1sico 180g"),A.S(d6,A.a(["8445292127240"],g9),"cebada_ecco_170g","packshots/cebada_ecco_170g.png",A.a(["ecco","cebada","nestle","170g"],g9),"Ecco","Cebada Instant\xe1nea Ecco 170g"),A.S(d6,A.a(["7752748011963"],g9),"cocoa_winters_360g","packshots/cocoa_winters_360g.png",A.a(["cocoa","winters","cacao","360g"],g9),"Winter's","Cocoa Winter's Lata 360g"),A.S(d6,A.a(["7758574004605"],g9),"avena_quaker_200g","packshots/avena_quaker_200g.png",A.a(["avena","quaker","tradicional","200g"],g9),"Quaker","Avena Quaker Tradicional Bolsa 200g"),A.S(d6,A.a(["7759826001670"],g9),"cereal_angel_flakes_1kg","packshots/cereal_angel_flakes_1kg.png",A.a(["cereal","angel","flakes","maiz","1kg"],g9),"\xc1ngel","Cereal \xc1ngel Flakes Bolsa 1kg"),A.S(d6,A.a(["2050000442971"],g9),"mermelada_fanny_700g","packshots/mermelada_fanny_700g.png",A.a(["mermelada","fanny","fresa","700g"],g9),"Fanny","Mermelada Fanny Fresa Pote 700g"),A.S(c2,A.a(["7751271031653"],g9),"mantequilla_gloria_90g","packshots/mantequilla_gloria_90g.png",A.a(["mantequilla","gloria","barra","90g"],g9),c1,"Mantequilla con Sal Gloria Barra 90g"),A.S(d6,A.a(["7750477080007"],g9),"te_mccolins_canela_clavo","packshots/te_mccolins_canela_clavo.png",A.a(["te","mccolins","canela","clavo","infusion"],g9),"McColin's","T\xe9 Canela y Clavo McColin's Caja x100"),A.S(c9,A.a(["7754487000000"],g9),"ajinomoto_sazonador_100g","packshots/ajinomoto_sazonador_100g.png",A.a(["ajinomoto","sazonador","umami","100g"],g9),f1,"Sazonador Ajinomoto Frasco 100g"),A.S(c9,A.a(["7754487000345"],g9),"dona_gusta_gallina_x6","packshots/dona_gusta_gallina_x6.png",A.a(["dona","gusta","gallina","caldo","sazonador"],g9),f8,"Caldo Do\xf1a Gusta Gallina Pack x6"),A.S(c9,A.a(["7754487000352"],g9),"dona_gusta_carne_x6","packshots/dona_gusta_carne_x6.png",A.a(["dona","gusta","carne","caldo","sazonador"],g9),f8,"Caldo Do\xf1a Gusta Carne Pack x6"),A.S(c9,A.a(["7753121000383"],g9),"sibarita_pimienta_40g","packshots/sibarita_pimienta_40g.png",A.a(["sibarita","pimienta","negra","condimento"],g9),f9,"Pimienta Negra Molida Sibarita 40g"),A.S(c9,A.a(["7753121004015"],g9),"sibarita_comino_x6","packshots/sibarita_comino_x6.png",A.a(["sibarita","comino","condimento"],g9),f9,"Comino Molido Sibarita Pack x6 Sobres"),A.S(c9,A.a(["7753121003855"],g9),"sibarita_palillo_57g","packshots/sibarita_palillo_57g.png",A.a(["sibarita","palillo","curcuma","condimento"],g9),f9,"Palillo Sibarita Sobre 57g"),A.S(c9,A.a(["7750885003469"],g9),"salsa_pomarola_145g","packshots/salsa_pomarola_145g.png",A.a(["pomarola","salsa","tomate","tuco","145g"],g9),"Pomarola","Salsa de Tomate Pomarola Doypack 145g"),A.S(c9,A.a(["7751158187893"],g9),"duraznos_aconcagua_820g","packshots/duraznos_aconcagua_820g.png",A.a(["duraznos","aconcagua","almibar","conserva","820g"],g9),"Aconcagua","Duraznos en Alm\xedbar Aconcagua Lata 820g"),A.S(c9,A.a(["7755139002816"],g9),"arroz_paisana_1kg","packshots/arroz_paisana_1kg.png",A.a(["arroz","paisana","superior","1kg"],g9),"Paisana","Arroz Superior Paisana Bolsa 1kg"),A.S(c9,A.a(["2050044298305"],g9),"aceite_primor_twopack","packshots/aceite_primor_twopack.png",A.a(["aceite","primor","twopack","pack","900ml"],g9),d0,"Twopack Aceite Vegetal Primor Cl\xe1sico 2x900ml"),A.S(e4,A.a(["7750243057448"],g9),"jabon_bolivar_limon_190g","packshots/jabon_bolivar_limon_190g.png",A.a(["jabon","bolivar","limon","ropa","190g"],g9),e3,"Jab\xf3n para Ropa Bol\xedvar Lim\xf3n 190g"),A.S(e4,A.a(["7706800766513"],g9),"insecticida_raid_aerosol","packshots/insecticida_raid_aerosol.png",A.a(["raid","insecticida","aerosol","mata","cucarachas"],g9),"Raid","Insecticida Raid Aerosol Acci\xf3n Total"),A.S(e4,A.a(["7751851008167"],g9),"desinfectante_sapolio_pino","packshots/desinfectante_sapolio_pino.png",A.a(["sapolio","desinfectante","pino","galon","limpiador"],g9),e5,"Desinfectante Limpiador Sapolio Pino Gal\xf3n 3.78L"),A.S(e4,A.a(["7750243079136"],g9),"detergente_marsella_4kg","packshots/detergente_marsella_4kg.png",A.a(["marsella","detergente","ropa","4kg"],g9),"Marsella","Detergente Marsella Amazon\xeda Tropical 4kg"),A.S(f3,A.a(["7613287613455"],g9),"dogui_adulto_8kg","packshots/dogui_adulto_8kg.png",A.a(["dogui","perro","adulto","saco","8kg","mascota"],g9),"Dogui","Comida para Perro Dogui Adulto Saco 8kg"),A.S(f3,A.a(["7896029022252"],g9),"pedigree_cachorro_pollo_100g","packshots/pedigree_cachorro_pollo_100g.png",A.a(["pedigree","cachorro","sobre","pollo","100g","perro"],g9),f5,"Sobre Pedigree Cachorro Pollo en Salsa 100g"),A.S(f3,A.a(["7896029046609"],g9),"whiskas_sobre_carne_85g","packshots/whiskas_sobre_carne_85g.png",A.a(["whiskas","gato","sobre","carne","85g","mascota"],g9),"Whiskas","Sobre Whiskas Gato Adulto Carne 85g"),A.S(f3,A.a(["7891000120781"],g9),"felix_sobre_atun_85g","packshots/felix_sobre_atun_85g.png",A.a(["felix","purina","gato","sobre","atun","85g"],g9),"Felix","Sobre Purina Felix Gato Adulto At\xfan 85g"),A.S(a9,A.a(["7750533001083"],g9),"pisco_tabernero_quebranta_700ml","$_basePath/pisco_tabernero_quebranta_700ml.png",A.a(["pisco tabernero","pisco quebranta","tabernero quebranta"],g9),b7,"Pisco Puro Quebranta Tabernero 700ml"),A.S(a9,A.a(["7758218000024"],g9),"pisco_queirolo_acholado_750ml","$_basePath/pisco_queirolo_acholado_750ml.png",A.a(["pisco acholado","queirolo acholado","santiago queirolo acholado"],g9),b6,"Pisco Santiago Queirolo Acholado 750ml"),A.S(a9,A.a(["7751738445672"],g9),"ron_cartavio_black_1l","$_basePath/ron_cartavio_black_1l.png",A.a(["ron cartavio 1l","cartavio black 1 litro"],g9),b5,b4),A.S(a9,A.a(["26964861006"],g9),"ron_flor_de_cana_spresso_750ml","$_basePath/ron_flor_de_cana_spresso_750ml.png",A.a(["flor de cana","ron flor de cana","ron spresso"],g9),"Flor de Ca\xf1a","Ron Flor de Ca\xf1a Spresso 750ml"),A.S(a9,A.a(["7758218000161"],g9),"vino_queirolo_borgona_x2","$_basePath/vino_queirolo_borgona_x2.png",A.a(["vino queirolo","borgona queirolo","santiago queirolo borgona"],g9),b6,"Vino Santiago Queirolo Borgo\xf1a Pack x2 750ml"),A.S(a9,A.a(["7804340901057"],g9),"vino_tarapaca_gran_reserva","$_basePath/vino_tarapaca_gran_reserva.png",A.a(["vino tarapaca","tarapaca gran reserva","carmenere tarapaca"],g9),"Tarapac\xe1","Vino Tinto Carm\xe9n\xe8re Tarapac\xe1 Gran Reserva 750ml"),A.S(a9,A.a(["7753749003339"],g9),"cerveza_cusquena_trigo_lata","$_basePath/cerveza_cusquena_trigo_lata.png",A.a(["cusquena trigo lata","cerveza cusquena trigo 355"],g9),b3,"Cerveza Cusque\xf1a Trigo Lata 355ml"),A.S(a9,A.a(["7753749003353"],g9),"cerveza_cusquena_negra_lata","$_basePath/cerveza_cusquena_negra_lata.png",A.a(["cusquena negra","cerveza cusquena negra"],g9),b3,"Cerveza Cusque\xf1a Negra Lata 355ml"),A.S(a9,A.a(["7750670012270"],g9),"cerveza_tres_cruces_sixpack","$_basePath/cerveza_tres_cruces_sixpack.png",A.a(["tres cruces","cerveza tres cruces"],g9),"Tres Cruces","Cerveza Tres Cruces Six-Pack Latas 355ml"),A.S(a9,A.a(["7753749008396"],g9),"cerveza_budweiser_sixpack","$_basePath/cerveza_budweiser_sixpack.png",A.a(["budweiser","cerveza budweiser"],g9),"Budweiser","Cerveza Budweiser Six-Pack Latas 355ml"),A.S(a9,A.a(["7753749009072"],g9),"cerveza_pilsen_fresh_305ml","$_basePath/cerveza_pilsen_fresh_305ml.png",A.a(["pilsen fresh","cerveza pilsen fresh"],g9),b1,"Cerveza Pilsen Callao Fresh Botella 305ml"),A.S(a9,A.a(["849806005860"],g9),"four_loko_purple_591ml","$_basePath/four_loko_purple_591ml.png",A.a(["four loko purple","four loko 591"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Purple Lata 591ml"),A.S(a9,A.a(["7755321001481"],g9),"porton_chilcano_mango_355ml","$_basePath/porton_chilcano_mango_355ml.png",A.a(["porton chilcano","chilcano mango","chilcano porton"],g9),"Port\xf3n","Chilcano Port\xf3n Mango Lata 355ml"),A.S(p,A.a(["9002490100094"],g9),"red_bull_250ml","$_basePath/red_bull_250ml.png",A.a(["red bull 250","red bull lata 250"],g9),f,"Bebida Energizante Red Bull Lata 250ml"),A.S(p,A.a(["70847038672"],g9),"monster_mango_loco_473ml","$_basePath/monster_mango_loco_473ml.png",A.a(["monster mango loco","mango loco"],g9),a1,"Bebida Energizante Monster Mango Loco Lata 473ml"),A.S(p,A.a(["7751655000602"],g9),"gatorade_mandarina_500ml","$_basePath/gatorade_mandarina_500ml.png",A.a(["gatorade mandarina","gatorade naranja"],g9),a7,"Bebida Rehidratante Gatorade Mandarina 500ml"),A.S(p,A.a(["7750670012478"],g9),"free_tea_durazno_500ml","$_basePath/free_tea_durazno_500ml.png",A.a(["free tea durazno","te helado durazno"],g9),g0,"T\xe9 Helado Free Tea Durazno 500ml"),A.S(p,A.a(["7750670012164"],g9),"free_tea_limon_450ml","$_basePath/free_tea_limon_450ml.png",A.a(["free tea limon","te helado limon"],g9),g0,"T\xe9 Helado Free Tea Lim\xf3n 450ml"),A.S(p,A.a(["2050044370162"],g9),"pulp_durazno_15l","$_basePath/pulp_durazno_15l.png",A.a(["pulp 1.5","pulp durazno 1.5"],g9),a4,"Bebida de Durazno Pulp Botella 1.5 Litros"),A.S(p,A.a(["7751271038515"],g9),"tampico_citrus_600ml","$_basePath/tampico_citrus_600ml.png",A.a(["tampico 600","tampico citrus 600"],g9),a6,"Bebida de Frutas Tampico Citrus Punch 600ml"),A.S(p,A.a(["7750182002196"],g9),"schweppes_ginger_ale_15l","$_basePath/schweppes_ginger_ale_15l.png",A.a(["schweppes","schweppes ginger ale"],g9),"Schweppes","Gaseosa Schweppes Ginger Ale 1.5 Litros"),A.S(e7,A.a(["7702026174064"],g9),"toallas_nosotras_invisible_x30","$_basePath/toallas_nosotras_invisible_x30.png",A.a(["nosotras invisible","nosotras 30","toallas nosotras x30"],g9),"Nosotras","Toallas Higi\xe9nicas Nosotras Invisible x30"),A.S(e7,A.a(["7751493009867"],g9),"toallas_kotex_nocturna_x12","$_basePath/toallas_kotex_nocturna_x12.png",A.a(["kotex","toallas kotex","kotex nocturna"],g9),"Kotex","Toallas Higi\xe9nicas Kotex Nocturna Discreta x12"),A.S(e7,A.a(["7506306247093"],g9),"desodorante_dove_aerosol_250ml","$_basePath/desodorante_dove_aerosol_250ml.png",A.a(["desodorante dove","dove aerosol"],g9),"Dove","Desodorante Dove Original Aerosol 250ml"),A.S(e7,A.a(["4006000129402"],g9),"crema_nivea_regeneracion_400ml","$_basePath/crema_nivea_regeneracion_400ml.png",A.a(["crema nivea","nivea regeneracion","nivea 400ml"],g9),"Nivea","Crema Corporal Nivea Regeneraci\xf3n Intensiva 400ml"),A.S(e7,A.a(["7759185012362"],g9),"papel_higienico_elite_xl_x12","$_basePath/papel_higienico_elite_xl_x12.png",A.a(["papel elite x12","elite resistente xl"],g9),e8,"Papel Higi\xe9nico Elite Resistente XL Pack x12"),A.S(e7,A.a(["7757310009188"],g9),"alcohol_medicinal_hersil_1l","$_basePath/alcohol_medicinal_hersil_1l.png",A.a(["alcohol medicinal","alcohol hersil","alcohol 70"],g9),"Hersil","Alcohol Medicinal 70\xb0 Hersil Botella 1 Litro"),A.S(e7,A.a(["7750215091647"],g9),"agua_oxigenada_portugal_1l","$_basePath/agua_oxigenada_portugal_1l.png",A.a(["agua oxigenada","oxigenada portugal"],g9),"Portugal","Agua Oxigenada Portugal 10V Botella 1 Litro"),A.S(e7,A.a(["7751370000086"],g9),"algodon_hidrofilo_100g","$_basePath/algodon_hidrofilo_100g.png",A.a(["algodon hidrofilo","algodon zig zag"],g9),"Family Care","Algod\xf3n Hidr\xf3filo en Zig Zag Family Care 100g"),A.S(e7,A.a(["7702003469305"],g9),"curitas_transpiel_x20","$_basePath/curitas_transpiel_x20.png",A.a(["curitas","curitas transpiel","banditas"],g9),"Curitas","Curitas Transpiel Caja x20 unidades"),A.S(e4,A.a(["41333588640"],g9),"pilas_duracell_aa_x8","$_basePath/pilas_duracell_aa_x8.png",A.a(["pilas duracell aa","duracell aa"],g9),g1,"Pilas Alcalinas Duracell AA Pack x8"),A.S(e4,A.a(["41333424019"],g9),"pilas_duracell_aaa_x4","$_basePath/pilas_duracell_aaa_x4.png",A.a(["pilas duracell aaa","duracell aaa"],g9),g1,"Pilas Alcalinas Duracell AAA Pack x4"),A.S(d7,A.a(["7506105616076"],g9),"chicle_trident_freshmint_x18","$_basePath/chicle_trident_freshmint_x18.png",A.a(["trident","chicle trident","trident freshmint"],g9),"Trident","Chicle Trident Freshmint Botella x18"),A.S(d7,A.a(["7613031328536"],g9),"beso_de_moza_caja_x20","$_basePath/beso_de_moza_caja_x20.png",A.a(["beso de moza","beso de moza nestle"],g9),c3,"Beso de Moza Vainilla Nestl\xe9 Caja x20"),A.S(d7,A.a(["7758102004947"],g9),"chupete_globo_pop_x24","$_basePath/chupete_globo_pop_x24.png",A.a(["globo pop","chupete globo pop","chupetin"],g9),"Globo Pop","Chupete Globo Pop Surtido Bolsa x24"),A.S(d7,A.a(["7750885024860"],g9),"chocolate_vizzio_costa","$_basePath/chocolate_vizzio_costa.png",A.a(["vizzio","chocolate vizzio"],g9),f0,"Chocolate con Almendras Vizzio Costa 19.2g"),A.S(d7,A.a(["7750243031318"],g9),"galleta_glacitas_toffee_x6","packshots/galleta_glacitas_toffee_x6.png",A.a(["glacitas sixpack","glacitas x6"],g9),d9,"Galletas Glacitas Toffee Six-Pack"),A.S(d7,A.a(["7750243031455","7750243031486","7750243031448","7750243031479"],g9),"galleta_glacitas","packshots/galleta_glacitas.png",A.a(["glacitas","glacitas toffee","glacitas choconieve","glacitas fresa","glacitas chocolate"],g9),d9,"Galleta Glacitas Toffee 32g"),A.S(d7,A.a(["7750243082693"],g9),"galleta_choco_bum","packshots/galleta_choco_bum.png",A.a(["choco bum","choco \xa1bum!","chocobum","galleta choco bum"],g9),d9,"Galleta Choco \xa1Bum! 33g"),A.S(d7,A.a(["7750243077484"],g9),"galleta_tentacion_choc_x6","$_basePath/galleta_tentacion_choc_x6.png",A.a(["tentacion sixpack","galleta tentacion x6"],g9),d9,"Galletas Tentaci\xf3n Chocolate Six-Pack"),A.S(d7,A.a(["7750885434645"],g9),"wafer_nik_chocolate_x6","$_basePath/wafer_nik_chocolate_x6.png",A.a(["wafer nik","nik costa","galleta nik"],g9),f0,"Wafers Nik Costa Chocolate Pack x6"),A.S(d7,A.a(["7750885003681"],g9),"caramelos_ambrosoli_limon_350g","$_basePath/caramelos_ambrosoli_limon_350g.png",A.a(["ambrosoli","caramelos ambrosoli","cocoroko"],g9),e1,"Caramelos Ambrosoli Cocoroko Lim\xf3n Bolsa 350g"),A.S(e2,A.a(["7750946007566"],g9),"nuggets_san_fernando_x10","$_basePath/nuggets_san_fernando_x10.png",A.a(["nuggets","nuggets san fernando","pollo congelado"],g9),c4,"Nuggets de Pollo San Fernando Safari x10"),A.S(e2,A.a(["7550946003636"],g9),"hamburguesa_san_fernando_x14","$_basePath/hamburguesa_san_fernando_x14.png",A.a(["hamburguesa san fernando","hamburguesa casera"],g9),c4,"Hamburguesa San Fernando La Casera x14"),A.S(e2,A.a(["7752346006392"],g9),"hamburguesa_otto_kunz_600g","$_basePath/hamburguesa_otto_kunz_600g.png",A.a(["hamburguesa otto kunz","parrillera otto kunz"],g9),g2,"Mini Hamburguesa Parrillera Otto Kunz 600g"),A.S(e2,A.a(["8711571093385"],g9),"papas_prefritas_750g","$_basePath/papas_prefritas_750g.png",A.a(["papas prefritas","papas congeladas","lamb weston"],g9),"Lamb Weston","Papas Prefritas Lamb Weston Original 750g"),A.S(e2,A.a(["614143278426"],g9),"tequenos_queso_x12","$_basePath/tequenos_queso_x12.png",A.a(["tequenos","tequenos queso","congelados"],g9),"Teque Cheese","Teque\xf1os Rellenos de Queso Teque Cheese x12"),A.S(e2,A.a(["7613036713566"],g9),"helado_peziduri_lucuma_900ml","$_basePath/helado_peziduri_lucuma_900ml.png",A.a(["peziduri lucuma","helado lucuma","peziduri 900ml"],g9),d8,"Helado Peziduri L\xfacuma D'Onofrio 900ml"),A.S(e2,A.a(["7752087232111"],g9),"helado_peziduri_chocolate_900ml","$_basePath/helado_peziduri_chocolate_900ml.png",A.a(["peziduri chocolate","helado chocolate"],g9),d8,"Helado Peziduri Chocolate D'Onofrio 900ml"),A.S(c5,A.a(["7752346005098"],g9),"jamon_ingles_braedt_200g","$_basePath/jamon_ingles_braedt_200g.png",A.a(["jamon ingles braedt","jamon braedt"],g9),c6,"Jam\xf3n Ingl\xe9s Braedt Paquete 200g"),A.S(c5,A.a(["7750302725066"],g9),"jamon_ingles_otto_kunz_200g","$_basePath/jamon_ingles_otto_kunz_200g.png",A.a(["jamon ingles otto kunz","jamon otto kunz"],g9),g2,"Jam\xf3n Ingl\xe9s Otto Kunz Paquete 200g"),A.S(c5,A.a(["7752346008792"],g9),"salchicha_frankfurt_otto_280g","$_basePath/salchicha_frankfurt_otto_280g.png",A.a(["salchicha frankfurt","frankfurter otto kunz"],g9),g2,"Salchicha Frankfurter Alem\xe1n Otto Kunz 280g"),A.S(c5,A.a(["7752346008563"],g9),"cabanossi_otto_kunz","$_basePath/cabanossi_otto_kunz.png",A.a(["cabanossi","cabanossi otto kunz"],g9),g2,"Cabanossi Otto Kunz Unidad"),A.S(c2,A.a(["7622201426170"],g9),"queso_philadelphia_150g","$_basePath/queso_philadelphia_150g.png",A.a(["queso crema","philadelphia","queso philadelphia"],g9),"Kraft","Queso Crema Philadelphia Original 150g"),A.S(c2,A.a(["7751271009706"],g9),"queso_edam_bonle_185g","$_basePath/queso_edam_bonle_185g.png",A.a(["queso edam bonle","queso bonle tajado"],g9),"Bonl\xe9","Queso Edam Bonl\xe9 Tajado 185g"),A.S(c2,A.a(["7751271036290"],g9),"leche_gloria_uht_946ml","$_basePath/leche_gloria_uht_946ml.png",A.a(["leche gloria uht","leche gloria caja 1l"],g9),c1,"Leche Entera UHT Gloria Caja 946ml"),A.S(c2,A.a(["7750151008945"],g9),"leche_laive_sin_lactosa_400g","$_basePath/leche_laive_sin_lactosa_400g.png",A.a(["leche laive","laive sin lactosa"],g9),c7,"Leche Concentrada Sin Lactosa Laive Botella 400g"),A.S(c2,A.a(["7613036500715"],g9),"crema_leche_nestle_300g","$_basePath/crema_leche_nestle_300g.png",A.a(["crema de leche nestle","crema leche lata"],g9),c3,"Crema de Leche Nestl\xe9 Lata 300g"),A.S(c2,A.a(["7751271038683"],g9),"crema_leche_gloria_946ml","$_basePath/crema_leche_gloria_946ml.png",A.a(["crema de leche gloria","crema leche 1l"],g9),c1,"Crema de Leche Gloria Caja 946ml"),A.S(c2,A.a(["7751271037846"],g9),"yogur_gloria_griego_mango_800g","$_basePath/yogur_gloria_griego_mango_800g.png",A.a(["yogur griego","yogurt griego gloria","griego mango"],g9),c1,"Yogur Griego Gloria Mango 800g"),A.S(c9,A.a(["7750243082341"],g9),"fideos_don_vittorio_codo_225g","$_basePath/fideos_don_vittorio_codo_225g.png",A.a(["codo rayado","fideos codo don vittorio"],g9),d3,"Fideos Codo Rayado Don Vittorio 225g"),A.S(c9,A.a(["7750243082365"],g9),"fideos_don_vittorio_tornillo_250g","$_basePath/fideos_don_vittorio_tornillo_250g.png",A.a(["fideos tornillo","tornillo don vittorio"],g9),d3,"Fideos Tornillo Don Vittorio 250g"),A.S(c9,A.a(["7750243017329"],g9),"fideos_cabello_angel_250g","$_basePath/fideos_cabello_angel_250g.png",A.a(["cabello de angel","fideos cabello angel"],g9),d3,"Fideos Cabello de \xc1ngel Don Vittorio 250g"),A.S(c9,A.a(["7750885289016"],g9),"fideos_molitalia_tricolor_235g","$_basePath/fideos_molitalia_tricolor_235g.png",A.a(["tornillo tricolor","fideos molitalia tricolor"],g9),d1,"Fideos Tornillo Tricolor Molitalia 235g"),A.S(c9,A.a(["7754725057223"],g9),"arroz_valle_norte_750g","$_basePath/arroz_valle_norte_750g.png",A.a(["arroz valle norte","valle norte extra"],g9),"Valle Norte","Arroz Gran Reserva Extra Valle Norte 750g"),A.S(c9,A.a(["7758003370127"],g9),"maiz_pop_corn_costeno_500g","$_basePath/maiz_pop_corn_costeno_500g.png",A.a(["maiz pop corn","canchita pop corn","pop corn costeno"],g9),c8,"Ma\xedz Pop Corn Coste\xf1o Bolsa 500g"),A.S(c9,A.a(["7755139054594"],g9),"quinua_costeno_500g","$_basePath/quinua_costeno_500g.png",A.a(["quinua","quinua costeno"],g9),c8,"Quinua Coste\xf1o Bolsa 500g"),A.S(c9,A.a(["7752414000314"],g9),"aceite_oliva_el_olivar_500ml","$_basePath/aceite_oliva_el_olivar_500ml.png",A.a(["aceite de oliva","el olivar","oliva extra virgen"],g9),"El Olivar","Aceite de Oliva Extra Virgen El Olivar 500ml"),A.S(c9,A.a(["7758651000216"],g9),"vinagre_blanco_venturo_600ml","$_basePath/vinagre_blanco_venturo_600ml.png",A.a(["vinagre blanco","vinagre venturo blanco"],g9),"Venturo","Vinagre Blanco Venturo Botella 600ml"),A.S(c9,A.a(["2050000002311"],g9),"salsa_ostion_panda_510g","$_basePath/salsa_ostion_panda_510g.png",A.a(["salsa de ostion","ostion panda","chifa"],g9),"Lee Kum Kee","Salsa de Osti\xf3n Panda Lee Kum Kee 510g"),A.S(c9,A.a(["88169093767"],g9),"sopa_maggi_criolla_60g","$_basePath/sopa_maggi_criolla_60g.png",A.a(["sopa maggi","sopa criolla","maggi gallina"],g9),"Maggi","Sopa Criolla Maggi Gallina con Fideos 60g"),A.S(c9,A.a(["7752230004428"],g9),"gelatina_universal_fresa_130g","$_basePath/gelatina_universal_fresa_130g.png",A.a(["gelatina universal","gelatina fresa"],g9),"Universal","Gelatina Universal Fresa Sobre 130g"),A.S(c9,A.a(["7622201500276"],g9),"flan_royal_vainilla_80g","$_basePath/flan_royal_vainilla_80g.png",A.a(["flan royal","flan vainilla"],g9),g3,"Flan en Polvo Royal Vainilla 80g"),A.S(c9,A.a(["7622210091505"],g9),"mazamorra_morada_royal_140g","$_basePath/mazamorra_morada_royal_140g.png",A.a(["mazamorra morada","mazamorra royal"],g9),g3,"Mazamorra Morada en Polvo Royal 140g"),A.S(c9,A.a(["7622300051822"],g9),"polvo_hornear_royal_20g","$_basePath/polvo_hornear_royal_20g.png",A.a(["polvo de hornear","polvo hornear royal"],g9),g3,"Polvo para Hornear Royal Sobre 20g"),A.S(c9,A.a(["7750243069922"],g9),"esencia_vainilla_umsha_90ml","$_basePath/esencia_vainilla_umsha_90ml.png",A.a(["esencia de vainilla","vainilla umsha"],g9),"Umsha","Esencia de Vainilla Umsha Frasco 90ml"),A.S(d6,A.a(["7750727116074"],g9),"pan_hamburguesa_bimbo_x8","$_basePath/pan_hamburguesa_bimbo_x8.png",A.a(["pan hamburguesa","pan bimbo hamburguesa"],g9),d5,"Pan para Hamburguesa Bimbo Bolsa x8"),A.S(d6,A.a(["7750727005026"],g9),"pan_hotdog_bimbo_x8","$_basePath/pan_hotdog_bimbo_x8.png",A.a(["pan hot dog","pan bimbo hot dog"],g9),d5,"Pan para Hot Dog Bimbo Bolsa x8"),A.S(d6,A.a(["7750727000298"],g9),"tostadas_bimbo_x10","$_basePath/tostadas_bimbo_x10.png",A.a(["tostadas bimbo","tostadas clasicas"],g9),d5,"Tostadas Cl\xe1sicas Bimbo Paquete x10"),A.S(c0,A.a(["38000184895"],g9),"pringles_crema_cebolla_109g","$_basePath/pringles_crema_cebolla_109g.png",A.a(["pringles crema cebolla","pringles verde"],g9),f7,"Papas Pringles Crema y Cebolla 109g"),A.S(c0,A.a(["38000183669"],g9),"pringles_bbq_158g","$_basePath/pringles_bbq_158g.png",A.a(["pringles bbq","pringles barbacoa"],g9),f7,"Papas Pringles Sabor BBQ 158g"),A.S(e4,A.a(["7806500221128"],g9),"servilletas_elite_coctel_x50","$_basePath/servilletas_elite_coctel_x50.png",A.a(["servilletas","servilletas elite"],g9),e8,"Servilletas Elite Premium C\xf3ctel x50"),A.S(e4,A.a(["7898553454851"],g9),"papel_aluminio_darnel","$_basePath/papel_aluminio_darnel.png",A.a(["papel aluminio","aluminio darnel"],g9),"Darnel","Papel Aluminio Darnel 45cm x 7.5m"),A.S(e4,A.a(["51111027790"],g9),"guantes_scotch_brite_m","$_basePath/guantes_scotch_brite_m.png",A.a(["guantes limpieza","guantes scotch brite"],g9),"Scotch-Brite","Guantes Multiuso Scotch-Brite Talla M"),A.S(e4,A.a(["2050000299698"],g9),"limpiavidrios_sapolio_650ml","$_basePath/limpiavidrios_sapolio_650ml.png",A.a(["limpiavidrios","limpiavidrios sapolio"],g9),e5,"Limpiavidrios Sapolio Aroma Lavanda 650ml"),A.S(g5,A.a(["POL001"],g9),"pollo_brasa_cuarto","packshots/pollo_brasa_cuarto.png",A.a(["pollo","brasa","cuarto","pecho","pierna","papas","ensalada","1/4"],g9),g4,"1/4 Pollo a la Brasa con Papas y Ensalada"),A.S(g5,A.a(["POL002"],g9),"pollo_brasa_medio","packshots/pollo_brasa_medio.png",A.a(["pollo","brasa","medio","papas","ensalada","1/2"],g9),g4,"1/2 Pollo a la Brasa con Papas y Ensalada"),A.S(g5,A.a(["POL003"],g9),"pollo_brasa_entero","packshots/pollo_brasa_entero.png",A.a(["pollo","brasa","entero","papas","ensalada","1 pollo"],g9),g4,"1 Pollo Entero a la Brasa con Papas y Ensalada"),A.S(g5,A.a(["POL004"],g9),"pollo_brasa_solo","packshots/pollo_brasa_solo.png",A.a(["pollo","brasa","solo","sin papas"],g9),g4,"1 Pollo a la Brasa Solo (Sin Papas ni Ensalada)"),A.S(g5,A.a(["POL005"],g9),"mostrito_especial","packshots/mostrito_especial.png",A.a(["mostrito","chaufa","pollo","papas","especial"],g9),g4,"Mostrito Especial (1/4 Pollo + Chaufa + Papas)"),A.S("Porciones y Guarniciones",A.a(["POL006"],g9),"papas_fritas_porcion","packshots/papas_fritas_porcion.png",A.a(["papas","fritas","amarillas","porcion","papas fritas"],g9),g4,"Porci\xf3n de Papas Fritas Amarillas"),A.S("Bebidas y Gaseosas",A.a(["POL009"],g9),"chicha_morada_jarra","packshots/chicha_morada_jarra.png",A.a(["chicha","morada","jarra","1l","1 litro"],g9),g4,"Jarra de Chicha Morada Casera 1 Litro"),A.S("Salsas y Cremas",A.a(["POL013"],g9),"salsas_aji_pollero","packshots/salsas_aji_pollero.png",A.a(["aji","pollero","crema","salsa","extra"],g9),g4,"Porci\xf3n de Crema de Aj\xed Pollero Extra"),A.S("Combos Familiares",A.a(["POL014"],g9),"combo_familiar_polleria","packshots/combo_familiar_polleria.png",A.a(["combo","familiar","banquete","pollo"],g9),g4,"Combo Banquete Familiar (1 Pollo + Papas + Ensalada + Gaseosa 1.5L)"),A.S(g7,A.a(["CHF001"],g9),"chifa_chaufa_pollo","packshots/chifa_chaufa_pollo.png",A.a(["chaufa","pollo","arroz","chifa","clasico"],g9),g6,"Arroz Chaufa de Pollo Cl\xe1sico"),A.S(g7,A.a(["CHF002"],g9),"chifa_chaufa_carne","packshots/chifa_chaufa_carne.png",A.a(["chaufa","carne","res","arroz","chifa"],g9),g6,"Arroz Chaufa de Carne de Res"),A.S(g7,A.a(["CHF003"],g9),"chifa_aeropuerto","packshots/chifa_aeropuerto.png",A.a(["aeropuerto","fideo","chaufa","pollo","chifa"],g9),g6,"Aeropuerto Especial de Pollo"),A.S(g7,A.a(["CHF004"],g9),"chifa_tallarin_saltado","packshots/chifa_tallarin_saltado.png",A.a(["tallarin","saltado","pollo","chifa"],g9),g6,"Tallar\xedn Saltado de Pollo en Trozos"),A.S("Especialidades y Platos Fuertes",A.a(["CHF005"],g9),"chifa_chi_jau_kay","packshots/chifa_chi_jau_kay.png",A.a(["chi jau kay","chijaukay","pollo","chaufa"],g9),g6,"Pollo Chi Jau Kay con Arroz Chaufa"),A.S("Pollo Broaster y Frito",A.a(["FF001"],g9),"fastfood_broaster","packshots/fastfood_broaster.png",A.a(["broaster","pollo broaster","crujiente","pecho","pierna","1/4"],g9),g8,"1/4 Pollo Broaster Crujiente con Papas y Ensalada"),A.S("Salchipapas y Piqueos",A.a(["FF003"],g9),"fastfood_salchipapa_clasica","packshots/fastfood_salchipapa_clasica.png",A.a(["salchipapa","salchipapas","hot dog","papas"],g9),g8,"Salchipapa Cl\xe1sica con Papas Fritas y Hot Dog")],t.UU)})
+return A.a([A.Q(p,A.a(["7750106000025"],g9),"coca_cola_500ml",o,A.a(["500ml","coca","cola","gaseosa","original","sabor"],g9),q,"Coca Cola Sabor Original 500ml"),A.Q(p,A.a(["7751234567890","7750106002024","7750182001250"],g9),"coca_cola_3l","packshots/coca_cola_3l.png",A.a(["3l","3lt","3litros","coca","cola","gaseosa","original","familiar"],g9),q,"Coca Cola Sabor Original 3 Litros"),A.Q(p,A.a(["7750106001010","7750106000018"],g9),"inka_kola_500ml",m,A.a(["500ml","dorada","gaseosa","inca","kola","original"],g9),n,"Inca Kola Sabor Original 500ml"),A.Q(p,A.a(["7750106000013","7750182001243"],g9),"inka_kola_3l","packshots/inka_kola_3l.png",A.a(["3l","3lt","3litros","dorada","gaseosa","inca","kola","original","familiar"],g9),n,"Inca Kola Sabor Original 3 Litros"),A.Q(p,A.a(["7750182220378","7750106004011"],g9),"fanta_500ml","packshots/fanta_500ml.png",A.a(["500ml","fanta","gaseosa","naranja"],g9),"Fanta","Gaseosa Fanta Naranja 500ml"),A.Q(p,A.a(["7750182495301","7750106004028"],g9),"fanta_3l","packshots/fanta_3l.png",A.a(["3l","3lt","3litros","fanta","gaseosa","naranja","familiar"],g9),"Fanta","Gaseosa Fanta Naranja 3 Litros"),A.Q(p,A.a(["7750182000321","7750106005018"],g9),"sprite_500ml","packshots/sprite_500ml.png",A.a(["500ml","gaseosa","lima","limon","sprite"],g9),"Sprite","Gaseosa Sprite Lima Lim\xf3n 500ml"),A.Q(p,A.a(["7750182000222","7750106005025"],g9),"sprite_3l","packshots/sprite_3l.png",A.a(["3l","3lt","3litros","gaseosa","lima","limon","sprite","familiar"],g9),"Sprite","Gaseosa Sprite Lima Lim\xf3n 3 Litros"),A.Q(p,A.a(["7753749003186","7750106007012"],g9),"guarana",k,A.a(["450ml","backus","gaseosa","guarana"],g9),l,"Gaseosa Guaran\xe1 Backus 450ml"),A.Q(p,A.a(["7750670010238"],g9),"sporade",j,A.a(["625ml","bebida","rehidratante","sporade","tropical"],g9),"Sporade","Bebida Rehidratante Sporade Tropical 625ml"),A.Q(p,A.a(["7750670010412"],g9),"cifrut",i,A.a(["3l","3litros","citrus","punch","cifrut","frutas","bebida"],g9),"Cifrut","Bebida de Frutas Cifrut Citrus Punch 3 Litros"),A.Q(p,A.a(["77530967","775117011953","775386598917","775544203715","775620527268"],g9),"agua_san_mateo","packshots/agua_san_mateo_600ml.png",A.a(["600ml","agua","gas","manantial","mateo","mineral","san","sin"],g9),"San Mateo","Agua Mineral San Mateo Sin Gas 600ml"),A.Q(p,A.a(["7750106003014","7750106003021"],g9),"agua_san_luis",g,A.a(["7l","7litros","agua","bidon","cano","gas","luis","mesa","san","sin"],g9),h,"Agua San Luis Sin Gas Bid\xf3n con Ca\xf1o 7 Litros"),A.Q(p,A.a(["90162602"],g9),"red_bull","packshots/red_bull.png",A.a(["355ml","bull","energizante","lata","red"],g9),f,"Bebida Energizante Red Bull Lata 355ml"),A.Q(p,A.a(["7750106001027"],g9),"inka_kola_1_5l","packshots/inka_kola.png",A.a(["1.5l","1.5lt","inka","kola","original","gaseosa"],g9),n,"Inca Kola Sabor Original 1.5 Litros"),A.Q(p,A.a(["7750106001034"],g9),"inka_kola_zero_500ml",m,A.a(["500ml","zero","sin azucar","inka","kola","gaseosa"],g9),n,"Inca Kola Sin Az\xfacar Zero 500ml"),A.Q(p,A.a(["7750106002017"],g9),"coca_cola_1_5l","packshots/coca_cola.png",A.a(["1.5l","1.5lt","coca","cola","original","gaseosa"],g9),q,"Coca Cola Sabor Original 1.5 Litros"),A.Q(p,A.a(["7750106000032"],g9),"coca_cola_zero_500ml",o,A.a(["500ml","zero","sin azucar","coca","cola","gaseosa"],g9),q,"Coca Cola Sin Az\xfacar Zero 500ml"),A.Q(p,A.a(["7753749003193"],g9),"guarana_3l",e,A.a(["3l","3lt","guarana","backus","familiar","gaseosa"],g9),l,"Gaseosa Guaran\xe1 Backus 3 Litros"),A.Q(p,A.a(["7750670010245"],g9),"sporade_maracuya",j,A.a(["625ml","sporade","maracuya","rehidratante","bebida"],g9),"Sporade","Bebida Rehidratante Sporade Maracuy\xe1 625ml"),A.Q(p,A.a(["7750670010429"],g9),"cifrut_500ml",i,A.a(["500ml","cifrut","citrus","punch","frutas","bebida"],g9),"Cifrut","Bebida de Frutas Cifrut Citrus Punch 500ml"),A.Q(p,A.a(["7750106003014"],g9),"agua_san_luis_625ml",g,A.a(["625ml","agua","san","luis","sin","gas","mesa"],g9),h,"Agua San Luis 625ml Sin Gas"),A.Q(p,A.a(["7750182000406"],g9),"pepsi_500ml","packshots/pepsi_500ml.png",A.a(["500ml","pepsi","gaseosa","original","sabor","negra"],g9),d,"Gaseosa Pepsi Sabor Original 500ml"),A.Q(p,A.a(["7750182000413"],g9),"pepsi_1_5l","packshots/pepsi.png",A.a(["1.5l","1.5lt","pepsi","gaseosa","original","mediana"],g9),d,"Gaseosa Pepsi Sabor Original 1.5 Litros"),A.Q(p,A.a(["7750182000420"],g9),"pepsi_3l","packshots/pepsi_3l.png",A.a(["3l","3lt","3litros","pepsi","gaseosa","original","familiar"],g9),d,"Gaseosa Pepsi Sabor Original 3 Litros"),A.Q(p,A.a(["7750182000437"],g9),"seven_up_500ml",c,A.a(["500ml","7up","seven","up","lima","limon","gaseosa"],g9),"7Up","Gaseosa 7Up Lima Lim\xf3n 500ml"),A.Q(p,A.a(["7750182000444"],g9),"seven_up_3l",c,A.a(["3l","3lt","3litros","7up","seven","up","lima","limon","familiar"],g9),"7Up","Gaseosa 7Up Lima Lim\xf3n 3 Litros"),A.Q(p,A.a(["7750182000451"],g9),"concordia_pina_500ml",a,A.a(["500ml","concordia","pina","amarilla","gaseosa"],g9),b,"Gaseosa Concordia Pi\xf1a 500ml"),A.Q(p,A.a(["7750182000468"],g9),"concordia_pina_3l",a,A.a(["3l","3lt","3litros","concordia","pina","amarilla","familiar"],g9),b,"Gaseosa Concordia Pi\xf1a 3 Litros"),A.Q(p,A.a(["7750670010115"],g9),"kr_cola_3l","packshots/kr_cola.png",A.a(["3l","3lt","kr","kola","real","negra","cola","familiar"],g9),a0,"Gaseosa Kola Real KR Cola Negra 3 Litros"),A.Q(p,A.a(["7750670010122"],g9),"kr_pina_3l","packshots/kr_pina.png",A.a(["3l","3lt","kr","kola","real","pina","amarilla","familiar"],g9),a0,"Gaseosa Kola Real KR Pi\xf1a 3 Litros"),A.Q(p,A.a(["7753749003209"],g9),"guarana_lata_355ml",k,A.a(["355ml","guarana","backus","lata","gaseosa"],g9),l,"Gaseosa Guaran\xe1 Backus Lata 355ml"),A.Q(p,A.a(["7753749003216"],g9),"guarana_1_5l",e,A.a(["1.5l","1.5lt","guarana","backus","mediana","gaseosa"],g9),l,"Gaseosa Guaran\xe1 Backus 1.5 Litros"),A.Q(p,A.a(["7750106000049"],g9),"canada_dry_1_5l","packshots/canada_dry.png",A.a(["1.5l","canada","dry","ginger","ale","gaseosa"],g9),"Canada Dry","Gaseosa Canada Dry Ginger Ale 1.5L"),A.Q(p,A.a(["70847811169"],g9),"monster_energy_473ml","packshots/monster_energy.png",A.a(["473ml","monster","energy","verde","lata","energizante"],g9),a1,"Bebida Energizante Monster Energy 473ml"),A.Q(p,A.a(["70847022909"],g9),"monster_energy_ultra_473ml","packshots/monster_energy_ultra.png",A.a(["473ml","monster","ultra","white","blanca","zero","lata","energizante"],g9),a1,"Bebida Energizante Monster Ultra White 473ml"),A.Q(p,A.a(["7750670010511"],g9),"volt_blue_300ml","packshots/volt_blue.png",A.a(["300ml","volt","blue","azul","energizante","aje"],g9),a2,"Bebida Energizante Volt Blue Energy 300ml"),A.Q(p,A.a(["7750670010528"],g9),"volt_maca_300ml","packshots/volt_maca.png",A.a(["300ml","volt","maca","amarillo","energizante","aje"],g9),a2,"Bebida Energizante Volt Maca 300ml"),A.Q(p,A.a(["7750670010535"],g9),"volt_ginseng_300ml","packshots/volt_ginseng.png",A.a(["300ml","volt","ginseng","rojo","energizante","aje"],g9),a2,"Bebida Energizante Volt Ginseng 300ml"),A.Q(p,A.a(["7750106008019"],g9),"frugos_durazno_1l","packshots/frugos_durazno.png",A.a(["1l","1litro","frugos","valle","durazno","jugo","nectar"],g9),a3,"Jugo Frugos del Valle Durazno 1 Litro"),A.Q(p,A.a(["7750106008033"],g9),"frugos_mango_1l","packshots/frugos_mango.png",A.a(["1l","1litro","frugos","valle","mango","jugo","nectar"],g9),a3,"Jugo Frugos del Valle Mango 1 Litro"),A.Q(p,A.a(["7750106008040"],g9),"frugos_naranja_1l","packshots/frugos_naranja.png",A.a(["1l","1litro","frugos","valle","naranja","jugo","citrico"],g9),a3,"Jugo Frugos del Valle Naranja 1 Litro"),A.Q(p,A.a(["7750670010320"],g9),"pulp_durazno_300ml",a5,A.a(["300ml","pulp","durazno","nectar","jugo","aje"],g9),a4,"N\xe9ctar Pulp Durazno Botella 300ml"),A.Q(p,A.a(["7750670010313"],g9),"pulp_durazno_1l",a5,A.a(["1l","1litro","pulp","durazno","caja","nectar","aje"],g9),a4,"N\xe9ctar Pulp Durazno Caja 1 Litro"),A.Q(p,A.a(["7750800001012"],g9),"tampico_1l","packshots/tampico.png",A.a(["1l","1litro","tampico","citrus","punch","frutas","jugo"],g9),a6,"Bebida de Frutas Tampico Citrus 1 Litro"),A.Q(p,A.a(["7750800001029"],g9),"tampico_3l","packshots/tampico_3l.png",A.a(["3l","3lt","3litros","tampico","galonera","citrus","familiar"],g9),a6,"Bebida de Frutas Tampico Citrus 3 Litros"),A.Q(p,A.a(["7750670010016"],g9),"agua_cielo_625ml","packshots/agua_cielo.png",A.a(["625ml","cielo","agua","pura","sin","gas","aje"],g9),"Cielo","Agua Cielo Sin Gas 625ml"),A.Q(p,A.a(["7750670010030"],g9),"agua_cielo_7l","packshots/agua_cielo_7l.png",A.a(["7l","7litros","bidon","cielo","agua","pura","sin","gas"],g9),"Cielo","Agua Cielo Sin Gas Bid\xf3n 7 Litros"),A.Q(p,A.a(["7750182000604"],g9),"gatorade_cool_blue_500ml","packshots/gatorade_cool_blue.png",A.a(["500ml","gatorade","cool","blue","azul","rehidratante","isot\xf3nica"],g9),a7,"Bebida Rehidratante Gatorade Cool Blue 500ml"),A.Q(p,A.a(["7750182000611"],g9),"gatorade_tropical_500ml","packshots/gatorade_tropical.png",A.a(["500ml","gatorade","tropical","rojo","rehidratante","isot\xf3nica"],g9),a7,"Bebida Rehidratante Gatorade Tropical 500ml"),A.Q(a9,A.a(["7753749003650","7750111006021"],g9),"cerveza_cristal",b0,A.a(["330ml","bicolor","botella","cerveza","cristal"],g9),a8,"Cerveza Cristal Bicolor Botella 330ml"),A.Q(a9,A.a(["7753749001984","7750111006212"],g9),"cerveza_cristal_lata","packshots/cerveza_cristal_lata.png",A.a(["355ml","cerveza","cristal","lata"],g9),a8,"Cerveza Cristal Lata 355ml"),A.Q(a9,A.a(["7753749005968","7750111006014"],g9),"cerveza_pilsen",b2,A.a(["305ml","botellas","callao","cerveza","pilsen","sixpack","pack"],g9),b1,"Cerveza Pilsen Callao Six Pack Botellas 305ml"),A.Q(a9,A.a(["7750106006015"],g9),"cerveza_cusquena","packshots/cerveza_cusquena.png",A.a(["473ml","cerveza","cusquena","lata","trigo"],g9),b3,"Cerveza Cusque\xf1a Trigo Lata 473ml"),A.Q(a9,A.a(["7753749005357","7750106006022"],g9),"cerveza_cusquena_dorada","packshots/cerveza_cusquena_dorada.png",A.a(["310ml","botella","cerveza","cusquena","dorada"],g9),b3,"Cerveza Cusque\xf1a Dorada Botella 310ml"),A.Q(a9,A.a(["7750111006045"],g9),"cerveza_stella","packshots/cerveza_stella.png",A.a(["330ml","artois","botella","cerveza","stella"],g9),"Stella Artois","Cerveza Stella Artois Botella 330ml"),A.Q(a9,A.a(["7750111006052","7750148000012"],g9),"ron_cartavio","packshots/ron_cartavio.png",A.a(["1l","1litro","750ml","black","botella","cartavio","ron"],g9),b5,b4),A.Q(a9,A.a(["7750111006014"],g9),"cerveza_pilsen_630ml",b2,A.a(["630ml","pilsen","callao","retornable","cerveza","botella"],g9),b1,"Cerveza Pilsen Callao 630ml Retornable"),A.Q(a9,A.a(["7750111006038"],g9),"cerveza_pilsen_lata_355ml",b2,A.a(["355ml","pilsen","callao","lata","cerveza"],g9),b1,"Cerveza Pilsen Callao 355ml Lata"),A.Q(a9,A.a(["7750111006021"],g9),"cerveza_cristal_650ml",b0,A.a(["650ml","cristal","retornable","cerveza","botella"],g9),a8,"Cerveza Cristal 650ml Retornable"),A.Q(a9,A.a(["750106419166"],g9),"cerveza_corona_355ml","packshots/cerveza_corona.png",A.a(["355ml","corona","extra","botella","cerveza","importada"],g9),"Corona","Cerveza Corona Extra Botella 355ml"),A.Q(a9,A.a(["7750174000018"],g9),"pisco_queirolo_750ml","packshots/pisco_queirolo.png",A.a(["750ml","pisco","queirolo","quebranta","pisco peruano"],g9),b6,"Pisco Queirolo Quebranta 750ml"),A.Q(a9,A.a(["7750170000012"],g9),"vino_tabernero_750ml","packshots/vino_tabernero.png",A.a(["750ml","vino","tabernero","borgona","tinto"],g9),b7,"Vino Tabernero Borgo\xf1a Tinto 750ml"),A.Q(a9,A.a(["5000267014005"],g9),"whisky_red_label","packshots/whisky_johnnie_walker.png",A.a(["750ml","whisky","johnnie","walker","red","label"],g9),"Johnnie Walker","Whisky Johnnie Walker Red Label 750ml"),A.Q(a9,A.a(["849607000100"],g9),"four_loko_gold","packshots/four_loko_gold.png",A.a(["473ml","four","loko","gold","dorado","12%","lata","alcopop"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Gold Lata 473ml"),A.Q(a9,A.a(["849607000117"],g9),"four_loko_sandia","packshots/four_loko_sandia.png",A.a(["473ml","four","loko","sandia","rojo","watermelon","12%","lata"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Sand\xeda Lata 473ml"),A.Q(a9,A.a(["849607000124"],g9),"four_loko_blue","packshots/four_loko_blue.png",A.a(["473ml","four","loko","blue","azul","uva","12%","lata"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Blue Lata 473ml"),A.Q(a9,A.a(["849607000131"],g9),"four_loko_black","packshots/four_loko_black.png",A.a(["473ml","four","loko","black","negro","12%","lata"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Black Lata 473ml"),A.Q(a9,A.a(["7750111006502"],g9),"mikes_hard_lemonade","packshots/mikes_hard_lemonade.png",A.a(["350ml","mikes","mike","hard","lemonade","limonada","lata","5%"],g9),b9,"Bebida Preparada Mike's Hard Lemonade 350ml"),A.Q(a9,A.a(["7750111006519"],g9),"mikes_fresa","packshots/mikes_fresa.png",A.a(["350ml","mikes","mike","hard","fresa","strawberry","lata","rosada"],g9),b9,"Bebida Preparada Mike's Hard Strawberry 350ml"),A.Q(a9,A.a(["7750111006526"],g9),"mikes_maracuya","packshots/mikes_maracuya.png",A.a(["350ml","mikes","mike","hard","maracuya","passion","lata"],g9),b9,"Bebida Preparada Mike's Hard Maracuy\xe1 350ml"),A.Q(a9,A.a(["5000291020010","5000291020027"],g9),"smirnoff_ice","packshots/smirnoff_ice.png",A.a(["275ml","355ml","smirnoff","ice","vodka","limon","botella"],g9),"Smirnoff","Bebida Preparada Smirnoff Ice Original 275ml"),A.Q(a9,A.a(["7750170000203"],g9),"chilcano_tabernero","packshots/chilcano_tabernero.png",A.a(["310ml","chilcano","tabernero","pisco","lata","preparado"],g9),b7,"Chilcano de Pisco Tabernero Lata 310ml"),A.Q(a9,A.a(["7750170000302"],g9),"pisco_sour_tabernero","packshots/pisco_sour_tabernero.png",A.a(["700ml","pisco","sour","tabernero","coctel","botella"],g9),b7,"Pisco Sour Tabernero Botella 700ml"),A.Q(c0,A.a(["7758574005541","7750106009999","7750106009982"],g9),"lays_clasicas","packshots/lays_clasicas_140g.png",A.a(["140g","clasicas","fritas","lays","papas","sal","snack"],g9),"Lay's","Papas Fritas Lay's Cl\xe1sicas Sal Bolsa 140g"),A.Q(c0,A.a(["7750106009975"],g9),"lays_onduladas","packshots/lays_onduladas.png",A.a(["130g","clasicas","lays","ondas","onduladas","papas"],g9),"Lay's","Papas Fritas Lay's Ondas Cl\xe1sicas Bolsa 130g"),A.Q(c0,A.a(["7758574004230","7750106009968"],g9),"piqueo_snax","packshots/piqueo_snax_55g.png",A.a(["55g","mix","original","piqueo","snack","snax"],g9),"Piqueo Snax","Snack Piqueo Snax Original Bolsa 55g"),A.Q(c0,A.a(["7758574005619","7750106009944","7750106009937"],g9),"cheese_tris","packshots/cheese_tris_44g.png",A.a(["44g","cheese","maiz","queso","snack","tris"],g9),"Cheese Tris","Snack Cheese Tris Queso Bolsa 44g"),A.Q(c0,A.a(["7758574004445","7750106009951"],g9),"doritos_queso","packshots/doritos_queso_45g.png",A.a(["45g","atrevido","chips","doritos","mega","queso","tortilla"],g9),"Doritos","Tortilla Chips Doritos Queso Atrevido 45g"),A.Q(c0,A.a(["7750106009913","7750106009906"],g9),"cuates_picantes","packshots/cuates_picantes_100g.png",A.a(["100g","cuates","hojuelas","maiz","picante","tortillas"],g9),"Cuates","Hojuelas de Ma\xedz Los Cuates Picante 100g"),A.Q(c0,A.a(["7750106009920"],g9),"tortees_picantes","packshots/tortees_picantes.png",A.a(["71g","karinto","picante","snack","tortees"],g9),"Karinto","Tor-Tees Sabor Picante Bolsa 71g"),A.Q(c0,A.a(["7750106009890"],g9),"mani_karinto","packshots/mani_karinto.png",A.a(["200g","crocante","karinto","mani","salado"],g9),"Karinto","Man\xed Salado Crocante Karinto 200g"),A.Q(c0,A.a(["7750106009883"],g9),"chifle_piurano","packshots/chifle_piurano.png",A.a(["750g","chifles","maxima","piurano","platano"],g9),"M\xe1xima","Chifles M\xe1xima Estilo Piurano Bolsa 750g"),A.Q(c2,A.a(["7750108003013","7750243000012","7750108003112"],g9),"leche_gloria_azul","packshots/leche_gloria_azul.png",A.a(["395g","400g","azul","entera","evaporada","gloria","leche"],g9),c1,"Leche Gloria Azul Evaporada Entera 395g"),A.Q(c2,A.a(["7750108003020"],g9),"leche_gloria_roja","packshots/leche_gloria_roja.png",A.a(["395g","400g","entera","gloria","leche","roja"],g9),c1,"Leche Gloria Roja Entera 395g"),A.Q(c2,A.a(["7750108003037"],g9),"leche_gloria_light","packshots/leche_gloria_light.png",A.a(["395g","400g","gloria","leche","light","semidescremada"],g9),c1,"Leche Gloria Light 395g"),A.Q(c2,A.a(["7750108003044"],g9),"leche_gloria_sin_lactosa","packshots/leche_gloria_sin_lactosa.png",A.a(["395g","400g","gloria","lactosa","leche","sin"],g9),c1,"Leche Gloria Sin Lactosa 395g"),A.Q(c2,A.a(["7750108003051","7750108003150"],g9),"leche_chocolatada_gloria","packshots/leche_chocolatada_gloria.png",A.a(["1l","946ml","caja","chocolate","chocolatada","gloria","leche","uht"],g9),c1,"Leche Chocolatada Gloria UHT Caja 946ml"),A.Q(c2,A.a(["7750108003099"],g9),"leche_condensada_nestle","packshots/leche_condensada_nestle.png",A.a(["393g","condensada","lata","leche","nestle"],g9),c3,"Leche Condensada Nestl\xe9 Lata 393g"),A.Q(c2,A.a(["7750108003068","7750108003082"],g9),"yogur_gloria_fresa","packshots/yogur_gloria_fresa.png",A.a(["1kg","1l","bebible","fresa","gloria","yogur","yogurt"],g9),c1,"Yogurt Bebible Gloria Fresa Botella 1Kg"),A.Q(c2,A.a(["7751271033718","7750108003075"],g9),"yogur_gloria_vainilla","packshots/yogur_gloria_vainilla.png",A.a(["1kg","1l","gloria","vainilla","yogur","yogurt"],g9),c1,"Yogurt Gloria Vainilla Botella 1Kg"),A.Q(c5,A.a(["7750107002030"],g9),"salchicha_huachana","packshots/salchicha_huachana.png",A.a(["250g","fernando","huachana","salchicha","san"],g9),c4,"Salchicha Huachana San Fernando 250g"),A.Q(c5,A.a(["7750107002047"],g9),"tocino_braedt","packshots/tocino_braedt.png",A.a(["170g","ahumado","braedt","tiras","tocino"],g9),c6,"Tocino Ahumado en Tiras Braedt 170g"),A.Q(c5,A.a(["7750107002054"],g9),"chorizo_parrillero","packshots/chorizo_parrillero.png",A.a(["chorizo","fernando","pack","parrillero","san"],g9),c4,"Chorizo Parrillero San Fernando pack x4"),A.Q(c5,A.a(["7750107002061"],g9),"queso_edam","packshots/queso_edam.png",A.a(["180g","200g","edam","laive","queso","tajadas"],g9),c7,"Queso Edam Laive Tajadas 180g"),A.Q(c5,A.a(["7750107002078"],g9),"queso_fresco_bonle","packshots/queso_fresco_bonle.png",A.a(["400g","bonle","fresco","gloria","queso"],g9),c1,"Queso Fresco Bonl\xe9 Gloria 400g"),A.Q(c5,A.a(["7750107002085"],g9),"jamon_del_pais","packshots/jamon_del_pais.png",A.a(["150g","braedt","jamon","pais"],g9),c6,"Jam\xf3n del Pa\xeds Braedt 150g"),A.Q(c5,A.a(["7750107002023"],g9),"jamonada_san_fernando","packshots/jamonada_san_fernando.png",A.a(["450g","fernando","jamonada","pollo","san"],g9),c4,"Jamonada de Pollo San Fernando 450g"),A.Q(c5,A.a(["7750107002016"],g9),"hot_dog_san_fernando","packshots/hot_dog_san_fernando.png",A.a(["500g","dog","fernando","hot","pollo","san"],g9),c4,"Hot Dog de Pollo San Fernando 500g"),A.Q(c9,A.a(["7750109004041","7755139246890","7755139161759","7750109004141","7750109004240"],g9),"arroz_costeno","packshots/arroz_costeno.png",A.a(["1kg","3kg","5kg","750g","arroz","costeno","extra"],g9),c8,"Arroz Extra Coste\xf1o Bolsa 3kg"),A.Q(c9,A.a(["7758950001099","7754294000071","7750109004058"],g9),"arroz_faraon","packshots/arroz_faraon.png",A.a(["5kg","750g","anejo","arroz","extra","faraon","naranja"],g9),"Fara\xf3n","Arroz Extra A\xf1ejo Fara\xf3n Saco 5kg"),A.Q(c9,A.a(["7750109004065","7750109004102"],g9),"aceite_primor","packshots/aceite_primor.png",A.a(["1l","900ml","aceite","premium","primor","vegetal"],g9),d0,"Aceite Vegetal Primor Premium 900ml"),A.Q(c9,A.a(["7750114002088","7750114002095"],g9),"fideos_spaghetti_molitalia","packshots/fideos_spaghetti_molitalia.png",A.a(["500g","fideos","molitalia","pasta","spaghetti","tallarin"],g9),d1,"Fideos Molitalia Spaghetti 500g"),A.Q(c9,A.a(["7750114006079","7750114006086"],g9),"salsa_uchucuta_alacena","packshots/salsa_uchucuta_alacena.png",A.a(["400g","85g","alacena","crema","doypack","rocoto","salsa","uchucuta"],g9),d2,"Salsa de Rocoto Uchucuta AlaCena Doypack 400g"),A.Q(c9,A.a(["7750109004010"],g9),"fideos_spaghetti_don_vittorio","packshots/fideos_spaghetti_don_vittorio.png",A.a(["450g","950g","don","fideos","spaghetti","vittorio"],g9),d3,"Fideos Spaghetti Don Vittorio Duopack 950g"),A.Q(c9,A.a(["7750109004027","7750109004225"],g9),"fideos_codito_don_vittorio","packshots/fideos_codito_don_vittorio.png",A.a(["250g","450g","codo","codito","don","fideos","rayado","vittorio"],g9),d3,"Fideos Don Vittorio Codo Rayado 250g"),A.Q(c9,A.a(["7750109004034","7750109004218"],g9),"fideos_canuto_lavaggi","packshots/fideos_canuto_lavaggi.png",A.a(["450g","canuto","cuisine","fideos","lavaggi","rayado"],g9),d4,"Fideos Cuisine & Co. Canuto Rayado 450g"),A.Q(c9,A.a(["7750109004072","7750109004172"],g9),"atun_primor","packshots/atun_primor.png",A.a(["140g","170g","aceite","atun","primor","trozos"],g9),d0,"Trozos de At\xfan Primor en Aceite 140g"),A.Q(c9,A.a(["7750885020343","7750109004089"],g9),"atun_fanny","packshots/atun_fanny.png",A.a(["140g","170g","aceite","atun","fanny","trozos","filete"],g9),"Fanny","Trozos de At\xfan en Aceite Vegetal Fanny 140g"),A.Q(c9,A.a(["7750243072366","7750109004164","7750109004190"],g9),"mayonesa_alacena","packshots/mayonesa_alacena.png",A.a(["850g","950g","95g","alacena","doypack","mayonesa","regular"],g9),d2,"Mayonesa AlaCena Regular Doypack 850g"),A.Q(c9,A.a(["7750243030335","7750109004140","7750114009146"],g9),"crema_tari","packshots/crema_tari.png",A.a(["400g","85g","aji","alacena","crema","doypack","tari"],g9),d2,"Crema de Aj\xed Tar\xed AlaCena Doypack 400g"),A.Q(d6,A.a(["7750727014189","7750116011018","7750116011117"],g9),"pan_bimbo_blanco","packshots/pan_bimbo_blanco.png",A.a(["400g","590g","650g","bimbo","blanco","familiar","molde","pan"],g9),d5,"Pan de Molde Bimbo Blanco Familiar 590g"),A.Q(d6,A.a(["7501000133404"],g9),"pan_bimbo_artesano","packshots/pan_bimbo_artesano.png",A.a(["500g","artesano","barra","bimbo","gruesa","molde","pan","rebanada"],g9),d5,"Pan Bimbo Artesano Rebanada Gruesa 500g"),A.Q(d6,A.a(["7750116011025"],g9),"pan_bimbo_integral","packshots/pan_bimbo_integral.png",A.a(["400g","620g","bimbo","integral","molde","pan"],g9),d5,"Pan de Molde 100% Integral Bimbo 620g"),A.Q(d6,A.a(["7750116011056"],g9),"avena_tres_ositos","packshots/avena_tres_ositos.png",A.a(["135g","250g","500g","avena","ositos","precocida","tres"],g9),"Tres Ositos","Avena Cl\xe1sica Precocida Tres Ositos Bolsa 500g"),A.Q(d6,A.a(["7750116011049","7750116011148"],g9),"cafe_nescafe","packshots/cafe_nescafe.png",A.a(["100g","50g","cafe","frasco","nescafe","soluble","tradicion"],g9),"Nescaf\xe9","Caf\xe9 Soluble Nescaf\xe9 Tradici\xf3n Frasco 50g"),A.Q(d6,A.a(["7750116011032"],g9),"mermelada_gloria","packshots/mermelada_gloria.png",A.a(["310g","fresa","gloria","mermelada","vaso"],g9),c1,"Mermelada de Fresa Gloria Vaso 310g"),A.Q(d7,A.a(["7613036615303","7750115010011","7750115010110"],g9),"chocolate_sublime","packshots/chocolate_sublime.png",A.a(["100g","30g","chocolate","clasico","leche","nestle","sublime","tableta"],g9),c3,"Chocolate con Leche Sublime Cl\xe1sico Tableta 100g"),A.Q(d7,A.a(["7750115010028"],g9),"chocolate_triangulo","packshots/chocolate_triangulo.png",A.a(["30g","50g","brownie","chocolate","donofrio","triangulo"],g9),d8,"Brownie Cl\xe1sico Tri\xe1ngulo D'Onofrio 50g"),A.Q(d7,A.a(["7622202217494","7622201685683","7750115010080"],g9),"galleta_oreo","packshots/galleta_oreo.png",A.a(["108g","135g","36g","galleta","galletas","oreo","original","taco","tubo"],g9),"Oreo","Galletas Oreo Original Taco 135g"),A.Q(d7,A.a(["7750243010115"],g9),"galleta_casino","packshots/galleta_casino.png",A.a(["129g","casino","fresa","torre","victoria"],g9),d9,"Galletas Casino Fresa Torre 129g"),A.Q(d7,A.a(["7750115010059"],g9),"galleta_casino_fresa","packshots/galleta_casino_fresa.png",A.a(["68g","casino","fresa","galleta","victoria"],g9),d9,"Galleta Casino Fresa 68g"),A.Q(d7,A.a(["7750115010301","7750115010158"],g9),"galleta_casino_menta","packshots/galleta_casino_menta.png",A.a(["68g","casino","menta","galleta","victoria"],g9),d9,"Galleta Casino Menta 68g"),A.Q(d7,A.a(["7750115010318","7750115010257"],g9),"galleta_casino_chocolate","packshots/galleta_casino_chocolate.png",A.a(["68g","casino","chocolate","galleta","victoria"],g9),d9,"Galleta Casino Chocolate 68g"),A.Q(d7,A.a(["7750115010356"],g9),"galleta_casino_lucuma","packshots/galleta_casino_lucuma.png",A.a(["68g","casino","lucuma","galleta","victoria"],g9),d9,"Galleta Casino L\xfacuma 68g"),A.Q(d7,A.a(["7750115010373"],g9),"galleta_casino_vainilla","packshots/galleta_casino_vainilla.png",A.a(["68g","casino","vainilla","galleta","victoria"],g9),d9,"Galleta Casino Vainilla 68g"),A.Q(d7,A.a(["7750115010380"],g9),"galleta_casino_alfajor","packshots/galleta_casino_alfajor.png",A.a(["68g","casino","alfajor","galleta","victoria"],g9),d9,"Galleta Casino Alfajor 68g"),A.Q(d7,A.a(["7750115010397"],g9),"galleta_casino_coco","packshots/galleta_casino_coco.png",A.a(["68g","casino","coco","galleta","victoria"],g9),d9,"Galleta Casino Coco 68g"),A.Q(d7,A.a(["7750243010122"],g9),"galleta_casino_torre_menta","packshots/galleta_casino_torre_menta.png",A.a(["129g","casino","menta","torre","victoria"],g9),d9,"Galletas Casino Menta Torre 129g"),A.Q(d7,A.a(["7750243010139"],g9),"galleta_casino_torre_chocolate","packshots/galleta_casino_torre_chocolate.png",A.a(["129g","casino","chocolate","torre","victoria"],g9),d9,"Galletas Casino Chocolate Torre 129g"),A.Q(d7,A.a(["7750243010146"],g9),"galleta_casino_torre_vainilla","packshots/galleta_casino_torre_vainilla.png",A.a(["129g","casino","vainilla","torre","victoria"],g9),d9,"Galletas Casino Vainilla Torre 129g"),A.Q(d7,A.a(["7750243010153"],g9),"galleta_casino_torre_lucuma","packshots/galleta_casino_torre_lucuma.png",A.a(["129g","casino","lucuma","torre","victoria"],g9),d9,"Galletas Casino L\xfacuma Torre 129g"),A.Q(d7,A.a(["7750243010160"],g9),"galleta_casino_torre_alfajor","packshots/galleta_casino_torre_alfajor.png",A.a(["129g","casino","alfajor","torre","victoria"],g9),d9,"Galletas Casino Alfajor Torre 129g"),A.Q(d7,A.a(["7750243010177"],g9),"galleta_casino_torre_coco","packshots/galleta_casino_torre_coco.png",A.a(["129g","casino","coco","torre","victoria"],g9),d9,"Galletas Casino Coco Torre 129g"),A.Q(d7,A.a(["7750115010066"],g9),"galleta_margarita","packshots/galleta_margarita.png",A.a(["246g","80g","clasica","galleta","galletas","margarita","victoria"],g9),d9,"Galletas Margarita Victoria Pack x6 246g"),A.Q(d7,A.a([],g9),"galleta_tentacion","packshots/galleta_tentacion.png",A.a(["258g","tentacion","victoria"],g9),d9,"Galletas Tentaci\xf3n Chocolate Victoria Pack x6 258g"),A.Q(d7,A.a(["7750115010073"],g9),"galleta_tentacion_chocolate","packshots/galleta_tentacion_chocolate.png",A.a(["70g","chocolate","galleta","tentacion","victoria"],g9),d9,"Galleta Tentaci\xf3n Chocolate 70g"),A.Q(d7,A.a(["7750115010325"],g9),"galleta_tentacion_vainilla","packshots/galleta_tentacion_vainilla.png",A.a(["70g","vainilla","galleta","tentacion","victoria"],g9),d9,"Galleta Tentaci\xf3n Vainilla 70g"),A.Q(d7,A.a(["7750115010363"],g9),"galleta_tentacion_naranja","packshots/galleta_tentacion_naranja.png",A.a(["70g","naranja","galleta","tentacion","victoria"],g9),d9,"Galleta Tentaci\xf3n Naranja 70g"),A.Q(d7,A.a(["7750243077637"],g9),"galleta_tentacion_coco","packshots/galleta_tentacion_coco.png",A.a(["70g","coco","galleta","tentacion","victoria"],g9),d9,"Galleta Tentaci\xf3n Coco 70g"),A.Q(d7,A.a(["7750115010042"],g9),"galleta_dona_pepa","packshots/galleta_dona_pepa.png",A.a(["23g","chocolate","dona","field","galleta","grageas","pepa"],g9),e0,"Galleta Do\xf1a Pepa Field 23g"),A.Q(d7,A.a(["7750115010035"],g9),"galleta_cua_cua","packshots/galleta_cua_cua.png",A.a(["18g","chocolate","cua","field","galleta","wafer"],g9),e0,"Wafer Cua Cua Field Chocolate 18g"),A.Q(d7,A.a(["7750115010097"],g9),"halls_menta","packshots/halls_menta.png",A.a(["fuerte","halls","menta","pastillas"],g9),"Halls","Pastillas Halls Extra Fuerte Menta"),A.Q(d7,A.a(["7750115010103"],g9),"caramelos_chicho","packshots/caramelos_chicho.png",A.a(["100g","390g","ambrosoli","caramelos","chicho","fruta","gajos","surtidos"],g9),e1,"Caramelos Ambrosoli Gajos Surtidos Bolsa 390g"),A.Q(e2,A.a(["7750110005178"],g9),"helado_sandwich_donofrio","packshots/helado_sandwich_donofrio.png",A.a(["chocolate","donofrio","galleta","helado","sandwich","vainilla"],g9),d8,"Helado D'Onofrio S\xe1ndwich Cl\xe1sico"),A.Q(e2,A.a(["7750110005348","7750110005048"],g9),"helado_bombones","packshots/helado_bombones.png",A.a(["bombones","caja","chocolate","donofrio","helado","x8"],g9),d8,"Helado Bombones D'Onofrio Caja x8"),A.Q(e2,A.a(["7750110005185"],g9),"helado_morochas","packshots/helado_morochas.png",A.a(["donofrio","galleta","helado","morochas","paleta"],g9),d8,"Helado Morochas D'Onofrio Paleta"),A.Q(e2,A.a(["7750110005017"],g9),"helado_sublime","packshots/helado_sublime.png",A.a(["donofrio","helado","paleta","sublime"],g9),d8,"Helado Sublime D'Onofrio Paleta"),A.Q(e2,A.a(["7750110005062"],g9),"helado_jet","packshots/helado_jet.png",A.a(["chocolate","donofrio","helado","jet","paleta"],g9),d8,"Helado Jet Chocolate D'Onofrio Paleta"),A.Q(e2,A.a(["7613287065261","7750110005031"],g9),"helado_frio_rico","packshots/helado_frio_rico.png",A.a(["cono","donofrio","frio","helado","multipack","rico","vainilla"],g9),d8,"Helado Fr\xedo Rico D'Onofrio Multipack Vainilla Caja x4"),A.Q(e2,A.a(["7613287023568","7750110005048"],g9),"helado_peziduri_tricolor","packshots/helado_peziduri_tricolor.png",A.a(["1l","2.2l","900ml","donofrio","helado","peziduri","pote","tricolor"],g9),d8,"Helado Peziduri Tricolor D'Onofrio Pote 900ml"),A.Q(e2,A.a(["7750110005055"],g9),"helado_peziduri_vainilla","packshots/helado_peziduri_vainilla.png",A.a(["1l","900ml","donofrio","helado","peziduri","pote","vainilla"],g9),d8,"Helado Peziduri Vainilla D'Onofrio Pote 900ml"),A.Q(e2,A.a(["7750110005024"],g9),"helado_sin_parar","packshots/helado_sin_parar.png",A.a(["900ml","chips","cuisine","donofrio","helado","lucuma","parar","sin"],g9),d4,"Helado Cuisine & Co. L\xfacuma Chips 900ml"),A.Q(e4,A.a(["7750114009015","7750114009114"],g9),"detergente_bolivar","packshots/detergente_bolivar.png",A.a(["2.6kg","850g","9kg","activo","blanco","bolivar","cuidado","detergente","total"],g9),e3,"Detergente Bol\xedvar Cuidado Total Bolsa 9kg"),A.Q(e4,A.a(["7750114009022"],g9),"detergente_ace","packshots/detergente_ace.png",A.a(["1.7kg","800g","ace","detergente","polvo","regular"],g9),"Ace","Detergente Ace Regular Bolsa 1.7kg"),A.Q(e4,A.a(["7750114009039","7750243080590"],g9),"detergente_opal","packshots/detergente_opal.png",A.a(["730g","750g","detergente","opal","ultra"],g9),"Opal","Detergente Opal Ultra Bolsa 730g"),A.Q(e4,A.a(["7750114009046"],g9),"suavizante_suavitel","packshots/suavizante_suavitel.png",A.a(["2.3l","850ml","fresca","primavera","suavizante","suavitel"],g9),"Suavitel","Suavizante Suavitel Fresca Primavera 2.3L"),A.Q(e4,A.a(["7750114009053"],g9),"limpiador_poett","packshots/limpiador_poett.png",A.a(["4.5l","900ml","lavanda","limpiador","liquido","maxigalon","poett"],g9),"Poett","Limpiador L\xedquido Poett Lavanda Maxigal\xf3n 4.5L"),A.Q(e4,A.a(["7750114009060","7750114009169"],g9),"lejia_clorox","packshots/lejia_clorox.png",A.a(["1l","2l","clorox","desinfectante","lejia","tradicional"],g9),"Clorox","Lej\xeda Clorox Tradicional 1 Litro"),A.Q(e4,A.a(["7759918006163","7750114009077","7750114009213"],g9),"lavavajilla_ayudin","packshots/lavavajilla_ayudin.png",A.a(["350g","900ml","ayudin","lavavajilla","lima","limon","liquido","pasta"],g9),"Ayud\xedn","Lavavajilla L\xedquido Ayud\xedn Lima Lim\xf3n 900ml"),A.Q(e4,A.a(["7750114009084"],g9),"lavavajilla_sapolio","packshots/lavavajilla_sapolio.png",A.a(["800g","lavavajilla","limon","pasta","sapolio"],g9),e5,"Lavavajilla en Pasta Sapolio Lim\xf3n 800g"),A.Q(e7,A.a(["7750113008025"],g9),"colgate_total12","packshots/colgate_total12.png",A.a(["12","75ml","colgate","crema","dental","total"],g9),e6,"Crema Dental Colgate Total 12 Limpieza 75ml"),A.Q(e7,A.a(["7750113008032"],g9),"colgate_triple_accion","packshots/colgate_triple_accion.png",A.a(["150ml","75ml","accion","colgate","crema","dental","triple"],g9),e6,"Crema Dental Colgate Triple Acci\xf3n 150ml"),A.Q(e7,A.a(["7750113008049"],g9),"cepillo_colgate","packshots/cepillo_colgate.png",A.a(["cepillo","colgate","dental","medio","zag","zig"],g9),e6,"Cepillo Dental Colgate Zig Zag Medio"),A.Q(e7,A.a(["7750113008056"],g9),"jabon_dove","packshots/jabon_dove.png",A.a(["90g","blanco","dove","jabon","tocador"],g9),"Dove","Jab\xf3n de Tocador Dove Blanco 90g"),A.Q(e7,A.a(["7750113008063"],g9),"jabon_camay","packshots/jabon_camay.png",A.a(["125g","camay","clasico","jabon","romantica","unid"],g9),"Camay","Jab\xf3n Camay Cl\xe1sico 125g"),A.Q(e7,A.a(["7750113008070"],g9),"shampoo_head_shoulders","packshots/shampoo_head_shoulders.png",A.a(["1l","375ml","head","hidratacion","shampoo","shoulders"],g9),"Head & Shoulders","Shampoo Head & Shoulders Hidrataci\xf3n 1L"),A.Q(e7,A.a(["7750113008087"],g9),"shampoo_pantene","packshots/shampoo_pantene.png",A.a(["400ml","700ml","pantene","restauracion","shampoo"],g9),"Pantene","Shampoo Pantene Restauraci\xf3n 700ml"),A.Q(e7,A.a(["7750113008094"],g9),"desodorante_rexona","packshots/rexona_men.png",A.a(["150ml","aerosol","antibacterial","desodorante","men","rexona"],g9),"Rexona","Desodorante Rexona Men Antibacterial Aerosol 150ml"),A.Q(e7,A.a(["7750113008100"],g9),"desodorante_rexona_women","packshots/rexona_women.png",A.a(["150ml","aerosol","desodorante","rexona","women"],g9),"Rexona","Desodorante Rexona Women Aerosol 150ml"),A.Q(e7,A.a(["7750113008162","7750113008179"],g9),"papel_higienico_paracas","packshots/papel_higienico_paracas.png",A.a(["black","clasico","higienico","papel","paracas","premium","rollos","x4"],g9),"Paracas","Papel Higi\xe9nico Paracas Black Premium x4 rollos"),A.Q(e7,A.a(["7750113008117"],g9),"papel_higienico_suave","packshots/papel_higienico_suave.png",A.a(["higienico","papel","rindemax","rollos","suave"],g9),"Suave","Papel Higi\xe9nico Suave Rindemax x4 rollos"),A.Q(e7,A.a(["7750113008124"],g9),"papel_higienico_elite","packshots/papel_higienico_elite.png",A.a(["doble","elite","higienico","hoja","papel","rollos"],g9),e8,"Papel Higi\xe9nico Elite Doble Hoja x4 rollos"),A.Q(e9,A.a(["7751201001169","7750112007011"],g9),"cigarros_marlboro_20","packshots/cigarros_marlboro_20.png",A.a(["20","cajetilla","cigarros","cigarrillos","hamilton","marlboro","mix","summer"],g9),"Marlboro","Cigarrillos Marlboro Summer Mix Cajetilla 20"),A.Q(e9,A.a(["77561725","7750112007028"],g9),"cigarros_lucky_strike","packshots/cigarros_lucky_strike.png",A.a(["20","box","cigarros","click","double","lucky","strike"],g9),"Lucky Strike","Cigarros Lucky Strike Double Click Box x20"),A.Q(e9,A.a(["7750112007035"],g9),"cigarros_pall_mall","packshots/cigarros_pall_mall.png",A.a(["20","box","cigarros","click","mall","pall"],g9),"Pall Mall","Cigarros Pall Mall Click Box x20"),A.Q(d6,A.a(["7613036615501"],g9),"milo_nestle_400g","packshots/milo_nestle_400g.png",A.a(["milo","nestle","achocolatada","lata","400g","desayuno"],g9),c3,"Bebida Achocolatada Milo Nestl\xe9 Lata 400g"),A.Q(d7,A.a(["7613036615518"],g9),"chocolate_princesa","packshots/chocolate_princesa.png",A.a(["princesa","chocolate","donofrio","mani","30g"],g9),d8,"Chocolate Princesa D'Onofrio Cl\xe1sico 30g"),A.Q(d7,A.a(["7750115010202"],g9),"galleta_picaras","packshots/galleta_picaras.png",A.a(["picaras","galleta","costa","chocolate","40g"],g9),f0,"Galleta P\xedcaras Ba\xf1adas en Chocolate 40g"),A.Q(c9,A.a(["7750109004300"],g9),"ajinomen_pollo","packshots/ajinomen_pollo.png",A.a(["ajinomen","sopa","pollo","ajinomoto","fideos","80g"],g9),f1,"Sopa Instant\xe1nea Ajinomen Pollo 80g"),A.Q(c9,A.a(["7750243030410"],g9),"ketchup_alacena_380g","packshots/ketchup_alacena_380g.png",A.a(["ketchup","alacena","salsa","tomate","doypack","380g"],g9),d2,"Ketchup AlaCena Doypack 380g"),A.Q(c9,A.a(["7750109004317"],g9),"sillao_kikko_500ml","packshots/sillao_kikko_500ml.png",A.a(["sillao","kikko","soya","salsa","500ml"],g9),"Kikko","Sillao Kikko Cl\xe1sico Botella 500ml"),A.Q(c9,A.a(["7750109004324"],g9),"atun_campomar_170g","packshots/atun_campomar_170g.png",A.a(["atun","campomar","filete","conserva","170g"],g9),"Campomar","Filete de At\xfan Campomar en Aceite Vegetal 170g"),A.Q(c2,A.a(["7750108003204"],g9),"huevos_la_calera_x15","packshots/huevos_la_calera_x15.png",A.a(["huevos","pardos","calera","bandeja","15"],g9),"La Calera","Huevos Pardos La Calera Bandeja x15 unidades"),A.Q(c2,A.a(["7613036615525"],g9),"leche_ideal_cremosa","packshots/leche_ideal_cremosa.png",A.a(["leche","ideal","cremosa","nestle","evaporada","395g"],g9),c3,"Leche Evaporada Ideal Cremosa Nestl\xe9 395g"),A.Q(c0,A.a(["7750670010917"],g9),"inka_chips_sal_marina","packshots/inka_chips_sal_marina.png",A.a(["inka","chips","papas","sal","marina","135g"],g9),"Inka Chips","Papas Artesanales Inka Chips Sal Marina 135g"),A.Q(p,A.a(["7750182000710"],g9),"powerade_mountain_blast","packshots/powerade_mountain_blast.png",A.a(["powerade","mountain","blast","rehidratante","500ml"],g9),"Powerade","Bebida Rehidratante Powerade Mountain Blast 500ml"),A.Q(e4,A.a(["7750114009206"],g9),"suavizante_downy_750ml","packshots/suavizante_downy_750ml.png",A.a(["downy","suavizante","amanecer","ropa","750ml"],g9),"Downy","Suavizante Downy Amanecer Botella 750ml"),A.Q(e4,A.a(["7750114009213"],g9),"jabon_bolivar_azul","packshots/jabon_bolivar_azul.png",A.a(["jabon","bolivar","lavar","ropa","azul","190g"],g9),e3,"Jab\xf3n de Lavar Ropa Bol\xedvar Cl\xe1sico Azul 190g"),A.Q(f3,A.a(["7753176005159"],g9),"ricocan_cordero_1kg","packshots/ricocan_cordero_1kg.png",A.a(["ricocan","perro","cordero","adulto","1kg","mascota"],g9),f2,"Comida para Perro Ricocan Adulto Raza Peque\xf1a Cordero 1kg"),A.Q(f3,A.a(["7753176001434"],g9),"ricocan_adulto_multi_1kg","packshots/ricocan_adulto_multi_1kg.png",A.a(["ricocan","perro","multi","multisabores","adulto","1kg"],g9),f2,"Comida para Perro Ricocan Adulto Multisabores 1kg"),A.Q(f3,A.a(["7753176004107"],g9),"ricocan_cachorro_1kg","packshots/ricocan_cachorro_1kg.png",A.a(["ricocan","perro","cachorro","cachorros","1kg"],g9),f2,"Comida para Perro Ricocan Cachorros Carne y Leche 1kg"),A.Q(f3,A.a(["7753176005104"],g9),"ricocan_pate_cordero_330g","packshots/ricocan_pate_cordero_330g.png",A.a(["ricocan","pate","lata","cordero","330g","perro"],g9),f2,"Pat\xe9 para Perro Ricocan Adulto Cordero Lata 330g"),A.Q(f3,A.a(["7753176000567"],g9),"ricocan_pate_cachorro_330g","packshots/ricocan_pate_cachorro_330g.png",A.a(["ricocan","pate","lata","cachorro","330g","perro"],g9),f2,"Pat\xe9 para Perro Ricocan Cachorro Lata 330g"),A.Q(f3,A.a(["7753176003049"],g9),"ricocan_sobre_cordero_100g","packshots/ricocan_sobre_cordero_100g.png",A.a(["ricocan","sobre","trocitos","salsa","cordero","100g"],g9),f2,"Sobre Ricocan Trocitos en Salsa Cordero 100g"),A.Q(f3,A.a(["7750885026376"],g9),"mimaskot_adulto_carne_1kg","packshots/mimaskot_adulto_carne_1kg.png",A.a(["mimaskot","perro","adulto","carne","1kg"],g9),f4,"Comida para Perro Mimaskot Adulto Carne 1kg"),A.Q(f3,A.a(["7750885026345"],g9),"mimaskot_adulto_carne_3kg","packshots/mimaskot_adulto_carne_3kg.png",A.a(["mimaskot","perro","adulto","carne","3kg"],g9),f4,"Comida para Perro Mimaskot Adulto Carne Bolsa 3kg"),A.Q(f3,A.a(["7750885026512"],g9),"mimaskot_cachorro_1kg","packshots/mimaskot_cachorro_1kg.png",A.a(["mimaskot","perro","cachorro","cachorros","1kg"],g9),f4,"Comida para Perro Mimaskot Cachorros 1kg"),A.Q(f3,A.a(["7613287613356"],g9),"dogui_adulto_1_5kg","packshots/dogui_adulto_1_5kg.png",A.a(["dogui","purina","perro","adulto","1.5kg"],g9),"Dogui","Comida para Perro Dogui Adultos Todas las Razas 1.5kg"),A.Q(f3,A.a(["2050044506523"],g9),"dog_chow_sobre_carne_100g","packshots/dog_chow_sobre_carne_100g.png",A.a(["dog","chow","purina","sobre","carne","100g","perro"],g9),"Dog Chow","Tripack Sobre Dog Chow Adultos Carne 3x100g"),A.Q(f3,A.a(["7896029004326"],g9),"pedigree_sobre_carne_100g","packshots/pedigree_sobre_carne_100g.png",A.a(["pedigree","sobre","carne","salsa","100g","perro"],g9),f5,"Sobre Pedigree Adulto Carne en Salsa 100g"),A.Q(f3,A.a(["7896029004357"],g9),"pedigree_sobre_pollo_100g","packshots/pedigree_sobre_pollo_100g.png",A.a(["pedigree","sobre","pollo","salsa","100g","perro"],g9),f5,"Sobre Pedigree Adulto Pollo en Salsa 100g"),A.Q(f3,A.a(["23100051048"],g9),"pedigree_adulto_2kg","packshots/pedigree_adulto_2kg.png",A.a(["pedigree","perro","adulto","carne","2kg"],g9),f5,"Comida para Perro Pedigree Adulto Carne Bolsa 2kg"),A.Q(f3,A.a(["7753176005548"],g9),"ricocat_adulto_1kg","packshots/ricocat_adulto_1kg.png",A.a(["ricocat","gato","adulto","atun","sardina","1kg"],g9),f6,"Comida para Gato Ricocat Adulto At\xfan y Sardina 1kg"),A.Q(f3,A.a(["7753176007337"],g9),"ricocat_pate_180g","packshots/ricocat_pate_180g.png",A.a(["ricocat","pate","gato","lata","180g"],g9),f6,"Pat\xe9 para Gato Ricocat Adulto Lata 180g"),A.Q(f3,A.a(["7753176003100"],g9),"ricocat_sobre_salmon_85g","packshots/ricocat_sobre_salmon_85g.png",A.a(["ricocat","sobre","gato","salmon","85g"],g9),f6,"Sobre Ricocat Trozos Salm\xf3n en Salsa 85g"),A.Q(d6,A.a(["7622201714819"],g9),"galleta_soda_field_x6","packshots/galleta_soda_field_x6.png",A.a(["soda","field","galleta","sixpack","salada"],g9),e0,"Galletas Soda Field Cl\xe1sica Six-Pack x6"),A.Q(c0,A.a(["7622202232756"],g9),"galleta_ritz_70g","packshots/galleta_ritz_70g.png",A.a(["ritz","galleta","salada","70g"],g9),"Ritz","Galletas Saladas Ritz Cl\xe1sica 70g"),A.Q(d7,A.a(["7613035803138"],g9),"galleta_morochas_x6","packshots/galleta_morochas_x6.png",A.a(["morochas","galleta","chocolate","nestle","sixpack"],g9),c3,"Galletas Morochas Nestl\xe9 Six-Pack x6"),A.Q(c0,A.a(["38000184888"],g9),"pringles_original_104g","packshots/pringles_original_104g.png",A.a(["pringles","papas","original","lata","104g"],g9),f7,"Papas Pringles Original Lata 104g"),A.Q(c9,A.a(["7750243049566"],g9),"mostaza_alacena","packshots/mostaza_alacena.png",A.a(["mostaza","alacena","salsa","doypack","220g","400g"],g9),d2,"Mostaza AlaCena Doypack 220g"),A.Q(c9,A.a(["7753121001892"],g9),"vinagre_tinto_venturo_600ml","packshots/vinagre_tinto_venturo_600ml.png",A.a(["vinagre","tinto","venturo","600ml"],g9),"Venturo","Vinagre Tinto Venturo Botella 600ml"),A.Q(c9,A.a(["7758003000161"],g9),"lenteja_costeno_500g","packshots/lenteja_costeno_500g.png",A.a(["lenteja","lentejas","costeno","menestra","500g"],g9),c8,"Lenteja Coste\xf1o Bolsa 500g"),A.Q(c9,A.a(["7755139542183"],g9),"frijol_canario_costeno_500g","packshots/frijol_canario_costeno_500g.png",A.a(["frijol","frejol","canario","costeno","menestra","500g"],g9),c8,"Frijol Canario Coste\xf1o Bolsa 500g"),A.Q(c9,A.a(["7758003087193"],g9),"arveja_partida_costeno_500g","packshots/arveja_partida_costeno_500g.png",A.a(["arveja","partida","costeno","menestra","500g"],g9),c8,"Arveja Partida Coste\xf1o Bolsa 500g"),A.Q(c9,A.a(["7758003370110"],g9),"garbanzo_costeno_500g","packshots/garbanzo_costeno_500g.png",A.a(["garbanzo","costeno","menestra","500g"],g9),c8,"Garbanzo Coste\xf1o Bolsa 500g"),A.Q(c9,A.a(["7750243227247"],g9),"harina_blanca_flor_1kg","packshots/harina_blanca_flor_1kg.png",A.a(["harina","blanca","flor","preparada","1kg"],g9),"Blanca Flor","Harina Preparada Blanca Flor Bolsa 1kg"),A.Q(d6,A.a(["7613030498698"],g9),"manjar_nestle_200g","packshots/manjar_nestle_200g.png",A.a(["manjar","blanco","dulce","leche","nestle","200g"],g9),c3,"Manjar Blanco Nestl\xe9 Doypack 200g"),A.Q(c2,A.a(["7750151009614"],g9),"yogur_laive_fresa_800g","packshots/yogur_laive_fresa_800g.png",A.a(["yogur","yogurt","laive","fresa","800g"],g9),c7,"Yogur Frutado Laive Fresa Botella 800g"),A.Q(d6,A.a(["8445291642126"],g9),"mini_paneton_donofrio_80g","packshots/mini_paneton_donofrio_80g.png",A.a(["paneton","mini","donofrio","80g"],g9),d8,"Mini Panet\xf3n D'Onofrio Bolsa 80g"),A.Q(e4,A.a(["7501032938215"],g9),"ambientador_glade_lavanda","packshots/ambientador_glade_lavanda.png",A.a(["glade","ambientador","aerosol","lavanda","400ml"],g9),"Glade","Ambientador Glade Aerosol Campos de Lavanda 400ml"),A.Q(e7,A.a(["7751493010139"],g9),"panales_huggies_g","packshots/panales_huggies_g.png",A.a(["panales","huggies","natural","care","bebe","talla"],g9),"Huggies","Pa\xf1ales Huggies Natural Care Talla G x66"),A.Q(e7,A.a(["7759185011327"],g9),"panales_babysec_g","packshots/panales_babysec_g.png",A.a(["panales","babysec","premium","bebe"],g9),"Babysec","Pa\xf1ales Babysec Super Premium Talla G x66"),A.Q(e7,A.a(["7702031291565"],g9),"shampoo_johnsons_baby","packshots/shampoo_johnsons_baby.png",A.a(["shampoo","johnsons","baby","bebe","200ml"],g9),"Johnson's","Shampoo Original Johnson's Baby 200ml"),A.Q(e7,A.a(["7702010921681"],g9),"jabon_protex_avena_x6","packshots/jabon_protex_avena_x6.png",A.a(["jabon","protex","antibacterial","avena"],g9),"Protex","Jab\xf3n Protex Antibacterial Avena Pack x6"),A.Q(e7,A.a(["7500435116800"],g9),"gillette_prestobarba3","packshots/gillette_prestobarba3.png",A.a(["gillette","prestobarba","afeitar","rastrillo"],g9),"Gillette","M\xe1quina de Afeitar Gillette Prestobarba 3"),A.Q(e7,A.a(["7506306237315"],g9),"shampoo_sedal_ceramidas","packshots/shampoo_sedal_ceramidas.png",A.a(["shampoo","sedal","ceramidas","340ml"],g9),"Sedal","Shampoo Sedal Ceramidas 340ml"),A.Q(e7,A.a(["7702035800664"],g9),"listerine_cool_mint","packshots/listerine_cool_mint.png",A.a(["listerine","enjuague","bucal","menta","180ml"],g9),"Listerine","Enjuague Bucal Listerine Cool Mint 180ml"),A.Q(e7,A.a(["7804653341656"],g9),"papel_toalla_gigante","packshots/papel_toalla_gigante.png",A.a(["papel","toalla","gigante","doble","hoja"],g9),"Home Care","Papel Toalla Doble Hoja Gigante"),A.Q(d6,A.a(["7750463001733"],g9),"cafe_altomayo_450g","packshots/cafe_altomayo_450g.png",A.a(["cafe","altomayo","molido","clasico","450g"],g9),"Altomayo","Caf\xe9 Molido Altomayo Cl\xe1sico 450g"),A.Q(d6,A.a(["7752087129305"],g9),"cafe_kirma_180g","packshots/cafe_kirma_180g.png",A.a(["cafe","kirma","instantaneo","180g"],g9),"Kirma","Caf\xe9 Instant\xe1neo Kirma Cl\xe1sico 180g"),A.Q(d6,A.a(["8445292127240"],g9),"cebada_ecco_170g","packshots/cebada_ecco_170g.png",A.a(["ecco","cebada","nestle","170g"],g9),"Ecco","Cebada Instant\xe1nea Ecco 170g"),A.Q(d6,A.a(["7752748011963"],g9),"cocoa_winters_360g","packshots/cocoa_winters_360g.png",A.a(["cocoa","winters","cacao","360g"],g9),"Winter's","Cocoa Winter's Lata 360g"),A.Q(d6,A.a(["7758574004605"],g9),"avena_quaker_200g","packshots/avena_quaker_200g.png",A.a(["avena","quaker","tradicional","200g"],g9),"Quaker","Avena Quaker Tradicional Bolsa 200g"),A.Q(d6,A.a(["7759826001670"],g9),"cereal_angel_flakes_1kg","packshots/cereal_angel_flakes_1kg.png",A.a(["cereal","angel","flakes","maiz","1kg"],g9),"\xc1ngel","Cereal \xc1ngel Flakes Bolsa 1kg"),A.Q(d6,A.a(["2050000442971"],g9),"mermelada_fanny_700g","packshots/mermelada_fanny_700g.png",A.a(["mermelada","fanny","fresa","700g"],g9),"Fanny","Mermelada Fanny Fresa Pote 700g"),A.Q(c2,A.a(["7751271031653"],g9),"mantequilla_gloria_90g","packshots/mantequilla_gloria_90g.png",A.a(["mantequilla","gloria","barra","90g"],g9),c1,"Mantequilla con Sal Gloria Barra 90g"),A.Q(d6,A.a(["7750477080007"],g9),"te_mccolins_canela_clavo","packshots/te_mccolins_canela_clavo.png",A.a(["te","mccolins","canela","clavo","infusion"],g9),"McColin's","T\xe9 Canela y Clavo McColin's Caja x100"),A.Q(c9,A.a(["7754487000000"],g9),"ajinomoto_sazonador_100g","packshots/ajinomoto_sazonador_100g.png",A.a(["ajinomoto","sazonador","umami","100g"],g9),f1,"Sazonador Ajinomoto Frasco 100g"),A.Q(c9,A.a(["7754487000345"],g9),"dona_gusta_gallina_x6","packshots/dona_gusta_gallina_x6.png",A.a(["dona","gusta","gallina","caldo","sazonador"],g9),f8,"Caldo Do\xf1a Gusta Gallina Pack x6"),A.Q(c9,A.a(["7754487000352"],g9),"dona_gusta_carne_x6","packshots/dona_gusta_carne_x6.png",A.a(["dona","gusta","carne","caldo","sazonador"],g9),f8,"Caldo Do\xf1a Gusta Carne Pack x6"),A.Q(c9,A.a(["7753121000383"],g9),"sibarita_pimienta_40g","packshots/sibarita_pimienta_40g.png",A.a(["sibarita","pimienta","negra","condimento"],g9),f9,"Pimienta Negra Molida Sibarita 40g"),A.Q(c9,A.a(["7753121004015"],g9),"sibarita_comino_x6","packshots/sibarita_comino_x6.png",A.a(["sibarita","comino","condimento"],g9),f9,"Comino Molido Sibarita Pack x6 Sobres"),A.Q(c9,A.a(["7753121003855"],g9),"sibarita_palillo_57g","packshots/sibarita_palillo_57g.png",A.a(["sibarita","palillo","curcuma","condimento"],g9),f9,"Palillo Sibarita Sobre 57g"),A.Q(c9,A.a(["7750885003469"],g9),"salsa_pomarola_145g","packshots/salsa_pomarola_145g.png",A.a(["pomarola","salsa","tomate","tuco","145g"],g9),"Pomarola","Salsa de Tomate Pomarola Doypack 145g"),A.Q(c9,A.a(["7751158187893"],g9),"duraznos_aconcagua_820g","packshots/duraznos_aconcagua_820g.png",A.a(["duraznos","aconcagua","almibar","conserva","820g"],g9),"Aconcagua","Duraznos en Alm\xedbar Aconcagua Lata 820g"),A.Q(c9,A.a(["7755139002816"],g9),"arroz_paisana_1kg","packshots/arroz_paisana_1kg.png",A.a(["arroz","paisana","superior","1kg"],g9),"Paisana","Arroz Superior Paisana Bolsa 1kg"),A.Q(c9,A.a(["2050044298305"],g9),"aceite_primor_twopack","packshots/aceite_primor_twopack.png",A.a(["aceite","primor","twopack","pack","900ml"],g9),d0,"Twopack Aceite Vegetal Primor Cl\xe1sico 2x900ml"),A.Q(e4,A.a(["7750243057448"],g9),"jabon_bolivar_limon_190g","packshots/jabon_bolivar_limon_190g.png",A.a(["jabon","bolivar","limon","ropa","190g"],g9),e3,"Jab\xf3n para Ropa Bol\xedvar Lim\xf3n 190g"),A.Q(e4,A.a(["7706800766513"],g9),"insecticida_raid_aerosol","packshots/insecticida_raid_aerosol.png",A.a(["raid","insecticida","aerosol","mata","cucarachas"],g9),"Raid","Insecticida Raid Aerosol Acci\xf3n Total"),A.Q(e4,A.a(["7751851008167"],g9),"desinfectante_sapolio_pino","packshots/desinfectante_sapolio_pino.png",A.a(["sapolio","desinfectante","pino","galon","limpiador"],g9),e5,"Desinfectante Limpiador Sapolio Pino Gal\xf3n 3.78L"),A.Q(e4,A.a(["7750243079136"],g9),"detergente_marsella_4kg","packshots/detergente_marsella_4kg.png",A.a(["marsella","detergente","ropa","4kg"],g9),"Marsella","Detergente Marsella Amazon\xeda Tropical 4kg"),A.Q(f3,A.a(["7613287613455"],g9),"dogui_adulto_8kg","packshots/dogui_adulto_8kg.png",A.a(["dogui","perro","adulto","saco","8kg","mascota"],g9),"Dogui","Comida para Perro Dogui Adulto Saco 8kg"),A.Q(f3,A.a(["7896029022252"],g9),"pedigree_cachorro_pollo_100g","packshots/pedigree_cachorro_pollo_100g.png",A.a(["pedigree","cachorro","sobre","pollo","100g","perro"],g9),f5,"Sobre Pedigree Cachorro Pollo en Salsa 100g"),A.Q(f3,A.a(["7896029046609"],g9),"whiskas_sobre_carne_85g","packshots/whiskas_sobre_carne_85g.png",A.a(["whiskas","gato","sobre","carne","85g","mascota"],g9),"Whiskas","Sobre Whiskas Gato Adulto Carne 85g"),A.Q(f3,A.a(["7891000120781"],g9),"felix_sobre_atun_85g","packshots/felix_sobre_atun_85g.png",A.a(["felix","purina","gato","sobre","atun","85g"],g9),"Felix","Sobre Purina Felix Gato Adulto At\xfan 85g"),A.Q(a9,A.a(["7750533001083"],g9),"pisco_tabernero_quebranta_700ml","$_basePath/pisco_tabernero_quebranta_700ml.png",A.a(["pisco tabernero","pisco quebranta","tabernero quebranta"],g9),b7,"Pisco Puro Quebranta Tabernero 700ml"),A.Q(a9,A.a(["7758218000024"],g9),"pisco_queirolo_acholado_750ml","$_basePath/pisco_queirolo_acholado_750ml.png",A.a(["pisco acholado","queirolo acholado","santiago queirolo acholado"],g9),b6,"Pisco Santiago Queirolo Acholado 750ml"),A.Q(a9,A.a(["7751738445672"],g9),"ron_cartavio_black_1l","$_basePath/ron_cartavio_black_1l.png",A.a(["ron cartavio 1l","cartavio black 1 litro"],g9),b5,b4),A.Q(a9,A.a(["26964861006"],g9),"ron_flor_de_cana_spresso_750ml","$_basePath/ron_flor_de_cana_spresso_750ml.png",A.a(["flor de cana","ron flor de cana","ron spresso"],g9),"Flor de Ca\xf1a","Ron Flor de Ca\xf1a Spresso 750ml"),A.Q(a9,A.a(["7758218000161"],g9),"vino_queirolo_borgona_x2","$_basePath/vino_queirolo_borgona_x2.png",A.a(["vino queirolo","borgona queirolo","santiago queirolo borgona"],g9),b6,"Vino Santiago Queirolo Borgo\xf1a Pack x2 750ml"),A.Q(a9,A.a(["7804340901057"],g9),"vino_tarapaca_gran_reserva","$_basePath/vino_tarapaca_gran_reserva.png",A.a(["vino tarapaca","tarapaca gran reserva","carmenere tarapaca"],g9),"Tarapac\xe1","Vino Tinto Carm\xe9n\xe8re Tarapac\xe1 Gran Reserva 750ml"),A.Q(a9,A.a(["7753749003339"],g9),"cerveza_cusquena_trigo_lata","$_basePath/cerveza_cusquena_trigo_lata.png",A.a(["cusquena trigo lata","cerveza cusquena trigo 355"],g9),b3,"Cerveza Cusque\xf1a Trigo Lata 355ml"),A.Q(a9,A.a(["7753749003353"],g9),"cerveza_cusquena_negra_lata","$_basePath/cerveza_cusquena_negra_lata.png",A.a(["cusquena negra","cerveza cusquena negra"],g9),b3,"Cerveza Cusque\xf1a Negra Lata 355ml"),A.Q(a9,A.a(["7750670012270"],g9),"cerveza_tres_cruces_sixpack","$_basePath/cerveza_tres_cruces_sixpack.png",A.a(["tres cruces","cerveza tres cruces"],g9),"Tres Cruces","Cerveza Tres Cruces Six-Pack Latas 355ml"),A.Q(a9,A.a(["7753749008396"],g9),"cerveza_budweiser_sixpack","$_basePath/cerveza_budweiser_sixpack.png",A.a(["budweiser","cerveza budweiser"],g9),"Budweiser","Cerveza Budweiser Six-Pack Latas 355ml"),A.Q(a9,A.a(["7753749009072"],g9),"cerveza_pilsen_fresh_305ml","$_basePath/cerveza_pilsen_fresh_305ml.png",A.a(["pilsen fresh","cerveza pilsen fresh"],g9),b1,"Cerveza Pilsen Callao Fresh Botella 305ml"),A.Q(a9,A.a(["849806005860"],g9),"four_loko_purple_591ml","$_basePath/four_loko_purple_591ml.png",A.a(["four loko purple","four loko 591"],g9),b8,"Bebida Alcoh\xf3lica Four Loko Purple Lata 591ml"),A.Q(a9,A.a(["7755321001481"],g9),"porton_chilcano_mango_355ml","$_basePath/porton_chilcano_mango_355ml.png",A.a(["porton chilcano","chilcano mango","chilcano porton"],g9),"Port\xf3n","Chilcano Port\xf3n Mango Lata 355ml"),A.Q(p,A.a(["9002490100094"],g9),"red_bull_250ml","$_basePath/red_bull_250ml.png",A.a(["red bull 250","red bull lata 250"],g9),f,"Bebida Energizante Red Bull Lata 250ml"),A.Q(p,A.a(["70847038672"],g9),"monster_mango_loco_473ml","$_basePath/monster_mango_loco_473ml.png",A.a(["monster mango loco","mango loco"],g9),a1,"Bebida Energizante Monster Mango Loco Lata 473ml"),A.Q(p,A.a(["7751655000602"],g9),"gatorade_mandarina_500ml","$_basePath/gatorade_mandarina_500ml.png",A.a(["gatorade mandarina","gatorade naranja"],g9),a7,"Bebida Rehidratante Gatorade Mandarina 500ml"),A.Q(p,A.a(["7750670012478"],g9),"free_tea_durazno_500ml","$_basePath/free_tea_durazno_500ml.png",A.a(["free tea durazno","te helado durazno"],g9),g0,"T\xe9 Helado Free Tea Durazno 500ml"),A.Q(p,A.a(["7750670012164"],g9),"free_tea_limon_450ml","$_basePath/free_tea_limon_450ml.png",A.a(["free tea limon","te helado limon"],g9),g0,"T\xe9 Helado Free Tea Lim\xf3n 450ml"),A.Q(p,A.a(["2050044370162"],g9),"pulp_durazno_15l","$_basePath/pulp_durazno_15l.png",A.a(["pulp 1.5","pulp durazno 1.5"],g9),a4,"Bebida de Durazno Pulp Botella 1.5 Litros"),A.Q(p,A.a(["7751271038515"],g9),"tampico_citrus_600ml","$_basePath/tampico_citrus_600ml.png",A.a(["tampico 600","tampico citrus 600"],g9),a6,"Bebida de Frutas Tampico Citrus Punch 600ml"),A.Q(p,A.a(["7750182002196"],g9),"schweppes_ginger_ale_15l","$_basePath/schweppes_ginger_ale_15l.png",A.a(["schweppes","schweppes ginger ale"],g9),"Schweppes","Gaseosa Schweppes Ginger Ale 1.5 Litros"),A.Q(e7,A.a(["7702026174064"],g9),"toallas_nosotras_invisible_x30","$_basePath/toallas_nosotras_invisible_x30.png",A.a(["nosotras invisible","nosotras 30","toallas nosotras x30"],g9),"Nosotras","Toallas Higi\xe9nicas Nosotras Invisible x30"),A.Q(e7,A.a(["7751493009867"],g9),"toallas_kotex_nocturna_x12","$_basePath/toallas_kotex_nocturna_x12.png",A.a(["kotex","toallas kotex","kotex nocturna"],g9),"Kotex","Toallas Higi\xe9nicas Kotex Nocturna Discreta x12"),A.Q(e7,A.a(["7506306247093"],g9),"desodorante_dove_aerosol_250ml","$_basePath/desodorante_dove_aerosol_250ml.png",A.a(["desodorante dove","dove aerosol"],g9),"Dove","Desodorante Dove Original Aerosol 250ml"),A.Q(e7,A.a(["4006000129402"],g9),"crema_nivea_regeneracion_400ml","$_basePath/crema_nivea_regeneracion_400ml.png",A.a(["crema nivea","nivea regeneracion","nivea 400ml"],g9),"Nivea","Crema Corporal Nivea Regeneraci\xf3n Intensiva 400ml"),A.Q(e7,A.a(["7759185012362"],g9),"papel_higienico_elite_xl_x12","$_basePath/papel_higienico_elite_xl_x12.png",A.a(["papel elite x12","elite resistente xl"],g9),e8,"Papel Higi\xe9nico Elite Resistente XL Pack x12"),A.Q(e7,A.a(["7757310009188"],g9),"alcohol_medicinal_hersil_1l","$_basePath/alcohol_medicinal_hersil_1l.png",A.a(["alcohol medicinal","alcohol hersil","alcohol 70"],g9),"Hersil","Alcohol Medicinal 70\xb0 Hersil Botella 1 Litro"),A.Q(e7,A.a(["7750215091647"],g9),"agua_oxigenada_portugal_1l","$_basePath/agua_oxigenada_portugal_1l.png",A.a(["agua oxigenada","oxigenada portugal"],g9),"Portugal","Agua Oxigenada Portugal 10V Botella 1 Litro"),A.Q(e7,A.a(["7751370000086"],g9),"algodon_hidrofilo_100g","$_basePath/algodon_hidrofilo_100g.png",A.a(["algodon hidrofilo","algodon zig zag"],g9),"Family Care","Algod\xf3n Hidr\xf3filo en Zig Zag Family Care 100g"),A.Q(e7,A.a(["7702003469305"],g9),"curitas_transpiel_x20","$_basePath/curitas_transpiel_x20.png",A.a(["curitas","curitas transpiel","banditas"],g9),"Curitas","Curitas Transpiel Caja x20 unidades"),A.Q(e4,A.a(["41333588640"],g9),"pilas_duracell_aa_x8","$_basePath/pilas_duracell_aa_x8.png",A.a(["pilas duracell aa","duracell aa"],g9),g1,"Pilas Alcalinas Duracell AA Pack x8"),A.Q(e4,A.a(["41333424019"],g9),"pilas_duracell_aaa_x4","$_basePath/pilas_duracell_aaa_x4.png",A.a(["pilas duracell aaa","duracell aaa"],g9),g1,"Pilas Alcalinas Duracell AAA Pack x4"),A.Q(d7,A.a(["7506105616076"],g9),"chicle_trident_freshmint_x18","$_basePath/chicle_trident_freshmint_x18.png",A.a(["trident","chicle trident","trident freshmint"],g9),"Trident","Chicle Trident Freshmint Botella x18"),A.Q(d7,A.a(["7613031328536"],g9),"beso_de_moza_caja_x20","$_basePath/beso_de_moza_caja_x20.png",A.a(["beso de moza","beso de moza nestle"],g9),c3,"Beso de Moza Vainilla Nestl\xe9 Caja x20"),A.Q(d7,A.a(["7758102004947"],g9),"chupete_globo_pop_x24","$_basePath/chupete_globo_pop_x24.png",A.a(["globo pop","chupete globo pop","chupetin"],g9),"Globo Pop","Chupete Globo Pop Surtido Bolsa x24"),A.Q(d7,A.a(["7750885024860"],g9),"chocolate_vizzio_costa","$_basePath/chocolate_vizzio_costa.png",A.a(["vizzio","chocolate vizzio"],g9),f0,"Chocolate con Almendras Vizzio Costa 19.2g"),A.Q(d7,A.a(["7750243031318"],g9),"galleta_glacitas_toffee_x6","packshots/galleta_glacitas_toffee_x6.png",A.a(["glacitas sixpack","glacitas x6"],g9),d9,"Galletas Glacitas Toffee Six-Pack"),A.Q(d7,A.a(["7750243031455"],g9),"galleta_glacitas_toffee","packshots/galleta_glacitas_toffee.png",A.a(["glacitas","glacitas toffee","toffee","32g"],g9),d9,"Galleta Glacitas Toffee 32g"),A.Q(d7,A.a(["7750243031486"],g9),"galleta_glacitas_choconieve","packshots/galleta_glacitas_choconieve.png",A.a(["glacitas","glacitas choconieve","choconieve","32g"],g9),d9,"Galleta Glacitas Choconieve 32g"),A.Q(d7,A.a(["7750243031448"],g9),"galleta_glacitas_fresa","packshots/galleta_glacitas_fresa.png",A.a(["glacitas","glacitas fresa","fresa","32g"],g9),d9,"Galleta Glacitas Fresa 32g"),A.Q(d7,A.a(["7750243031479"],g9),"galleta_glacitas_chocolate","packshots/galleta_glacitas_chocolate.png",A.a(["glacitas","glacitas chocolate","chocolate","32g"],g9),d9,"Galleta Glacitas Chocolate 32g"),A.Q(d7,A.a(["7750243082693"],g9),"galleta_choco_bum","packshots/galleta_choco_bum.png",A.a(["choco bum","choco \xa1bum!","chocobum","galleta choco bum"],g9),d9,"Galleta Choco \xa1Bum! 33g"),A.Q(d7,A.a(["7750243077484"],g9),"galleta_tentacion_choc_x6","$_basePath/galleta_tentacion_choc_x6.png",A.a(["tentacion sixpack","galleta tentacion x6"],g9),d9,"Galletas Tentaci\xf3n Chocolate Six-Pack"),A.Q(d7,A.a(["7750885434645"],g9),"wafer_nik_chocolate_x6","$_basePath/wafer_nik_chocolate_x6.png",A.a(["wafer nik","nik costa","galleta nik"],g9),f0,"Wafers Nik Costa Chocolate Pack x6"),A.Q(d7,A.a(["7750885003681"],g9),"caramelos_ambrosoli_limon_350g","$_basePath/caramelos_ambrosoli_limon_350g.png",A.a(["ambrosoli","caramelos ambrosoli","cocoroko"],g9),e1,"Caramelos Ambrosoli Cocoroko Lim\xf3n Bolsa 350g"),A.Q(e2,A.a(["7750946007566"],g9),"nuggets_san_fernando_x10","$_basePath/nuggets_san_fernando_x10.png",A.a(["nuggets","nuggets san fernando","pollo congelado"],g9),c4,"Nuggets de Pollo San Fernando Safari x10"),A.Q(e2,A.a(["7550946003636"],g9),"hamburguesa_san_fernando_x14","$_basePath/hamburguesa_san_fernando_x14.png",A.a(["hamburguesa san fernando","hamburguesa casera"],g9),c4,"Hamburguesa San Fernando La Casera x14"),A.Q(e2,A.a(["7752346006392"],g9),"hamburguesa_otto_kunz_600g","$_basePath/hamburguesa_otto_kunz_600g.png",A.a(["hamburguesa otto kunz","parrillera otto kunz"],g9),g2,"Mini Hamburguesa Parrillera Otto Kunz 600g"),A.Q(e2,A.a(["8711571093385"],g9),"papas_prefritas_750g","$_basePath/papas_prefritas_750g.png",A.a(["papas prefritas","papas congeladas","lamb weston"],g9),"Lamb Weston","Papas Prefritas Lamb Weston Original 750g"),A.Q(e2,A.a(["614143278426"],g9),"tequenos_queso_x12","$_basePath/tequenos_queso_x12.png",A.a(["tequenos","tequenos queso","congelados"],g9),"Teque Cheese","Teque\xf1os Rellenos de Queso Teque Cheese x12"),A.Q(e2,A.a(["7613036713566"],g9),"helado_peziduri_lucuma_900ml","$_basePath/helado_peziduri_lucuma_900ml.png",A.a(["peziduri lucuma","helado lucuma","peziduri 900ml"],g9),d8,"Helado Peziduri L\xfacuma D'Onofrio 900ml"),A.Q(e2,A.a(["7752087232111"],g9),"helado_peziduri_chocolate_900ml","$_basePath/helado_peziduri_chocolate_900ml.png",A.a(["peziduri chocolate","helado chocolate"],g9),d8,"Helado Peziduri Chocolate D'Onofrio 900ml"),A.Q(c5,A.a(["7752346005098"],g9),"jamon_ingles_braedt_200g","$_basePath/jamon_ingles_braedt_200g.png",A.a(["jamon ingles braedt","jamon braedt"],g9),c6,"Jam\xf3n Ingl\xe9s Braedt Paquete 200g"),A.Q(c5,A.a(["7750302725066"],g9),"jamon_ingles_otto_kunz_200g","$_basePath/jamon_ingles_otto_kunz_200g.png",A.a(["jamon ingles otto kunz","jamon otto kunz"],g9),g2,"Jam\xf3n Ingl\xe9s Otto Kunz Paquete 200g"),A.Q(c5,A.a(["7752346008792"],g9),"salchicha_frankfurt_otto_280g","$_basePath/salchicha_frankfurt_otto_280g.png",A.a(["salchicha frankfurt","frankfurter otto kunz"],g9),g2,"Salchicha Frankfurter Alem\xe1n Otto Kunz 280g"),A.Q(c5,A.a(["7752346008563"],g9),"cabanossi_otto_kunz","$_basePath/cabanossi_otto_kunz.png",A.a(["cabanossi","cabanossi otto kunz"],g9),g2,"Cabanossi Otto Kunz Unidad"),A.Q(c2,A.a(["7622201426170"],g9),"queso_philadelphia_150g","$_basePath/queso_philadelphia_150g.png",A.a(["queso crema","philadelphia","queso philadelphia"],g9),"Kraft","Queso Crema Philadelphia Original 150g"),A.Q(c2,A.a(["7751271009706"],g9),"queso_edam_bonle_185g","$_basePath/queso_edam_bonle_185g.png",A.a(["queso edam bonle","queso bonle tajado"],g9),"Bonl\xe9","Queso Edam Bonl\xe9 Tajado 185g"),A.Q(c2,A.a(["7751271036290"],g9),"leche_gloria_uht_946ml","$_basePath/leche_gloria_uht_946ml.png",A.a(["leche gloria uht","leche gloria caja 1l"],g9),c1,"Leche Entera UHT Gloria Caja 946ml"),A.Q(c2,A.a(["7750151008945"],g9),"leche_laive_sin_lactosa_400g","$_basePath/leche_laive_sin_lactosa_400g.png",A.a(["leche laive","laive sin lactosa"],g9),c7,"Leche Concentrada Sin Lactosa Laive Botella 400g"),A.Q(c2,A.a(["7613036500715"],g9),"crema_leche_nestle_300g","$_basePath/crema_leche_nestle_300g.png",A.a(["crema de leche nestle","crema leche lata"],g9),c3,"Crema de Leche Nestl\xe9 Lata 300g"),A.Q(c2,A.a(["7751271038683"],g9),"crema_leche_gloria_946ml","$_basePath/crema_leche_gloria_946ml.png",A.a(["crema de leche gloria","crema leche 1l"],g9),c1,"Crema de Leche Gloria Caja 946ml"),A.Q(c2,A.a(["7751271037846"],g9),"yogur_gloria_griego_mango_800g","$_basePath/yogur_gloria_griego_mango_800g.png",A.a(["yogur griego","yogurt griego gloria","griego mango"],g9),c1,"Yogur Griego Gloria Mango 800g"),A.Q(c9,A.a(["7750243082341"],g9),"fideos_don_vittorio_codo_225g","$_basePath/fideos_don_vittorio_codo_225g.png",A.a(["codo rayado","fideos codo don vittorio"],g9),d3,"Fideos Codo Rayado Don Vittorio 225g"),A.Q(c9,A.a(["7750243082365"],g9),"fideos_don_vittorio_tornillo_250g","$_basePath/fideos_don_vittorio_tornillo_250g.png",A.a(["fideos tornillo","tornillo don vittorio"],g9),d3,"Fideos Tornillo Don Vittorio 250g"),A.Q(c9,A.a(["7750243017329"],g9),"fideos_cabello_angel_250g","$_basePath/fideos_cabello_angel_250g.png",A.a(["cabello de angel","fideos cabello angel"],g9),d3,"Fideos Cabello de \xc1ngel Don Vittorio 250g"),A.Q(c9,A.a(["7750885289016"],g9),"fideos_molitalia_tricolor_235g","$_basePath/fideos_molitalia_tricolor_235g.png",A.a(["tornillo tricolor","fideos molitalia tricolor"],g9),d1,"Fideos Tornillo Tricolor Molitalia 235g"),A.Q(c9,A.a(["7754725057223"],g9),"arroz_valle_norte_750g","$_basePath/arroz_valle_norte_750g.png",A.a(["arroz valle norte","valle norte extra"],g9),"Valle Norte","Arroz Gran Reserva Extra Valle Norte 750g"),A.Q(c9,A.a(["7758003370127"],g9),"maiz_pop_corn_costeno_500g","$_basePath/maiz_pop_corn_costeno_500g.png",A.a(["maiz pop corn","canchita pop corn","pop corn costeno"],g9),c8,"Ma\xedz Pop Corn Coste\xf1o Bolsa 500g"),A.Q(c9,A.a(["7755139054594"],g9),"quinua_costeno_500g","$_basePath/quinua_costeno_500g.png",A.a(["quinua","quinua costeno"],g9),c8,"Quinua Coste\xf1o Bolsa 500g"),A.Q(c9,A.a(["7752414000314"],g9),"aceite_oliva_el_olivar_500ml","$_basePath/aceite_oliva_el_olivar_500ml.png",A.a(["aceite de oliva","el olivar","oliva extra virgen"],g9),"El Olivar","Aceite de Oliva Extra Virgen El Olivar 500ml"),A.Q(c9,A.a(["7758651000216"],g9),"vinagre_blanco_venturo_600ml","$_basePath/vinagre_blanco_venturo_600ml.png",A.a(["vinagre blanco","vinagre venturo blanco"],g9),"Venturo","Vinagre Blanco Venturo Botella 600ml"),A.Q(c9,A.a(["2050000002311"],g9),"salsa_ostion_panda_510g","$_basePath/salsa_ostion_panda_510g.png",A.a(["salsa de ostion","ostion panda","chifa"],g9),"Lee Kum Kee","Salsa de Osti\xf3n Panda Lee Kum Kee 510g"),A.Q(c9,A.a(["88169093767"],g9),"sopa_maggi_criolla_60g","$_basePath/sopa_maggi_criolla_60g.png",A.a(["sopa maggi","sopa criolla","maggi gallina"],g9),"Maggi","Sopa Criolla Maggi Gallina con Fideos 60g"),A.Q(c9,A.a(["7752230004428"],g9),"gelatina_universal_fresa_130g","$_basePath/gelatina_universal_fresa_130g.png",A.a(["gelatina universal","gelatina fresa"],g9),"Universal","Gelatina Universal Fresa Sobre 130g"),A.Q(c9,A.a(["7622201500276"],g9),"flan_royal_vainilla_80g","$_basePath/flan_royal_vainilla_80g.png",A.a(["flan royal","flan vainilla"],g9),g3,"Flan en Polvo Royal Vainilla 80g"),A.Q(c9,A.a(["7622210091505"],g9),"mazamorra_morada_royal_140g","$_basePath/mazamorra_morada_royal_140g.png",A.a(["mazamorra morada","mazamorra royal"],g9),g3,"Mazamorra Morada en Polvo Royal 140g"),A.Q(c9,A.a(["7622300051822"],g9),"polvo_hornear_royal_20g","$_basePath/polvo_hornear_royal_20g.png",A.a(["polvo de hornear","polvo hornear royal"],g9),g3,"Polvo para Hornear Royal Sobre 20g"),A.Q(c9,A.a(["7750243069922"],g9),"esencia_vainilla_umsha_90ml","$_basePath/esencia_vainilla_umsha_90ml.png",A.a(["esencia de vainilla","vainilla umsha"],g9),"Umsha","Esencia de Vainilla Umsha Frasco 90ml"),A.Q(d6,A.a(["7750727116074"],g9),"pan_hamburguesa_bimbo_x8","$_basePath/pan_hamburguesa_bimbo_x8.png",A.a(["pan hamburguesa","pan bimbo hamburguesa"],g9),d5,"Pan para Hamburguesa Bimbo Bolsa x8"),A.Q(d6,A.a(["7750727005026"],g9),"pan_hotdog_bimbo_x8","$_basePath/pan_hotdog_bimbo_x8.png",A.a(["pan hot dog","pan bimbo hot dog"],g9),d5,"Pan para Hot Dog Bimbo Bolsa x8"),A.Q(d6,A.a(["7750727000298"],g9),"tostadas_bimbo_x10","$_basePath/tostadas_bimbo_x10.png",A.a(["tostadas bimbo","tostadas clasicas"],g9),d5,"Tostadas Cl\xe1sicas Bimbo Paquete x10"),A.Q(c0,A.a(["38000184895"],g9),"pringles_crema_cebolla_109g","$_basePath/pringles_crema_cebolla_109g.png",A.a(["pringles crema cebolla","pringles verde"],g9),f7,"Papas Pringles Crema y Cebolla 109g"),A.Q(c0,A.a(["38000183669"],g9),"pringles_bbq_158g","$_basePath/pringles_bbq_158g.png",A.a(["pringles bbq","pringles barbacoa"],g9),f7,"Papas Pringles Sabor BBQ 158g"),A.Q(e4,A.a(["7806500221128"],g9),"servilletas_elite_coctel_x50","$_basePath/servilletas_elite_coctel_x50.png",A.a(["servilletas","servilletas elite"],g9),e8,"Servilletas Elite Premium C\xf3ctel x50"),A.Q(e4,A.a(["7898553454851"],g9),"papel_aluminio_darnel","$_basePath/papel_aluminio_darnel.png",A.a(["papel aluminio","aluminio darnel"],g9),"Darnel","Papel Aluminio Darnel 45cm x 7.5m"),A.Q(e4,A.a(["51111027790"],g9),"guantes_scotch_brite_m","$_basePath/guantes_scotch_brite_m.png",A.a(["guantes limpieza","guantes scotch brite"],g9),"Scotch-Brite","Guantes Multiuso Scotch-Brite Talla M"),A.Q(e4,A.a(["2050000299698"],g9),"limpiavidrios_sapolio_650ml","$_basePath/limpiavidrios_sapolio_650ml.png",A.a(["limpiavidrios","limpiavidrios sapolio"],g9),e5,"Limpiavidrios Sapolio Aroma Lavanda 650ml"),A.Q(g5,A.a(["POL001"],g9),"pollo_brasa_cuarto","packshots/pollo_brasa_cuarto.png",A.a(["pollo","brasa","cuarto","pecho","pierna","papas","ensalada","1/4"],g9),g4,"1/4 Pollo a la Brasa con Papas y Ensalada"),A.Q(g5,A.a(["POL002"],g9),"pollo_brasa_medio","packshots/pollo_brasa_medio.png",A.a(["pollo","brasa","medio","papas","ensalada","1/2"],g9),g4,"1/2 Pollo a la Brasa con Papas y Ensalada"),A.Q(g5,A.a(["POL003"],g9),"pollo_brasa_entero","packshots/pollo_brasa_entero.png",A.a(["pollo","brasa","entero","papas","ensalada","1 pollo"],g9),g4,"1 Pollo Entero a la Brasa con Papas y Ensalada"),A.Q(g5,A.a(["POL004"],g9),"pollo_brasa_solo","packshots/pollo_brasa_solo.png",A.a(["pollo","brasa","solo","sin papas"],g9),g4,"1 Pollo a la Brasa Solo (Sin Papas ni Ensalada)"),A.Q(g5,A.a(["POL005"],g9),"mostrito_especial","packshots/mostrito_especial.png",A.a(["mostrito","chaufa","pollo","papas","especial"],g9),g4,"Mostrito Especial (1/4 Pollo + Chaufa + Papas)"),A.Q("Porciones y Guarniciones",A.a(["POL006"],g9),"papas_fritas_porcion","packshots/papas_fritas_porcion.png",A.a(["papas","fritas","amarillas","porcion","papas fritas"],g9),g4,"Porci\xf3n de Papas Fritas Amarillas"),A.Q("Bebidas y Gaseosas",A.a(["POL009"],g9),"chicha_morada_jarra","packshots/chicha_morada_jarra.png",A.a(["chicha","morada","jarra","1l","1 litro"],g9),g4,"Jarra de Chicha Morada Casera 1 Litro"),A.Q("Salsas y Cremas",A.a(["POL013"],g9),"salsas_aji_pollero","packshots/salsas_aji_pollero.png",A.a(["aji","pollero","crema","salsa","extra"],g9),g4,"Porci\xf3n de Crema de Aj\xed Pollero Extra"),A.Q("Combos Familiares",A.a(["POL014"],g9),"combo_familiar_polleria","packshots/combo_familiar_polleria.png",A.a(["combo","familiar","banquete","pollo"],g9),g4,"Combo Banquete Familiar (1 Pollo + Papas + Ensalada + Gaseosa 1.5L)"),A.Q(g7,A.a(["CHF001"],g9),"chifa_chaufa_pollo","packshots/chifa_chaufa_pollo.png",A.a(["chaufa","pollo","arroz","chifa","clasico"],g9),g6,"Arroz Chaufa de Pollo Cl\xe1sico"),A.Q(g7,A.a(["CHF002"],g9),"chifa_chaufa_carne","packshots/chifa_chaufa_carne.png",A.a(["chaufa","carne","res","arroz","chifa"],g9),g6,"Arroz Chaufa de Carne de Res"),A.Q(g7,A.a(["CHF003"],g9),"chifa_aeropuerto","packshots/chifa_aeropuerto.png",A.a(["aeropuerto","fideo","chaufa","pollo","chifa"],g9),g6,"Aeropuerto Especial de Pollo"),A.Q(g7,A.a(["CHF004"],g9),"chifa_tallarin_saltado","packshots/chifa_tallarin_saltado.png",A.a(["tallarin","saltado","pollo","chifa"],g9),g6,"Tallar\xedn Saltado de Pollo en Trozos"),A.Q("Especialidades y Platos Fuertes",A.a(["CHF005"],g9),"chifa_chi_jau_kay","packshots/chifa_chi_jau_kay.png",A.a(["chi jau kay","chijaukay","pollo","chaufa"],g9),g6,"Pollo Chi Jau Kay con Arroz Chaufa"),A.Q("Pollo Broaster y Frito",A.a(["FF001"],g9),"fastfood_broaster","packshots/fastfood_broaster.png",A.a(["broaster","pollo broaster","crujiente","pecho","pierna","1/4"],g9),g8,"1/4 Pollo Broaster Crujiente con Papas y Ensalada"),A.Q("Salchipapas y Piqueos",A.a(["FF003"],g9),"fastfood_salchipapa_clasica","packshots/fastfood_salchipapa_clasica.png",A.a(["salchipapa","salchipapas","hot dog","papas"],g9),g8,"Salchipapa Cl\xe1sica con Papas Fritas y Hot Dog")],t.UU)})
 s($,"cfV","bXo",()=>A.au("(\\d+(?:\\.\\d+)?)\\s*(?:l|lt|litro|litros)\\b",!0,!1))
 s($,"cfW","bXp",()=>A.au("(\\d+(?:\\.\\d+)?)\\s*(?:ml|mililitros)\\b",!0,!1))
 s($,"cfT","bXm",()=>A.au("(\\d+(?:\\.\\d+)?)\\s*(?:g|gr|gramos)\\b",!0,!1))
