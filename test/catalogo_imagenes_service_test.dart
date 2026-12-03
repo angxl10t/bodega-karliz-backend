@@ -137,6 +137,32 @@ void main() {
       );
       expect(rexonaWomen?.id, equals('desodorante_rexona_women'));
       expect(rexonaWomen?.imagenUrl, endsWith('rexona_women.png'));
+
+      expect(
+        CatalogoImagenesService.buscarSugerencia(codigoBarras: '7750115010301')
+            ?.imagenUrl,
+        endsWith('galleta_casino_menta.png'),
+      );
+      expect(
+        CatalogoImagenesService.buscarSugerencia(codigoBarras: '7750243010122')
+            ?.imagenUrl,
+        endsWith('galleta_casino_torre_menta.png'),
+      );
+      expect(
+        CatalogoImagenesService.buscarSugerencia(codigoBarras: '7750243077637')
+            ?.imagenUrl,
+        endsWith('galleta_tentacion_coco.png'),
+      );
+      expect(
+        CatalogoImagenesService.buscarSugerencia(codigoBarras: '7750243031448')
+            ?.imagenUrl,
+        endsWith('galleta_glacitas_fresa.png'),
+      );
+      expect(
+        CatalogoImagenesService.buscarSugerencia(codigoBarras: '7750243082693')
+            ?.imagenUrl,
+        endsWith('galleta_choco_bum.png'),
+      );
     });
   });
 }
