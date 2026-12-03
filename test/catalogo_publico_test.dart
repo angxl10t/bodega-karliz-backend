@@ -730,5 +730,120 @@ void main() {
         expect(firstImg390.size, greaterThanOrEqualTo(110.0));
       },
     );
+
+    testWidgets(
+      'Cards con promoción, retornable y título de 2 líneas mantienen exactamente la misma proporción de imagen en Móvil (360x640 y 390x844)',
+      (tester) async {
+        final mockResponse = jsonEncode({
+          'bodega': {
+            'idBodega': 3,
+            'nombreComercial': 'Bodega KARLIZ',
+            'plan': 'PRO',
+            'esPro': true,
+          },
+          'esPro': true,
+          'totalProductos': 2,
+          'totalPromociones': 1,
+          'promociones': [
+            {
+              'idPromocion': 1,
+              'titulo': '¡Lleva 3 Paga 2 en Snacks!',
+              'descripcion':
+                  'Por la compra de 3 unidades pagas solo 2 en todo snacks.',
+              'tipoPromocion': '3X2',
+              'valorDescuento': 33.0,
+              'badgeTexto': '3x2',
+              'colorBadge': '#EF4444',
+            },
+          ],
+          'categorias': ['Snacks y Piqueos', 'Bebidas Alcohólicas'],
+          'productos': [
+            {
+              'idProducto': 1,
+              'nombre': 'Doritos 45g',
+              'categoria': 'Snacks y Piqueos',
+              'marca': 'General',
+              'precioVenta': 1.80,
+              'stockActual': 20.0,
+              'imagenUrl': 'packshots/doritos_queso_45g.png',
+              'disponible': true,
+              'tienePromocion': false,
+              'esRetornable': false,
+            },
+            {
+              'idProducto': 2,
+              'nombre':
+                  'Whisky Johnnie Walker Red Label 750ml Botella Retornable',
+              'categoria': 'Bebidas Alcohólicas',
+              'marca': 'Johnnie Walker',
+              'precioVenta': 58.00,
+              'precioPromocional': 49.30,
+              'descuentoPorcentaje': 15,
+              'tienePromocion': true,
+              'badgePromocion': '⭐ COMBO -15%',
+              'colorBadge': '#8B5CF6',
+              'esRetornable': true,
+              'stockActual': 10.0,
+              'imagenUrl': 'packshots/whisky_johnnie_walker.png',
+              'disponible': true,
+            },
+          ],
+        });
+
+        final client = MockClient((req) async {
+          return http.Response(
+            mockResponse,
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        });
+
+        for (final viewport in [const Size(360, 640), const Size(390, 844)]) {
+          tester.view.physicalSize = viewport;
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+          });
+
+          await tester.pumpWidget(
+            MaterialApp(
+              home: CatalogoPublicoScreen(
+                tiendaSlug: 'bodega-karliz',
+                httpClient: client,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          // Ningún overflow en viewport móvil antes y después de desplazarse al grid
+          expect(tester.takeException(), isNull);
+          await tester.drag(
+            find.byType(CustomScrollView),
+            const Offset(0, -450),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+
+          final imgs = tester
+              .widgetList<ProductImageWidget>(find.byType(ProductImageWidget))
+              .toList();
+          expect(imgs.length, equals(2));
+
+          // Mismo tamaño exacto de imagen y misma posición vertical entre card normal y card promo+retornable+2 líneas
+          expect(imgs[0].size, closeTo(imgs[1].size, 0.5));
+          final rect0 = tester.getRect(find.byType(ProductImageWidget).at(0));
+          final rect1 = tester.getRect(find.byType(ProductImageWidget).at(1));
+          expect(rect0.top, closeTo(rect1.top, 0.5));
+          expect(rect0.height, closeTo(rect1.height, 0.5));
+
+          // Los botones Agregar de ambas tarjetas también quedan alineados exactamente al mismo Y
+          final btn0 = tester.getRect(find.text('Agregar').at(0));
+          final btn1 = tester.getRect(find.text('Agregar').at(1));
+          expect(btn0.top, closeTo(btn1.top, 0.5));
+          expect(btn0.height, closeTo(btn1.height, 0.5));
+        }
+      },
+    );
   });
 }

@@ -1461,7 +1461,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
           ),
           SizedBox(height: isTablet ? 8 : 5),
           SizedBox(
-            height: isTablet ? 132 : 102,
+            height: isTablet ? 132 : 112,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -1569,7 +1569,12 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 13, 14, 12),
+                          padding: EdgeInsets.fromLTRB(
+                            16,
+                            isTablet ? 13 : 10,
+                            14,
+                            isTablet ? 12 : 10,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1665,7 +1670,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 9),
+                              SizedBox(height: isTablet ? 9 : 6),
                               Text(
                                 titulo,
                                 maxLines: 1,
@@ -1678,7 +1683,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                       : const Color(0xFF0F172A),
                                 ),
                               ),
-                              const SizedBox(height: 4),
+                              SizedBox(height: isTablet ? 4 : 3),
                               Expanded(
                                 child: Text(
                                   desc.isNotEmpty ? desc : 'Aprovecha este descuento exclusivo disponible en tienda.',
@@ -3135,7 +3140,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                         });
                       },
                       child: SizedBox(
-                        width: isTablet ? 82 : 68,
+                        width: isTablet ? 86 : 74,
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -3233,8 +3238,8 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
 
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(16, 20, 16, 120),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      margin: const EdgeInsets.fromLTRB(14, 20, 14, 120),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 22),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(20),
@@ -3249,12 +3254,16 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
             children: [
               const CajaYaLogoMark(size: 26),
               const SizedBox(width: 8),
-              Text(
-                'CajaYa Cloud POS',
-                style: GoogleFonts.outfit(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w800,
-                  color: isDark ? Colors.white : AppTheme.textDark,
+              Flexible(
+                child: Text(
+                  'CajaYa Cloud POS',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.outfit(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: isDark ? Colors.white : AppTheme.textDark,
+                  ),
                 ),
               ),
             ],
@@ -3317,27 +3326,33 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'LIBRO DE RECLAMACIONES',
-                        style: GoogleFonts.outfit(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.4,
-                          color: isDark ? Colors.white : AppTheme.textDark,
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'LIBRO DE RECLAMACIONES',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.outfit(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.4,
+                            color: isDark ? Colors.white : AppTheme.textDark,
+                          ),
                         ),
-                      ),
-                      Text(
-                        'Conforme a la normativa INDECOPI - D.S. N° 011-2011-PCM',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 9.5,
-                          color: AppTheme.getAdaptiveMutedText(isDark),
+                        Text(
+                          'Conforme a la normativa INDECOPI - D.S. N° 011-2011-PCM',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 9.5,
+                            color: AppTheme.getAdaptiveMutedText(isDark),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Icon(
@@ -3772,6 +3787,21 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final bool isTablet = config.isTablet;
     final catColor = CategoryHelper.getColor(categoria, isDark);
     final catIcon = CategoryHelper.getIcon(categoria);
+    final String? marcaStr =
+        (prod['marca'] != null &&
+            prod['marca'].toString().trim().isNotEmpty &&
+            prod['marca'].toString().trim().toLowerCase() != 'general' &&
+            prod['marca'].toString().trim().toLowerCase() !=
+                categoria.toLowerCase())
+        ? prod['marca'].toString().trim().toUpperCase()
+        : null;
+    final double textScale = MediaQuery.textScalerOf(context)
+        .scale(1.0)
+        .clamp(1.0, 1.25);
+    final double tagRowHeight = (isTablet ? 22.0 : 19.0) * textScale;
+    final double titleBoxHeight =
+        ((config.nombreFontSize * 1.2 * 2 + 2.0) * textScale).ceilToDouble();
+    final double priceBoxHeight = (isTablet ? 28.0 : 24.0) * textScale;
 
     return Container(
       decoration: BoxDecoration(
@@ -3950,137 +3980,21 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                   ),
                                 ),
                               ),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    // Datos del Producto (Categoría con Icono, Marca, Título, Precio)
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: config.cardPadding,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Wrap(
-                            spacing: 4,
-                            runSpacing: 3,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: isTablet ? 7 : 5.5,
-                                  vertical: isTablet ? 3 : 2,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: catColor.withValues(
-                                    alpha: isDark ? 0.20 : 0.11,
-                                  ),
-                                  borderRadius: BorderRadius.circular(
-                                    isTablet ? 7 : 5.5,
-                                  ),
-                                  border: Border.all(
-                                    color: catColor.withValues(
-                                      alpha: isDark ? 0.38 : 0.24,
-                                    ),
-                                    width: 0.8,
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      catIcon,
-                                      size: isTablet ? 11 : 9.5,
-                                      color: catColor,
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Flexible(
-                                      child: Text(
-                                        categoria.toUpperCase(),
-                                        style: GoogleFonts.outfit(
-                                          fontSize:
-                                              (config.categoriaFontSize - 0.5)
-                                                  .clamp(8.5, 11.0),
-                                          fontWeight: FontWeight.w800,
-                                          color: catColor,
-                                          letterSpacing: 0.25,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              if (prod['marca'] != null &&
-                                  prod['marca'].toString().trim().isNotEmpty &&
-                                  prod['marca']
-                                          .toString()
-                                          .trim()
-                                          .toLowerCase() !=
-                                      'general' &&
-                                  prod['marca']
-                                          .toString()
-                                          .trim()
-                                          .toLowerCase() !=
-                                      categoria.toLowerCase())
-                                Container(
+                            if (_esProductoRetornable(prod))
+                              Positioned(
+                                bottom: 6,
+                                left: 6,
+                                child: Container(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: isTablet ? 6 : 5,
-                                    vertical: isTablet ? 3 : 2,
+                                    vertical: isTablet ? 2.5 : 2,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: isDark
-                                        ? const Color(0xFF0F172A)
-                                        : const Color(0xFFF1F5F9),
-                                    borderRadius: BorderRadius.circular(
-                                      isTablet ? 7 : 5.5,
-                                    ),
-                                    border: Border.all(
-                                      color: isDark
-                                          ? const Color(0xFF334155)
-                                          : const Color(0xFFE2E8F0),
-                                      width: 0.7,
-                                    ),
-                                  ),
-                                  child: Text(
-                                    prod['marca']
-                                        .toString()
-                                        .trim()
-                                        .toUpperCase(),
-                                    style: GoogleFonts.outfit(
-                                      fontSize:
-                                          (config.categoriaFontSize * 0.90)
-                                              .clamp(8.5, 10.5),
-                                      fontWeight: FontWeight.w700,
-                                      color: isDark
-                                          ? const Color(0xFF94A3B8)
-                                          : const Color(0xFF475569),
-                                      letterSpacing: 0.25,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              if (_esProductoRetornable(prod))
-                                Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: isTablet ? 6 : 5,
-                                    vertical: isTablet ? 3 : 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: const Color(
-                                      0xFF0284C7,
-                                    ).withValues(alpha: isDark ? 0.25 : 0.12),
-                                    borderRadius: BorderRadius.circular(
-                                      isTablet ? 7 : 5.5,
-                                    ),
+                                    color: const Color(0xFFE0F2FE),
+                                    borderRadius: BorderRadius.circular(6),
                                     border: Border.all(
                                       color: const Color(0xFF0284C7)
-                                          .withValues(alpha: 0.35),
+                                          .withValues(alpha: 0.40),
                                       width: 0.7,
                                     ),
                                   ),
@@ -4096,115 +4010,246 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                       Text(
                                         'Retornable',
                                         style: GoogleFonts.outfit(
-                                          fontSize:
-                                              (config.categoriaFontSize * 0.90)
-                                                  .clamp(8.5, 10.5),
+                                          fontSize: isTablet ? 9.5 : 8.5,
                                           fontWeight: FontWeight.w800,
-                                          color: isDark
-                                              ? const Color(0xFF38BDF8)
-                                              : const Color(0xFF0369A1),
+                                          color: const Color(0xFF0369A1),
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                            ],
-                          ),
-                          SizedBox(height: isTablet ? 6 : 4),
-                          Text(
-                            nombre,
-                            style: GoogleFonts.outfit(
-                              fontSize: config.nombreFontSize,
-                              fontWeight: FontWeight.w800,
-                              color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF0F172A),
-                              height: 1.2,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          SizedBox(height: isTablet ? 6 : 4),
-                          if (tienePromoValida) ...[
-                            Row(
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // Datos del Producto con alturas fijas uniformes entre todas las tarjetas
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        config.cardPadding,
+                        isTablet ? 5 : 4,
+                        config.cardPadding,
+                        0,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(
+                            height: tagRowHeight,
+                            child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Text(
-                                  'S/ ${precio.toStringAsFixed(2)}',
-                                  style: GoogleFonts.outfit(
-                                    fontSize: (config.precioFontSize * 0.66)
-                                        .clamp(9.5, 13.0),
-                                    fontWeight: FontWeight.w700,
-                                    decoration: TextDecoration.lineThrough,
-                                    fontFeatures: const [
-                                      FontFeature.tabularFigures(),
-                                    ],
-                                    color: isDark
-                                        ? const Color(0xFF94A3B8)
-                                        : const Color(0xFF64748B),
-                                  ),
-                                ),
-                                if (descuentoPct > 0) ...[
-                                  const SizedBox(width: 5),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 5,
-                                      vertical: 1.5,
+                                Flexible(
+                                  flex: 3,
+                                  child: Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: isTablet ? 7 : 5.5,
+                                      vertical: isTablet ? 2.5 : 1.5,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: _colorPromocion.withValues(
-                                        alpha: 0.14,
+                                      color: catColor.withValues(
+                                        alpha: isDark ? 0.20 : 0.11,
                                       ),
-                                      borderRadius: BorderRadius.circular(5),
+                                      borderRadius: BorderRadius.circular(
+                                        isTablet ? 7 : 5.5,
+                                      ),
                                       border: Border.all(
-                                        color: _colorPromocion.withValues(
-                                          alpha: 0.35,
+                                        color: catColor.withValues(
+                                          alpha: isDark ? 0.38 : 0.24,
                                         ),
                                         width: 0.8,
                                       ),
                                     ),
-                                    child: Text(
-                                      '-$descuentoPct%',
-                                      style: GoogleFonts.outfit(
-                                        fontSize: (config.precioFontSize * 0.52)
-                                            .clamp(8.5, 11.0),
-                                        fontWeight: FontWeight.w900,
-                                        color: _colorPromocion,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          catIcon,
+                                          size: isTablet ? 10.5 : 9,
+                                          color: catColor,
+                                        ),
+                                        const SizedBox(width: 3.5),
+                                        Flexible(
+                                          child: Text(
+                                            categoria.toUpperCase(),
+                                            style: GoogleFonts.outfit(
+                                              fontSize:
+                                                  (config.categoriaFontSize -
+                                                          0.5)
+                                                      .clamp(8.5, 11.0),
+                                              fontWeight: FontWeight.w800,
+                                              color: catColor,
+                                              letterSpacing: 0.2,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                if (marcaStr != null) ...[
+                                  const SizedBox(width: 4),
+                                  Flexible(
+                                    flex: 2,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: isTablet ? 6 : 5,
+                                        vertical: isTablet ? 2.5 : 1.5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isDark
+                                            ? const Color(0xFF0F172A)
+                                            : const Color(0xFFF1F5F9),
+                                        borderRadius: BorderRadius.circular(
+                                          isTablet ? 7 : 5.5,
+                                        ),
+                                        border: Border.all(
+                                          color: isDark
+                                              ? const Color(0xFF334155)
+                                              : const Color(0xFFE2E8F0),
+                                          width: 0.7,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        marcaStr,
+                                        style: GoogleFonts.outfit(
+                                          fontSize:
+                                              (config.categoriaFontSize * 0.88)
+                                                  .clamp(8.5, 10.5),
+                                          fontWeight: FontWeight.w700,
+                                          color: isDark
+                                              ? const Color(0xFF94A3B8)
+                                              : const Color(0xFF475569),
+                                          letterSpacing: 0.2,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                   ),
                                 ],
                               ],
                             ),
-                            const SizedBox(height: 1),
-                            Text(
-                              'S/ ${promoPrice.toStringAsFixed(2)}',
-                              style: GoogleFonts.outfit(
-                                fontSize: config.precioFontSize,
-                                fontWeight: FontWeight.w900,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                                color: _colorPromocion,
-                                letterSpacing: -0.3,
+                          ),
+                          SizedBox(height: isTablet ? 5 : 4),
+                          SizedBox(
+                            height: titleBoxHeight,
+                            child: Align(
+                              alignment: Alignment.topLeft,
+                              child: Text(
+                                nombre,
+                                style: GoogleFonts.outfit(
+                                  fontSize: config.nombreFontSize,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark
+                                      ? Colors.white
+                                      : const Color(0xFF0F172A),
+                                  height: 1.2,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                          ] else ...[
-                            Text(
-                              'S/ ${precio.toStringAsFixed(2)}',
-                              style: GoogleFonts.outfit(
-                                fontSize: config.precioFontSize,
-                                fontWeight: FontWeight.w900,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                                color: isDark
-                                    ? Colors.white
-                                    : const Color(0xFF0F172A),
-                                letterSpacing: -0.3,
+                          ),
+                          SizedBox(height: isTablet ? 5 : 3),
+                          SizedBox(
+                            height: priceBoxHeight,
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: tienePromoValida
+                                    ? Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            'S/ ${promoPrice.toStringAsFixed(2)}',
+                                            style: GoogleFonts.outfit(
+                                              fontSize: config.precioFontSize,
+                                              fontWeight: FontWeight.w900,
+                                              fontFeatures: const [
+                                                FontFeature.tabularFigures(),
+                                              ],
+                                              color: _colorPromocion,
+                                              letterSpacing: -0.3,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 5),
+                                          Text(
+                                            'S/ ${precio.toStringAsFixed(2)}',
+                                            style: GoogleFonts.outfit(
+                                              fontSize:
+                                                  (config.precioFontSize * 0.72)
+                                                      .clamp(10.0, 13.0),
+                                              fontWeight: FontWeight.w700,
+                                              decoration:
+                                                  TextDecoration.lineThrough,
+                                              fontFeatures: const [
+                                                FontFeature.tabularFigures(),
+                                              ],
+                                              color: isDark
+                                                  ? const Color(0xFF94A3B8)
+                                                  : const Color(0xFF64748B),
+                                            ),
+                                          ),
+                                          if (descuentoPct > 0) ...[
+                                            const SizedBox(width: 4),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 4.5,
+                                                    vertical: 1.5,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: _colorPromocion
+                                                    .withValues(alpha: 0.14),
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                                border: Border.all(
+                                                  color: _colorPromocion
+                                                      .withValues(alpha: 0.35),
+                                                  width: 0.8,
+                                                ),
+                                              ),
+                                              child: Text(
+                                                '-$descuentoPct%',
+                                                style: GoogleFonts.outfit(
+                                                  fontSize:
+                                                      (config.precioFontSize *
+                                                              0.54)
+                                                          .clamp(8.5, 11.0),
+                                                  fontWeight: FontWeight.w900,
+                                                  color: _colorPromocion,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ],
+                                      )
+                                    : Text(
+                                        'S/ ${precio.toStringAsFixed(2)}',
+                                        style: GoogleFonts.outfit(
+                                          fontSize: config.precioFontSize,
+                                          fontWeight: FontWeight.w900,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                          color: isDark
+                                              ? Colors.white
+                                              : const Color(0xFF0F172A),
+                                          letterSpacing: -0.3,
+                                        ),
+                                      ),
                               ),
                             ),
-                          ],
+                          ),
                         ],
                       ),
                     ),
