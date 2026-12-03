@@ -178,5 +178,25 @@ class StarterPackServiceTest {
             assertTrue(porEan.containsKey(ean), "Falta Casino Torre " + ean);
             assertEquals("2.80", porEan.get(ean)[4], "Precio esperado S/ 2.80 para " + porEan.get(ean)[1]);
         }
+
+        // Verificar que cada sabor/presentación tenga su packshot específico
+        assertEquals("packshots/galleta_casino_fresa.png", porEan.get("7750115010059")[6]);
+        assertEquals("packshots/galleta_casino_menta.png", porEan.get("7750115010301")[6]);
+        assertEquals("packshots/galleta_casino_chocolate.png", porEan.get("7750115010318")[6]);
+        assertEquals("packshots/galleta_casino_lucuma.png", porEan.get("7750115010356")[6]);
+        assertEquals("packshots/galleta_casino_vainilla.png", porEan.get("7750115010373")[6]);
+        assertEquals("packshots/galleta_casino_alfajor.png", porEan.get("7750115010380")[6]);
+        assertEquals("packshots/galleta_casino_coco.png", porEan.get("7750115010397")[6]);
+        assertEquals("packshots/galleta_casino.png", porEan.get("7750243010115")[6]);
+        assertEquals("packshots/galleta_casino_torre_menta.png", porEan.get("7750243010122")[6]);
+        assertEquals("packshots/galleta_tentacion_chocolate.png", porEan.get("7750115010073")[6]);
+        assertEquals("packshots/galleta_tentacion_vainilla.png", porEan.get("7750115010325")[6]);
+        assertEquals("packshots/galleta_tentacion_naranja.png", porEan.get("7750115010363")[6]);
+        assertEquals("packshots/galleta_tentacion_coco.png", porEan.get("7750243077637")[6]);
+        assertEquals("packshots/galleta_glacitas_toffee.png", porEan.get("7750243031455")[6]);
+        assertEquals("packshots/galleta_glacitas_choconieve.png", porEan.get("7750243031486")[6]);
+        assertEquals("packshots/galleta_glacitas_fresa.png", porEan.get("7750243031448")[6]);
+        assertEquals("packshots/galleta_glacitas_chocolate.png", porEan.get("7750243031479")[6]);
+        assertEquals("packshots/galleta_choco_bum.png", porEan.get("7750243082693")[6]);
     }
 }

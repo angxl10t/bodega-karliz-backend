@@ -82,7 +82,8 @@ public class PostgresMigrationRunner implements ApplicationRunner {
             "classpath:db/migration/v43_producto_proveedor_habitual.sql",
             "classpath:db/migration/v44_seed_proveedores_oficiales_y_vinculacion_marcas.sql",
             "classpath:db/migration/v45_notificaciones_in_app.sql",
-            "classpath:db/migration/v46_expand_galletas_casino_tentacion_glacitas_chocobum.sql"
+            "classpath:db/migration/v46_expand_galletas_casino_tentacion_glacitas_chocobum.sql",
+            "classpath:db/migration/v47_update_galletas_packshots_individuales.sql"
     );
 
     private final DataSource dataSource;
