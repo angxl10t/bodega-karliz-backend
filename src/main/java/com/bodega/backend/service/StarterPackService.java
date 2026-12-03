@@ -227,9 +227,9 @@ public class StarterPackService {
         {"7613036615310", "Chocolate Triángulo D'Onofrio 30g", "D'Onofrio", "Golosinas y Chocolates", "2.00", "1.50", "packshots/chocolate_triangulo.png"},
         {"7750115010035", "Galleta Cua Cua Chocolate 18g", "Field", "Golosinas y Chocolates", "1.00", "0.70", "packshots/galleta_cua_cua.png"},
         {"7750115010042", "Galleta Doña Pepa 23g", "Field", "Golosinas y Chocolates", "1.00", "0.70", "packshots/galleta_dona_pepa.png"},
-        {"7750115010059", "Galleta Casino Fresa 68g", "Victoria", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_casino.png"},
+        {"7750115010059", "Galleta Casino Fresa 68g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_casino.png"},
         {"7750115010066", "Galleta Margarita Clásica 80g", "Sayón", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_margarita.png"},
-        {"7750115010073", "Galleta Tentación Chocolate 70g", "Victoria", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_tentacion.png"},
+        {"7750115010073", "Galleta Tentación Chocolate 70g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_tentacion.png"},
         {"7750115010080", "Galleta Oreo Original Tubo 108g", "Oreo", "Golosinas y Chocolates", "2.50", "1.90", "packshots/galleta_oreo.png"},
         {"7750115010097", "Pastillas Halls Extra Fuerte Menta", "Halls", "Golosinas y Chocolates", "1.00", "0.70", "packshots/halls_menta.png"},
         {"7750115010103", "Caramelos Chicho Surtido Paquete 100g", "Chicho", "Golosinas y Chocolates", "2.50", "1.90", "packshots/caramelos_chicho.png"},
@@ -334,9 +334,9 @@ public class StarterPackService {
         {"7750108003327", "Yogur Gloria Fresa Botella Personal 185g", "Gloria", "Lácteos y Derivados", "2.20", "1.70", "packshots/yogur_gloria_fresa.png"},
         {"7750108003334", "Yogur Gloria Vainilla Botella Personal 185g", "Gloria", "Lácteos y Derivados", "2.20", "1.70", "packshots/yogur_gloria_vainilla.png"},
         {"7750108003341", "Yogur Gloria Durazno Botella 1 Litro", "Gloria", "Lácteos y Derivados", "6.20", "5.00", "packshots/yogur_gloria_vainilla_1kg.png"},
-        {"7750115010301", "Galleta Casino Menta 68g", "Victoria", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_casino.png"},
-        {"7750115010318", "Galleta Casino Chocolate 68g", "Victoria", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_casino.png"},
-        {"7750115010325", "Galleta Tentación Vainilla 70g", "Victoria", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_tentacion.png"},
+        {"7750115010301", "Galleta Casino Menta 68g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_casino.png"},
+        {"7750115010318", "Galleta Casino Chocolate 68g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_casino.png"},
+        {"7750115010325", "Galleta Tentación Vainilla 70g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_tentacion.png"},
         {"7750115010332", "Galleta Oreo Original Paquete x4 (36g)", "Oreo", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_oreo.png"},
         {"7750115010349", "Pastillas Halls Menta Eucalipto", "Halls", "Golosinas y Chocolates", "1.00", "0.70", "packshots/halls_menta.png"},
         {"7750109004409", "Arroz Extra Costeño Bolsa 5kg Familiar", "Costeño", "Abarrotes y Despensa", "21.50", "18.20", "packshots/arroz_costeno.png"},
@@ -382,8 +382,8 @@ public class StarterPackService {
         {"7750109004461", "Sillao Kikko Clásico Botella 160ml", "Kikko", "Abarrotes y Despensa", "2.00", "1.50", "packshots/sillao_kikko_500ml.png"},
         {"7613036615549", "Bebida Achocolatada Milo Nestlé Doypack 180g", "Nestlé", "Panadería y Desayuno", "8.50", "6.80", "packshots/milo_nestle_400g.png"},
         {"7613036615556", "Chocolate Sublime Blanco 30g", "Nestlé", "Golosinas y Chocolates", "2.00", "1.50", "packshots/chocolate_sublime.png"},
-        {"7750115010356", "Galleta Casino Lúcuma 68g", "Victoria", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_casino.png"},
-        {"7750115010363", "Galleta Tentación Naranja 70g", "Victoria", "Golosinas y Chocolates", "1.00", "0.75", "packshots/galleta_tentacion.png"},
+        {"7750115010356", "Galleta Casino Lúcuma 68g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_casino.png"},
+        {"7750115010363", "Galleta Tentación Naranja 70g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_tentacion.png"},
         {"7750116011124", "Mermelada de Fresa Gloria Sachet 100g", "Gloria", "Panadería y Desayuno", "1.80", "1.35", "packshots/mermelada_gloria.png"},
         {"7750114009336", "Detergente Opal Ultra Bolsa 330g", "Opal", "Limpieza y Cuidado del Hogar", "3.80", "3.00", "packshots/detergente_opal.png"},
         {"7750114009343", "Suavizante Suavitel Fresca Primavera Sachet 200ml", "Suavitel", "Limpieza y Cuidado del Hogar", "2.00", "1.50", "packshots/suavizante_suavitel.png"},
@@ -550,7 +550,25 @@ public class StarterPackService {
         {"7806500221128", "Servilletas Elite Premium Cóctel x50", "Elite", "Limpieza y Cuidado del Hogar", "4.90", "3.85", "packshots/servilletas_elite_coctel_x50.png"},
         {"7898553454851", "Papel Aluminio Darnel 45cm x 7.5m", "Darnel", "Limpieza y Cuidado del Hogar", "11.90", "9.50", "packshots/papel_aluminio_darnel.png"},
         {"51111027790", "Guantes Multiuso Scotch-Brite Talla M", "Scotch-Brite", "Limpieza y Cuidado del Hogar", "16.50", "13.20", "packshots/guantes_scotch_brite_m.png"},
-        {"2050000299698", "Limpiavidrios Sapolio Aroma Lavanda 650ml", "Sapolio", "Limpieza y Cuidado del Hogar", "11.90", "9.50", "packshots/limpiavidrios_sapolio_650ml.png"}
+        {"2050000299698", "Limpiavidrios Sapolio Aroma Lavanda 650ml", "Sapolio", "Limpieza y Cuidado del Hogar", "11.90", "9.50", "packshots/limpiavidrios_sapolio_650ml.png"},
+
+        // --- 20. EXPANSIÓN COMERCIAL OLA 8: GALLETAS CASINO, TENTACIÓN, GLACITAS Y CHOCO ¡BUM! ---
+        {"7750115010373", "Galleta Casino Vainilla 68g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_casino.png"},
+        {"7750115010380", "Galleta Casino Alfajor 68g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_casino.png"},
+        {"7750115010397", "Galleta Casino Coco 68g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_casino.png"},
+        {"7750243010115", "Galletas Casino Fresa Torre 129g", "Victoria", "Golosinas y Chocolates", "2.80", "2.15", "packshots/galleta_casino.png"},
+        {"7750243010122", "Galletas Casino Menta Torre 129g", "Victoria", "Golosinas y Chocolates", "2.80", "2.15", "packshots/galleta_casino.png"},
+        {"7750243010139", "Galletas Casino Chocolate Torre 129g", "Victoria", "Golosinas y Chocolates", "2.80", "2.15", "packshots/galleta_casino.png"},
+        {"7750243010146", "Galletas Casino Vainilla Torre 129g", "Victoria", "Golosinas y Chocolates", "2.80", "2.15", "packshots/galleta_casino.png"},
+        {"7750243010153", "Galletas Casino Lúcuma Torre 129g", "Victoria", "Golosinas y Chocolates", "2.80", "2.15", "packshots/galleta_casino.png"},
+        {"7750243010160", "Galletas Casino Alfajor Torre 129g", "Victoria", "Golosinas y Chocolates", "2.80", "2.15", "packshots/galleta_casino.png"},
+        {"7750243010177", "Galletas Casino Coco Torre 129g", "Victoria", "Golosinas y Chocolates", "2.80", "2.15", "packshots/galleta_casino.png"},
+        {"7750243077637", "Galleta Tentación Coco 70g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_tentacion.png"},
+        {"7750243031455", "Galleta Glacitas Toffee 32g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_glacitas.png"},
+        {"7750243031486", "Galleta Glacitas Choconieve 32g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_glacitas.png"},
+        {"7750243031448", "Galleta Glacitas Fresa 32g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_glacitas.png"},
+        {"7750243031479", "Galleta Glacitas Chocolate 32g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_glacitas.png"},
+        {"7750243082693", "Galleta Choco ¡Bum! 33g", "Victoria", "Golosinas y Chocolates", "1.20", "0.90", "packshots/galleta_choco_bum.png"}
     };
 
     // --- CATÁLOGOS ESPECIALIZADOS PARA OTROS GIROS DE NEGOCIO ---
@@ -922,8 +940,8 @@ public class StarterPackService {
         }
 
         // Alicorp S.A.A. (Primor, Cocinero, Don Vittorio, AlaCena, Bolívar, Sapolio, Patito, Ángel, etc.)
-        if (contieneAlguno(m, "alicorp", "primor", "cocinero", "cil", "don vittorio", "nicolini", "lavaggi", "blanca flor", "bolívar", "bolivar", "opal", "marsella", "patito", "alacena", "sayón", "sayon", "casino", "margarita", "victoria", "umsha", "sapolio", "dento", "ángel", "angel", "3 ositos", "manty")
-                || contieneAlguno(n, "primor", "don vittorio", "alacena", "bolívar", "sapolio", "patito", "blanca flor", "lavaggi")) {
+        if (contieneAlguno(m, "alicorp", "primor", "cocinero", "cil", "don vittorio", "nicolini", "lavaggi", "blanca flor", "bolívar", "bolivar", "opal", "marsella", "patito", "alacena", "sayón", "sayon", "casino", "tentación", "tentacion", "glacitas", "choco bum", "choco ¡bum!", "margarita", "victoria", "umsha", "sapolio", "dento", "ángel", "angel", "3 ositos", "manty")
+                || contieneAlguno(n, "primor", "don vittorio", "alacena", "bolívar", "sapolio", "patito", "blanca flor", "lavaggi", "casino", "tentación", "tentacion", "glacitas", "choco ¡bum!", "choco bum")) {
             return RUC_ALICORP;
         }
 
@@ -1464,7 +1482,7 @@ public class StarterPackService {
                 "    (prov.ruc = '20100008824' AND (p.marca IN ('Lucky Strike', 'Pall Mall', 'Hamilton') OR p.nombre ILIKE '%Hamilton%' OR p.nombre ILIKE '%Lucky Strike%')) OR " +
                 "    (prov.ruc = '20456428606' AND (p.marca = 'Marlboro' OR p.nombre ILIKE '%Marlboro%')) OR " +
                 "    (prov.ruc = '20100010993' AND (p.marca IN ('Tabernero', 'Santiago Queirolo', 'Cartavio', 'Portón', 'Johnnie Walker', 'Smirnoff') OR p.nombre ILIKE '%Tabernero%' OR p.nombre ILIKE '%Cartavio%')) OR " +
-                "    (prov.ruc = '20100055237' AND (p.marca IN ('Alicorp', 'Primor', 'Cocinero', 'Don Vittorio', 'Nicolini', 'Lavaggi', 'Blanca Flor', 'Bolívar', 'Opal', 'Marsella', 'Patito', 'AlaCena', 'Sayón', 'Casino', 'Margarita', 'Victoria', 'Umsha', 'Sapolio', 'Ángel', '3 Ositos', 'Manty') OR p.nombre ILIKE '%Primor%' OR p.nombre ILIKE '%Don Vittorio%' OR p.nombre ILIKE '%AlaCena%' OR p.nombre ILIKE '%Bolívar%' OR p.nombre ILIKE '%Sapolio%')) " +
+                "    (prov.ruc = '20100055237' AND (p.marca IN ('Alicorp', 'Primor', 'Cocinero', 'Don Vittorio', 'Nicolini', 'Lavaggi', 'Blanca Flor', 'Bolívar', 'Opal', 'Marsella', 'Patito', 'AlaCena', 'Sayón', 'Casino', 'Tentación', 'Glacitas', 'Choco ¡Bum!', 'Margarita', 'Victoria', 'Umsha', 'Sapolio', 'Ángel', '3 Ositos', 'Manty') OR p.nombre ILIKE '%Primor%' OR p.nombre ILIKE '%Don Vittorio%' OR p.nombre ILIKE '%AlaCena%' OR p.nombre ILIKE '%Bolívar%' OR p.nombre ILIKE '%Sapolio%' OR p.nombre ILIKE '%Galleta Casino%' OR p.nombre ILIKE '%Tentación%' OR p.nombre ILIKE '%Glacitas%' OR p.nombre ILIKE '%Choco ¡Bum!%')) " +
                 "  )";
             int vinculados = jdbcTemplate.update(sqlVinculacion);
             log.info("[StarterPackService] {} productos huérfanos vinculados a sus distribuidores canónicos.", vinculados);

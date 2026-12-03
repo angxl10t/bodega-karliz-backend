@@ -409,7 +409,7 @@ public class DataInitializer implements ApplicationRunner {
             {"7750243030335", "Crema de Ají Tarí AlaCena Doypack 400g", "AlaCena", "Abarrotes y Despensa", "4.80", "30.000", "packshots/crema_tari.png"},
             {"7758574005541", "Papas Fritas Lay's Clásicas Sal Bolsa 140g", "Lay's", "Snacks y Golosinas", "4.00", "40.000", "packshots/lays_clasicas_140g.png"},
             {"7613036615303", "Chocolate con Leche Sublime Clásico Tableta 100g", "Nestlé", "Snacks y Golosinas", "3.80", "60.000", "packshots/chocolate_sublime.png"},
-            {"7750115010059", "Galleta Casino Fresa 68g", "Victoria", "Snacks y Golosinas", "1.00", "50.000", "packshots/galleta_casino.png"},
+            {"7750115010059", "Galleta Casino Fresa 68g", "Victoria", "Snacks y Golosinas", "1.20", "50.000", "packshots/galleta_casino.png"},
             {"7750115010035", "Galleta Cua Cua Chocolate 18g", "Field", "Snacks y Golosinas", "1.00", "60.000", "packshots/galleta_cua_cua.png"},
             {"7750107002016", "Hot Dog de Pollo San Fernando 500g", "San Fernando", "Embutidos y Fiambrería", "5.80", "20.000", "packshots/hot_dog_san_fernando.png"},
             {"7750107002078", "Queso Fresco Bonlé Gloria 400g", "Gloria", "Embutidos y Fiambrería", "9.50", "20.000", "packshots/queso_fresco_bonle.png"},
