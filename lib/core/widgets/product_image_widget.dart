@@ -132,7 +132,7 @@ class ProductImageWidget extends StatelessWidget {
     Widget content;
     if (hasUrl) {
       final effectiveUrl = _resolverUrl(rawUrl);
-      final cacheDim = (size * 2).round().clamp(80, 260);
+      final cacheDim = (size * 2.5).round().clamp(96, 512);
 
       content = Container(
         width: size,
@@ -162,7 +162,7 @@ class ProductImageWidget extends StatelessWidget {
                     ),
                 ],
               ),
-        padding: EdgeInsets.all(seamless ? (padding * 0.5) : padding),
+        padding: EdgeInsets.all(seamless ? 0.0 : padding),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(borderRadius - 2),
           child: Image.network(

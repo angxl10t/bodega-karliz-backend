@@ -1419,10 +1419,10 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
 
     return Container(
       margin: EdgeInsets.fromLTRB(
-        isTablet ? 20 : 16,
+        isTablet ? 20 : 12,
         2,
-        isTablet ? 20 : 16,
-        isTablet ? 14 : 10,
+        isTablet ? 20 : 12,
+        isTablet ? 10 : 6,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1459,9 +1459,9 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
               ),
             ],
           ),
-          SizedBox(height: isTablet ? 10 : 6),
+          SizedBox(height: isTablet ? 8 : 5),
           SizedBox(
-            height: isTablet ? 142 : 112,
+            height: isTablet ? 132 : 102,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -1512,7 +1512,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                   },
                   borderRadius: BorderRadius.circular(18),
                   child: Container(
-                    width: isTablet ? 316 : 272,
+                    width: isTablet ? 304 : 268,
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -1575,46 +1575,59 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 9,
-                                      vertical: 4,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        colors: [colorDeep, color],
-                                      ),
-                                      borderRadius: BorderRadius.circular(8),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: color.withValues(alpha: 0.32),
-                                          blurRadius: 6,
-                                          offset: const Offset(0, 2),
+                                  Expanded(
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 9,
+                                          vertical: 4,
                                         ),
-                                      ],
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          promoIcon,
-                                          size: 11.5,
-                                          color: Colors.white,
-                                        ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          badgeText,
-                                          style: GoogleFonts.outfit(
-                                            fontSize: 10.5,
-                                            fontWeight: FontWeight.w900,
-                                            letterSpacing: 0.4,
-                                            color: Colors.white,
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [colorDeep, color],
                                           ),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: color.withValues(
+                                                alpha: 0.32,
+                                              ),
+                                              blurRadius: 6,
+                                              offset: const Offset(0, 2),
+                                            ),
+                                          ],
                                         ),
-                                      ],
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              promoIcon,
+                                              size: 11.5,
+                                              color: Colors.white,
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Flexible(
+                                              child: Text(
+                                                badgeText,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: GoogleFonts.outfit(
+                                                  fontSize: 10.5,
+                                                  fontWeight: FontWeight.w900,
+                                                  letterSpacing: 0.4,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                  const Spacer(),
+                                  const SizedBox(width: 6),
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 7,
@@ -1874,10 +1887,10 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
             SliverToBoxAdapter(
               child: Container(
                 margin: EdgeInsets.fromLTRB(
-                  isTablet ? 20 : 14,
-                  isShortHeight ? 6 : (isTablet ? 18 : 10),
-                  isTablet ? 20 : 14,
+                  isTablet ? 20 : 12,
                   isShortHeight ? 6 : (isTablet ? 14 : 8),
+                  isTablet ? 20 : 12,
+                  isShortHeight ? 6 : (isTablet ? 10 : 6),
                 ),
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
@@ -2876,9 +2889,9 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
 
                   return SliverPadding(
                     padding: EdgeInsets.fromLTRB(
-                      isTablet ? 20 : 16,
-                      10,
-                      isTablet ? 20 : 16,
+                      isTablet ? 20 : 12,
+                      8,
+                      isTablet ? 20 : 12,
                       20,
                     ),
                     sliver: SliverGrid(
@@ -3032,6 +3045,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
           ];
 
     final Set<String> categoriasUsadas = {};
+    final Set<String> presetLabelsUsados = {};
 
     for (final cat in _categorias) {
       final catKey = cat.trim().toUpperCase();
@@ -3049,7 +3063,8 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         if (matchingPreset != null) break;
       }
 
-      if (matchingPreset != null) {
+      if (matchingPreset != null &&
+          presetLabelsUsados.add(matchingPreset.label.toUpperCase())) {
         activeStories.add(
           _ResolvedStory(
             config: matchingPreset,
@@ -3078,8 +3093,8 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     if (activeStories.isEmpty) return const SizedBox.shrink();
 
     return Container(
-      margin: EdgeInsets.only(top: isTablet ? 8 : 4, bottom: isTablet ? 8 : 4),
-      padding: EdgeInsets.symmetric(horizontal: isTablet ? 20 : 16),
+      margin: EdgeInsets.only(top: isTablet ? 6 : 2, bottom: isTablet ? 6 : 2),
+      padding: EdgeInsets.symmetric(horizontal: isTablet ? 20 : 12),
       child: Row(
         children: [
           if (isTablet) ...[
@@ -3120,7 +3135,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                         });
                       },
                       child: SizedBox(
-                        width: isTablet ? 74 : 64,
+                        width: isTablet ? 82 : 68,
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -3173,6 +3188,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                               resolved.config.label,
                               style: GoogleFonts.outfit(
                                 fontSize: isTablet ? 11 : 10,
+                                height: 1.15,
                                 fontWeight: isSelected
                                     ? FontWeight.w900
                                     : FontWeight.w700,
@@ -3182,7 +3198,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                           ? const Color(0xFFE2E8F0)
                                           : const Color(0xFF334155)),
                               ),
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
                             ),
@@ -3397,70 +3413,70 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
 
     if (isTabletDevice) {
       if (isLandscape) {
-        // Tablet en Horizontal (o Desktop grande)
-        final int cols = width >= 1250 ? 4 : 3;
+        // Tablet en Horizontal (4 cols) o Desktop ancho (5 cols)
+        final int cols = width >= 1300 ? 5 : (width >= 960 ? 4 : 3);
         return _CatalogoDeviceConfig(
           crossAxisCount: cols,
-          childAspectRatio: 0.74,
-          maxImageSize: 140.0,
-          categoriaFontSize: 12.0,
-          nombreFontSize: 16.5,
-          precioFontSize: 21.0,
-          botonHeight: 44.0,
-          botonFontSize: 14.0,
-          botonIconSize: 18.0,
-          cardPadding: 14.0,
-          gridSpacing: 16.0,
+          childAspectRatio: 0.73,
+          maxImageSize: 185.0,
+          categoriaFontSize: 11.0,
+          nombreFontSize: 14.5,
+          precioFontSize: 19.0,
+          botonHeight: 40.0,
+          botonFontSize: 13.5,
+          botonIconSize: 16.5,
+          cardPadding: 11.0,
+          gridSpacing: 14.0,
           isTablet: true,
         );
       } else {
-        // Tablet en Vertical
-        final int cols = width >= 900 ? 3 : 2;
+        // Tablet en Vertical (3 cols en >= 680px para evitar tarjetas gigantes con marcos blancos)
+        final int cols = width >= 680 ? 3 : 2;
         return _CatalogoDeviceConfig(
           crossAxisCount: cols,
-          childAspectRatio: 0.72,
-          maxImageSize: 150.0,
-          categoriaFontSize: 12.0,
-          nombreFontSize: 17.0,
-          precioFontSize: 22.0,
-          botonHeight: 44.0,
-          botonFontSize: 14.5,
-          botonIconSize: 18.0,
-          cardPadding: 14.0,
-          gridSpacing: 16.0,
+          childAspectRatio: 0.70,
+          maxImageSize: 185.0,
+          categoriaFontSize: 11.0,
+          nombreFontSize: 14.5,
+          precioFontSize: 19.0,
+          botonHeight: 40.0,
+          botonFontSize: 13.5,
+          botonIconSize: 16.5,
+          cardPadding: 11.0,
+          gridSpacing: 12.0,
           isTablet: true,
         );
       }
     } else if (isLandscape) {
       // Celular en Horizontal
-      final int cols = width >= 800 ? 3 : 2;
+      final int cols = width >= 760 ? 4 : 3;
       return _CatalogoDeviceConfig(
         crossAxisCount: cols,
-        childAspectRatio: 0.76,
-        maxImageSize: 105.0,
-        categoriaFontSize: 11.0,
-        nombreFontSize: 15.0,
-        precioFontSize: 18.0,
-        botonHeight: 40.0,
-        botonFontSize: 13.0,
-        botonIconSize: 16.0,
-        cardPadding: 12.0,
-        gridSpacing: 12.0,
+        childAspectRatio: 0.75,
+        maxImageSize: 135.0,
+        categoriaFontSize: 10.5,
+        nombreFontSize: 14.0,
+        precioFontSize: 17.5,
+        botonHeight: 38.0,
+        botonFontSize: 12.5,
+        botonIconSize: 15.0,
+        cardPadding: 10.0,
+        gridSpacing: 10.0,
         isTablet: false,
       );
     } else {
-      // Celular en Vertical
+      // Celular en Vertical (producto protagonista con menor desperdicio de margen blanco)
       return const _CatalogoDeviceConfig(
         crossAxisCount: 2,
-        childAspectRatio: 0.65,
-        maxImageSize: 84.0,
+        childAspectRatio: 0.61,
+        maxImageSize: 148.0,
         categoriaFontSize: 10.0,
-        nombreFontSize: 13.5,
+        nombreFontSize: 13.0,
         precioFontSize: 16.0,
         botonHeight: 36.0,
         botonFontSize: 12.0,
         botonIconSize: 14.0,
-        cardPadding: 10.0,
+        cardPadding: 9.0,
         gridSpacing: 10.0,
         isTablet: false,
       );
@@ -3793,21 +3809,27 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Escenario de estudio limpio (sin doble marco)
+                    // Escenario de estudio limpio con producto protagonista
                     Expanded(
                       flex: 3,
                       child: Container(
                         margin: EdgeInsets.fromLTRB(
-                          isTablet ? 10 : 8,
-                          isTablet ? 10 : 8,
-                          isTablet ? 10 : 8,
-                          isTablet ? 6 : 4,
+                          isTablet ? 7 : 5,
+                          isTablet ? 7 : 5,
+                          isTablet ? 7 : 5,
+                          isTablet ? 5 : 3,
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(
-                            isTablet ? 16 : 14,
+                            isTablet ? 14 : 12,
                           ),
+                          border: isDark
+                              ? null
+                              : Border.all(
+                                  color: const Color(0xFFE2E8F0),
+                                  width: 0.8,
+                                ),
                         ),
                         child: Stack(
                           children: [
@@ -3818,9 +3840,9 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                   boxConstraints.maxHeight,
                                 );
                                 final double effectiveSize =
-                                    (availableMax * 0.90).clamp(
-                                      68.0,
-                                      config.maxImageSize + 14,
+                                    (availableMax * 0.96).clamp(
+                                      72.0,
+                                      config.maxImageSize,
                                     );
                                 return Center(
                                   child: ProductImageWidget(
@@ -3829,7 +3851,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                     codigoBarras: codigoBarras,
                                     categoria: categoria,
                                     size: effectiveSize,
-                                    borderRadius: isTablet ? 14 : 12,
+                                    borderRadius: isTablet ? 12 : 10,
                                     isDark: false,
                                     seamless: true,
                                   ),

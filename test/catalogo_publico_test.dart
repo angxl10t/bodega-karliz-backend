@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:bodega_mobile/core/widgets/product_image_widget.dart';
 import 'package:bodega_mobile/features/catalogo/catalogo_publico_screen.dart';
 
 void main() {
@@ -623,6 +624,110 @@ void main() {
         final topGaseosa = tester.getTopLeft(find.text('Inca Kola 500ml')).dy;
 
         expect(topPlato, lessThan(topGaseosa));
+      },
+    );
+
+    testWidgets(
+      'CatalogoPublicoScreen responsive Tablet (768x1024 & 1024x768) y Móvil (390x844) sin duplicados ni recorte pequeño de imagen',
+      (tester) async {
+        final mockClient = MockClient((request) async {
+          final data = {
+            'esPro': true,
+            'bodega': {
+              'idBodega': 1,
+              'nombreComercial': 'Bodega Karliz',
+              'telefono': '987654321',
+              'direccion': 'Av. Principal 123',
+              'lemaComercial': 'Tu bodega de confianza',
+              'plan': 'PRO',
+              'esPro': true,
+            },
+            'categorias': [
+              'Gaseosas y Bebidas',
+              'Bebidas Refrescantes',
+              'Golosinas y Chocolates',
+            ],
+            'productos': List.generate(8, (i) {
+              return {
+                'idProducto': 500 + i,
+                'codigo': '77501150103$i',
+                'nombre': 'Galleta Casino Presentación Especial ${i + 1}',
+                'marca': 'Victoria',
+                'precioVenta': 1.20 + i,
+                'stockActual': 18.0,
+                'categoria': i.isEven
+                    ? 'Golosinas y Chocolates'
+                    : 'Gaseosas y Bebidas',
+                'imagenUrl': '',
+                'disponible': true,
+              };
+            }),
+          };
+          return http.Response(
+            jsonEncode(data),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        });
+
+        Future<void> pumpViewport(Size size) async {
+          tester.view.physicalSize = size;
+          tester.view.devicePixelRatio = 1.0;
+          await tester.pumpWidget(
+            MaterialApp(
+              home: CatalogoPublicoScreen(
+                tiendaSlug: 'bodega-karliz',
+                httpClient: mockClient,
+              ),
+            ),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        // 1. Tablet Vertical (768x1024): 3 columnas y sin chip "Gaseosas" duplicado
+        await pumpViewport(const Size(768, 1024));
+        final sliverGrid768 = tester.widget<SliverGrid>(
+          find.byType(SliverGrid),
+        );
+        final delegate768 =
+            sliverGrid768.gridDelegate
+                as SliverGridDelegateWithFixedCrossAxisCount;
+        expect(delegate768.crossAxisCount, equals(3));
+        expect(find.text('Gaseosas'), findsOneWidget);
+        final firstImg768 = tester.widget<ProductImageWidget>(
+          find.byType(ProductImageWidget).first,
+        );
+        expect(firstImg768.size, greaterThanOrEqualTo(120.0));
+
+        // 2. Tablet Horizontal (1024x768): 4 columnas
+        await pumpViewport(const Size(1024, 768));
+        final sliverGrid1024 = tester.widget<SliverGrid>(
+          find.byType(SliverGrid),
+        );
+        final delegate1024 =
+            sliverGrid1024.gridDelegate
+                as SliverGridDelegateWithFixedCrossAxisCount;
+        expect(delegate1024.crossAxisCount, equals(4));
+
+        // 3. Móvil Vertical (390x844): 2 columnas e imagen protagonista >= 110px
+        await pumpViewport(const Size(390, 844));
+        final sliverGrid390 = tester.widget<SliverGrid>(
+          find.byType(SliverGrid),
+        );
+        final delegate390 =
+            sliverGrid390.gridDelegate
+                as SliverGridDelegateWithFixedCrossAxisCount;
+        expect(delegate390.crossAxisCount, equals(2));
+        final firstImg390 = tester.widget<ProductImageWidget>(
+          find.byType(ProductImageWidget).first,
+        );
+        expect(firstImg390.size, greaterThanOrEqualTo(110.0));
       },
     );
   });
