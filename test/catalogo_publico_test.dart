@@ -85,8 +85,8 @@ void main() {
       expect(find.text('S/ 4.80'), findsOneWidget);
       expect(find.text('PRO ONLINE'), findsOneWidget);
 
-      // Tap "Agregar" on first item
-      final agregarBtn = find.text('Agregar').first;
+      // Tap floating Quick-Add "Agregar" on first item
+      final agregarBtn = find.byTooltip('Agregar').first;
       await tester.tap(agregarBtn);
       await tester.pump();
 
@@ -725,7 +725,12 @@ void main() {
                 as SliverGridDelegateWithFixedCrossAxisCount;
         expect(delegate390.crossAxisCount, equals(2));
         final firstImg390 = tester.widget<ProductImageWidget>(
-          find.byType(ProductImageWidget).first,
+          find
+              .descendant(
+                of: find.byType(SliverGrid),
+                matching: find.byType(ProductImageWidget),
+              )
+              .first,
         );
         expect(firstImg390.size, greaterThanOrEqualTo(110.0));
       },
@@ -820,7 +825,7 @@ void main() {
           expect(tester.takeException(), isNull);
           await tester.drag(
             find.byType(CustomScrollView),
-            const Offset(0, -450),
+            const Offset(0, -180),
           );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
@@ -837,12 +842,86 @@ void main() {
           expect(rect0.top, closeTo(rect1.top, 0.5));
           expect(rect0.height, closeTo(rect1.height, 0.5));
 
-          // Los botones Agregar de ambas tarjetas también quedan alineados exactamente al mismo Y
-          final btn0 = tester.getRect(find.text('Agregar').at(0));
-          final btn1 = tester.getRect(find.text('Agregar').at(1));
+          // Los botones Quick-Add flotantes de ambas tarjetas también quedan alineados exactamente al mismo Y
+          final btn0 = tester.getRect(find.byTooltip('Agregar').at(0));
+          final btn1 = tester.getRect(find.byTooltip('Agregar').at(1));
           expect(btn0.top, closeTo(btn1.top, 0.5));
           expect(btn0.height, closeTo(btn1.height, 0.5));
         }
+      },
+    );
+
+    testWidgets(
+      'Opción A Desktop (1280x800) muestra vitrina horizontal "Lo más pedido" y Canasta en Vivo lateral',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final prods = List.generate(
+          8,
+          (i) => {
+            'idProducto': i + 1,
+            'nombre': i == 0
+                ? 'Coca Cola Sabor Original 500ml'
+                : 'Galleta Casino Sabor ${i + 1}',
+            'categoria': i == 0
+                ? 'Gaseosas y Bebidas'
+                : 'Golosinas y Chocolates',
+            'marca': i == 0 ? 'Coca Cola' : 'Victoria',
+            'precioVenta': i == 0 ? 3.00 : 1.20,
+            'precioPromocional': i == 0 ? 2.25 : null,
+            'tienePromocion': i == 0,
+            'badgePromocion': i == 0 ? '-25%' : null,
+            'colorBadge': i == 0 ? '#EF4444' : null,
+            'stockActual': 20.0,
+            'imagenUrl': '',
+            'disponible': true,
+          },
+        );
+
+        final client = MockClient((req) async {
+          return http.Response(
+            jsonEncode({
+              'esPro': true,
+              'bodega': {
+                'idBodega': 3,
+                'nombreComercial': 'Bodega KARLIZ',
+                'plan': 'PRO',
+                'esPro': true,
+              },
+              'categorias': ['Gaseosas y Bebidas', 'Golosinas y Chocolates'],
+              'productos': prods,
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        });
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: CatalogoPublicoScreen(
+              tiendaSlug: 'bodega-karliz',
+              httpClient: client,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // Vitrina horizontal curada + Canasta Lateral en Vivo
+        expect(find.text('Lo más pedido y ofertas'), findsOneWidget);
+        expect(find.text('Tu Canasta (0)'), findsOneWidget);
+
+        // Agregar desde el botón flotante + actualiza la canasta lateral sin abrir modales
+        await tester.tap(find.byTooltip('Agregar').first);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Tu Canasta (1)'), findsOneWidget);
+        expect(find.text('Ver Pedido y Pago (Yape / Plin)'), findsOneWidget);
       },
     );
   });
