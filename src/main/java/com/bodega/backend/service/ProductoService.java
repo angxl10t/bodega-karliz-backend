@@ -200,14 +200,8 @@ public class ProductoService {
     public ProductoDTO crear(ProductoDTO dto) {
         Long idBodega = tenantService.getCurrentBodegaId();
 
-        // Control de Cuotas SaaS por Plan
+        // Ambos planes (BÁSICO y PRO) cuentan con catálogo de productos ilimitado
         Bodega bodega = tenantService.getCurrentBodega();
-        if (bodega != null && "BASICO".equalsIgnoreCase(bodega.getPlan())) {
-            long totalActivos = productoRepository.countByBodega_IdBodegaAndEstadoTrue(idBodega);
-            if (totalActivos >= 150) {
-                throw new RuntimeException("Has alcanzado el límite de 150 productos activos para el Plan BÁSICO. Actualiza a Plan PRO para registrar productos ilimitados.");
-            }
-        }
 
         // Enlazar con la categoría dentro del mismo tenant
         Categoria categoria = categoriaRepository.findByIdCategoriaAndBodega_IdBodega(dto.getIdCategoria(), idBodega)

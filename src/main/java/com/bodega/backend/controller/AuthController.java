@@ -106,8 +106,15 @@ public class AuthController {
         }
 
         Long idBodega = usuario.getBodega() != null ? usuario.getBodega().getIdBodega() : null;
-        String planBodega = (usuario.getBodega() != null && usuario.getBodega().getPlan() != null)
-                ? usuario.getBodega().getPlan() : "PRO";
+        String planBodega = "PRO";
+        if (usuario.getBodega() != null) {
+            String planActual = usuario.getBodega().getPlan();
+            planBodega = com.bodega.backend.service.BodegaService.resolverPlanVigente(usuario.getBodega());
+            if ("PRO".equalsIgnoreCase(planActual) && "BASICO".equals(planBodega)) {
+                usuario.getBodega().setPlan("BASICO");
+                bodegaRepository.save(usuario.getBodega());
+            }
+        }
 
         String token = jwtUtil.generateToken(usuario.getUsername(), usuario.getRol(), idBodega, planBodega);
 
@@ -226,7 +233,7 @@ public class AuthController {
         response.put("logoUrl", bodegaGuardada.getLogoUrl() != null ? bodegaGuardada.getLogoUrl() : "");
         response.put("regimenTributario", bodegaGuardada.getRegimenTributario() != null ? bodegaGuardada.getRegimenTributario() : "NUEVO_RUS");
         response.put("facturacionSunatActiva", String.valueOf(Boolean.TRUE.equals(bodegaGuardada.getFacturacionSunatActiva())));
-        response.put("mensaje", "¡Bienvenido a CajaYa! Tu tienda '" + bodegaGuardada.getNombreComercial() + "' ha sido creada con éxito. Disfruta de 1 mes gratis de Plan PRO.");
+        response.put("mensaje", "¡Bienvenido a CajaYa! Tu tienda '" + bodegaGuardada.getNombreComercial() + "' inició con 1 mes gratis (30 días) de Plan PRO. Luego se asignará el Plan Básico (con productos ilimitados) si decides no renovar PRO.");
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 

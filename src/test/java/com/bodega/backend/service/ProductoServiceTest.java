@@ -97,10 +97,15 @@ public class ProductoServiceTest {
     }
 
     @Test
-    void testCrear_PlanBasico_ExcedeCuota150_LanzaExcepcion() {
+    void testCrear_PlanBasico_MasDe150Productos_Exitoso() {
         when(tenantService.getCurrentBodegaId()).thenReturn(3L);
         when(tenantService.getCurrentBodega()).thenReturn(bodega);
-        when(productoRepository.countByBodega_IdBodegaAndEstadoTrue(3L)).thenReturn(150L);
+        when(categoriaRepository.findByIdCategoriaAndBodega_IdBodega(10L, 3L)).thenReturn(Optional.of(categoria));
+        when(productoRepository.save(any(Producto.class))).thenAnswer(inv -> {
+            Producto p = inv.getArgument(0);
+            p.setIdProducto(201L);
+            return p;
+        });
 
         ProductoDTO dto = new ProductoDTO();
         dto.setIdCategoria(10L);
@@ -109,16 +114,16 @@ public class ProductoServiceTest {
         dto.setStockActual(new BigDecimal("10.0"));
         dto.setStockMinimo(new BigDecimal("2.0"));
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () -> productoService.crear(dto));
-        assertTrue(ex.getMessage().contains("Has alcanzado el límite de 150 productos"));
-        verify(productoRepository, never()).save(any());
+        ProductoDTO creado = productoService.crear(dto);
+        assertNotNull(creado);
+        assertEquals(201L, creado.getIdProducto());
+        verify(productoRepository).save(any(Producto.class));
     }
 
     @Test
     void testCrear_PlanBasico_DentroDeCuota_Exitoso() {
         when(tenantService.getCurrentBodegaId()).thenReturn(3L);
         when(tenantService.getCurrentBodega()).thenReturn(bodega);
-        when(productoRepository.countByBodega_IdBodegaAndEstadoTrue(3L)).thenReturn(40L);
         when(categoriaRepository.findByIdCategoriaAndBodega_IdBodega(10L, 3L)).thenReturn(Optional.of(categoria));
         when(productoRepository.save(any(Producto.class))).thenAnswer(inv -> {
             Producto p = inv.getArgument(0);

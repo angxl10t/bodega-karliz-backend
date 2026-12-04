@@ -1293,6 +1293,30 @@ public class BodegaServiceTest {
         assertTrue(jvm.containsKey("uptime_seconds"));
         assertTrue(jvm.containsKey("active_threads"));
     }
+
+    @Test
+    void testTrialProVencidoPasaABasicoConProductosIlimitados() {
+        Bodega tiendaTrialVencida = new Bodega();
+        tiendaTrialVencida.setIdBodega(99L);
+        tiendaTrialVencida.setNombreComercial("Bodega Prueba Vencida");
+        tiendaTrialVencida.setPlan("PRO");
+        tiendaTrialVencida.setEstado(true);
+        tiendaTrialVencida.setFechaVencimientoPlan(OffsetDateTime.now().minusDays(2));
+
+        assertEquals("BASICO", BodegaService.resolverPlanVigente(tiendaTrialVencida));
+
+        when(tenantService.getCurrentBodegaId()).thenReturn(99L);
+        when(bodegaRepository.findById(99L)).thenReturn(Optional.of(tiendaTrialVencida));
+        when(productoRepository.countByBodega_IdBodegaAndEstadoTrue(99L)).thenReturn(320L);
+
+        BodegaDTO dto = bodegaService.obtenerPorId(99L);
+        assertEquals("BASICO", dto.getPlan());
+        assertNull(dto.getLimiteProductos());
+        assertFalse(Boolean.TRUE.equals(dto.getLimiteAlcanzado()));
+
+        tiendaTrialVencida.setFechaVencimientoPlan(OffsetDateTime.now().plusDays(15));
+        assertEquals("PRO", BodegaService.resolverPlanVigente(tiendaTrialVencida));
+    }
 }
 
 

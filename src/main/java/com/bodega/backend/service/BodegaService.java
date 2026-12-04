@@ -1189,6 +1189,23 @@ public class BodegaService {
 
 
 
+    /**
+     * Resuelve el plan vigente de la tienda. Si tenía prueba PRO/CORPORATIVO con
+     * fecha de vencimiento ya expirada, la transición pasa automáticamente a BASICO.
+     */
+    public static String resolverPlanVigente(Bodega b) {
+        if (b == null || b.getPlan() == null || b.getPlan().isBlank()) {
+            return "BASICO";
+        }
+        String planNorm = b.getPlan().trim().toUpperCase();
+        if (("PRO".equals(planNorm) || "CORPORATIVO".equals(planNorm))
+                && b.getFechaVencimientoPlan() != null
+                && b.getFechaVencimientoPlan().isBefore(java.time.OffsetDateTime.now())) {
+            return "BASICO";
+        }
+        return planNorm;
+    }
+
     private BodegaDTO mapToDTO(Bodega b, long totalActivos) {
 
 
@@ -1229,7 +1246,7 @@ public class BodegaService {
 
 
 
-        dto.setPlan(b.getPlan());
+        dto.setPlan(resolverPlanVigente(b));
 
 
 
@@ -1290,39 +1307,10 @@ public class BodegaService {
         dto.setCatalogoAbierto(b.getCatalogoAbierto() != null ? b.getCatalogoAbierto() : true);
         dto.setDeliveryActivo(b.getDeliveryActivo() != null ? b.getDeliveryActivo() : true);
 
-        // Cuotas SaaS por Plan
-
-
-
+        // Ambos planes (BÁSICO y PRO) cuentan con inventario de productos ilimitado
         dto.setTotalProductosActivos(totalActivos);
-
-
-
-        if ("BASICO".equalsIgnoreCase(b.getPlan())) {
-
-
-
-            dto.setLimiteProductos(150);
-
-
-
-            dto.setLimiteAlcanzado(totalActivos >= 150);
-
-
-
-        } else {
-
-
-
-            dto.setLimiteProductos(null); // Ilimitado para PRO y otros planes superiores
-
-
-
-            dto.setLimiteAlcanzado(false);
-
-
-
-        }
+        dto.setLimiteProductos(null);
+        dto.setLimiteAlcanzado(false);
 
 
 
