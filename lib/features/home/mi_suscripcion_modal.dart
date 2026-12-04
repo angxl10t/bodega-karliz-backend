@@ -387,8 +387,8 @@ class _MiSuscripcionModalState extends State<MiSuscripcionModal> {
                                     const SizedBox(height: 8),
                                     Text(
                                       isPro
-                                          ? 'Tarifa: S/ 79.00 /mes (o S/ 199 trimestral) • Catálogo Ilimitado + Ventas Online'
-                                          : 'Tarifa: S/ 39.00 /mes (o S/ 99 trimestral) • POS Rápido + Caja Diaria',
+                                          ? 'Tarifa: S/ 79.00 /mes (o S/ 199 trimestral) • Ventas Online + BI + Cajeros Ilimitados'
+                                          : 'Tarifa: S/ 39.00 /mes (o S/ 99 trimestral) • Productos Ilimitados + POS y Caja Diaria',
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w600,
