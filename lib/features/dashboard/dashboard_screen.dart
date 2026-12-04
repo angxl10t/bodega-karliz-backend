@@ -526,16 +526,6 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   void _abrirNuevoProducto() {
-    if (!_esPro && _productos.length >= 150) {
-      PlanUpgradeModal.show(
-        context,
-        featureName: 'Catálogo de Productos Ilimitado',
-        featureDescription: 'Has alcanzado el límite de 150 productos activos para el Plan Bodega Básico. Actualiza al Plan Minimarket PRO para registrar productos ilimitados.',
-        icon: LucideIcons.boxes,
-        onPlanUpdated: _cargarDatos,
-      );
-      return;
-    }
     NuevoProductoSheet.show(context, _cargarDatos);
   }
 

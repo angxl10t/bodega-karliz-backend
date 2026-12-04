@@ -607,10 +607,9 @@ class _MiSuscripcionModalState extends State<MiSuscripcionModal> {
                                   isDark: isDark,
                                 ),
                                 _buildFeatureItem(
-                                  icon: LucideIcons.package,
-                                  title:
-                                      'Inventario Activo (Hasta 150 productos)',
-                                  subtitle: 'Control de stock en tiempo real y alertas de vencimiento básicas.',
+                                  icon: LucideIcons.infinity,
+                                  title: 'Inventario de Productos Ilimitado',
+                                  subtitle: 'Registra todo tu surtido sin tope fijo de artículos ni costos adicionales.',
                                   isDark: isDark,
                                 ),
                                 _buildFeatureItem(
@@ -621,8 +620,8 @@ class _MiSuscripcionModalState extends State<MiSuscripcionModal> {
                                 ),
                                 _buildFeatureItem(
                                   icon: LucideIcons.users,
-                                  title: 'Modo Offline & Personal Ilimitado',
-                                  subtitle: 'Vende incluso sin internet con roles de administrador y cajeros.',
+                                  title: 'Modo Offline & Hasta 2 Cajeros',
+                                  subtitle: 'Vende incluso sin internet con 1 administrador y hasta 2 cajeros con PIN.',
                                   isDark: isDark,
                                 ),
                               ],

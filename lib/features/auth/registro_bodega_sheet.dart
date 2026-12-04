@@ -745,7 +745,7 @@ class _RegistroBodegaSheetState extends State<RegistroBodegaSheet> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Por defecto tu tienda inicia con 30 días gratis en Plan PRO (sin tarjeta).',
+          'Por defecto tu tienda inicia con 30 días gratis en Plan PRO (sin tarjeta). Al vencer el mes de prueba, pasa al Plan Básico (productos ilimitados) si no renuevas PRO.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 11.5,
             color: isDark
@@ -896,8 +896,8 @@ class _RegistroBodegaSheetState extends State<RegistroBodegaSheet> {
 
                 Text(
                   isPro
-                      ? 'Catálogo ilimitado de productos • Catálogo Web oficial para clientes • Marketing de Barrio y Dashboard BI'
-                      : 'Hasta 150 productos en inventario • POS rápido en mostrador • Modo Offline y arqueos de caja',
+                      ? 'Catálogo ilimitado de productos • Catálogo Web oficial para clientes • Marketing de Barrio y Dashboard BI.\nLuego del mes gratis pasa a Plan Básico (pierdes Web Online, Promociones, BI, Auditoría Ciega, Logo propio y >2 cajeros).'
+                      : 'Productos ilimitados en inventario • POS rápido en mostrador • Hasta 2 cajeros, Modo Offline y arqueos de caja',
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11.5,
                     color: isDark

@@ -43,11 +43,11 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      // 1. Verificar rating badge y contador total de productos en el header banner
+      // 1. Verificar rating badge en el header banner (sin contador innecesario ni chips rápidos)
       expect(find.text('4.9 (184)'), findsOneWidget);
       expect(find.byIcon(LucideIcons.star), findsWidgets);
-      expect(find.text('265 productos disponibles'), findsOneWidget);
-      expect(find.byIcon(LucideIcons.package), findsWidgets);
+      expect(find.text('265 productos disponibles'), findsNothing);
+      expect(find.text('Hasta S/ 2.00'), findsNothing);
 
       // 2. Verificar historias / stories circulares
       expect(find.text('Gaseosas'), findsWidgets);

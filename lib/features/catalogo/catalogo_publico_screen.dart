@@ -26,6 +26,7 @@ import 'package:provider/provider.dart';
 import '../../core/theme_provider.dart';
 import '../../core/widgets/water_drop_theme_transition.dart';
 import '../../core/gastronomia_helper.dart';
+import '../auth/registro_bodega_sheet.dart';
 import 'pedido_web_service.dart';
 import 'widgets/catalogo_gastronomico_view.dart';
 
@@ -128,7 +129,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
   List<Map<String, dynamic>> _promociones = [];
   String _categoriaSeleccionada = 'TODAS';
   String _marcaSeleccionada = 'TODAS';
-  String _filtroRapido = 'NINGUNO'; // 'NINGUNO' | 'HASTA_2' | 'RETORNABLE'
   String _ordenSeleccionado = 'DESTACADOS';
   int _curatedShelfTab =
       0; // 0 = Lo más pedido y ofertas, 1 = Galletas, Snacks y Antojos
@@ -600,12 +600,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
       if (_marcaSeleccionada != 'TODAS') {
         final pm = p['marca']?.toString().trim().toLowerCase() ?? '';
         if (pm != brandLower) return false;
-      }
-
-      if (_filtroRapido == 'HASTA_2') {
-        if (_precioEfectivoProducto(p) > 2.00) return false;
-      } else if (_filtroRapido == 'RETORNABLE') {
-        if (!_esProductoRetornable(p)) return false;
       }
 
       if (query.isEmpty) return true;
@@ -2827,50 +2821,8 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final bool showCuratedShelf =
         _categoriaSeleccionada == 'TODAS' &&
         _marcaSeleccionada == 'TODAS' &&
-        _filtroRapido == 'NINGUNO' &&
         _filtroBusqueda.trim().isEmpty &&
         _productos.length >= 6;
-
-    Widget buildQuickFilterChip({
-      required String label,
-      required bool active,
-      required VoidCallback onTap,
-      Color? activeColor,
-    }) {
-      final color = activeColor ?? _colorMarca;
-      return InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: active
-                ? color
-                : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9)),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: active
-                  ? color
-                  : (isDark
-                        ? const Color(0xFF334155)
-                        : const Color(0xFFE2E8F0)),
-            ),
-          ),
-          child: Text(
-            label,
-            style: GoogleFonts.outfit(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              color: active
-                  ? Colors.white
-                  : (isDark
-                        ? const Color(0xFFE2E8F0)
-                        : const Color(0xFF334155)),
-            ),
-          ),
-        ),
-      );
-    }
 
     final Widget catalogScroll = CustomScrollView(
       physics: const BouncingScrollPhysics(),
@@ -2978,14 +2930,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                 iconColor: const Color(0xFFFACC15),
                                 label: '4.9 (184)',
                                 borderColor: const Color(0xFFFDE047),
-                              ),
-                              _buildHeaderMicroChip(
-                                icon: _esGastronomico
-                                    ? LucideIcons.utensils
-                                    : LucideIcons.package,
-                                iconColor: Colors.white,
-                                label:
-                                    '${_productos.length} ${_esGastronomico ? (_productos.length == 1 ? "plato disponible" : "platos disponibles") : (_productos.length == 1 ? "producto disponible" : "productos disponibles")}',
                               ),
                               Container(
                                 padding: const EdgeInsets.symmetric(
@@ -3260,62 +3204,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                           ),
                         ),
                       ),
-                      if (!isShortHeight && _productos.length >= 4) ...[
-                        const SizedBox(height: 8),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          physics: const BouncingScrollPhysics(),
-                          child: Row(
-                            children: [
-                              if (_ofertasCount > 0) ...[
-                                buildQuickFilterChip(
-                                  label: 'Ofertas ($_ofertasCount)',
-                                  active: _categoriaSeleccionada == 'OFERTAS',
-                                  activeColor: _colorPromocion,
-                                  onTap: () {
-                                    setState(() {
-                                      _categoriaSeleccionada =
-                                          _categoriaSeleccionada == 'OFERTAS'
-                                          ? 'TODAS'
-                                          : 'OFERTAS';
-                                      _marcaSeleccionada = 'TODAS';
-                                      _recomputeProductosFiltrados();
-                                    });
-                                  },
-                                ),
-                                const SizedBox(width: 6),
-                              ],
-                              buildQuickFilterChip(
-                                label: 'Hasta S/ 2.00',
-                                active: _filtroRapido == 'HASTA_2',
-                                onTap: () {
-                                  setState(() {
-                                    _filtroRapido = _filtroRapido == 'HASTA_2'
-                                        ? 'NINGUNO'
-                                        : 'HASTA_2';
-                                    _recomputeProductosFiltrados();
-                                  });
-                                },
-                              ),
-                              const SizedBox(width: 6),
-                              buildQuickFilterChip(
-                                label: 'Retornables',
-                                active: _filtroRapido == 'RETORNABLE',
-                                activeColor: const Color(0xFF0284C7),
-                                onTap: () {
-                                  setState(() {
-                                    _filtroRapido =
-                                        _filtroRapido == 'RETORNABLE'
-                                        ? 'NINGUNO'
-                                        : 'RETORNABLE';
-                                    _recomputeProductosFiltrados();
-                                  });
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
@@ -3847,185 +3735,765 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final int? idBodega = _bodega['idBodega'] is int
         ? _bodega['idBodega']
         : int.tryParse(_bodega['idBodega']?.toString() ?? '');
+    final media = MediaQuery.of(context);
+    final bool isDesktopWide = media.size.width >= 1180;
+    final bool isTablet =
+        media.size.shortestSide >= 600 ||
+        (media.size.width >= 650 && media.size.height >= 550);
+    final double bottomClearance = isDesktopWide ? 28 : 116;
 
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(14, 20, 14, 120),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 22),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0),
-        ),
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        isTablet ? 20 : 12,
+        20,
+        isTablet ? 20 : 12,
+        bottomClearance,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const CajaYaLogoMark(size: 26),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  'CajaYa Cloud POS',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.outfit(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? Colors.white : AppTheme.textDark,
+          _buildCajaYaGrowthCard(context, isDark, isTablet),
+          const SizedBox(height: 14),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 22),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: isDark
+                    ? const Color(0xFF334155)
+                    : const Color(0xFFE2E8F0),
+              ),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const CajaYaLogoMark(size: 26),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        'CajaYa Cloud POS',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.outfit(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? Colors.white : AppTheme.textDark,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '$nombreBodega • $_textoFooterOficial',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.getAdaptiveMutedText(isDark),
                   ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+
+                // Botón Oficial Libro de Reclamaciones INDECOPI
+                InkWell(
+                  onTap: () {
+                    final query = Uri(
+                      queryParameters: {
+                        'tienda': nombreBodega,
+                        if (idBodega != null) 'idBodega': idBodega.toString(),
+                      },
+                    ).query;
+                    context.push('/reclamaciones?$query');
+                  },
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark ? const Color(0xFF0F172A) : Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: isDark
+                            ? const Color(0xFF334155)
+                            : const Color(0xFFCBD5E1),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.04),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD97706)
+                                .withValues(alpha: 0.15),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            LucideIcons.bookOpen,
+                            color: Color(0xFFD97706),
+                            size: 16,
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Flexible(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                'LIBRO DE RECLAMACIONES',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.outfit(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 0.4,
+                                  color: isDark
+                                      ? Colors.white
+                                      : AppTheme.textDark,
+                                ),
+                              ),
+                              Text(
+                                'Conforme a la normativa INDECOPI - D.S. N° 011-2011-PCM',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 9.5,
+                                  color: AppTheme.getAdaptiveMutedText(isDark),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(
+                          LucideIcons.chevronRight,
+                          size: 14,
+                          color: AppTheme.getAdaptiveMutedText(isDark),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Enlaces Legales
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 16,
+                  runSpacing: 8,
+                  children: [
+                    InkWell(
+                      onTap: () => context.push('/terminos'),
+                      child: Text(
+                        'Términos y Condiciones',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: _colorMarca,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '•',
+                      style: TextStyle(
+                        color: AppTheme.getAdaptiveHintText(isDark),
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () => context.push('/privacidad'),
+                      child: Text(
+                        'Política de Privacidad',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          color: _colorMarca,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+
+                Text(
+                  'Comercio formalizado bajo la Ley del Bodeguero N° 30877 y Código del Consumidor N° 29571.\nTodos los derechos reservados © 2026 CajaYa.',
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 10,
+                    color: AppTheme.getAdaptiveHintText(isDark),
+                    height: 1.4,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCajaYaGrowthCard(
+    BuildContext context,
+    bool isDark,
+    bool isTablet,
+  ) {
+    Widget featureChip(String text) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(9),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(LucideIcons.check, size: 12, color: Color(0xFF34D399)),
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: const Color(0xFFE2E8F0),
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            '$nombreBodega • $_textoFooterOficial',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppTheme.getAdaptiveMutedText(isDark),
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 16),
+          ],
+        ),
+      );
+    }
 
-          // Botón Oficial Libro de Reclamaciones INDECOPI
-          InkWell(
-            onTap: () {
-              final query = Uri(
-                queryParameters: {
-                  'tienda': nombreBodega,
-                  if (idBodega != null) 'idBodega': idBodega.toString(),
-                },
-              ).query;
-              context.push('/reclamaciones?$query');
-            },
-            borderRadius: BorderRadius.circular(12),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    final Widget pitchColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF0F172A) : Colors.white,
-                borderRadius: BorderRadius.circular(12),
+                color: const Color(0xFF2563EB).withValues(alpha: 0.24),
+                borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isDark
-                      ? const Color(0xFF334155)
-                      : const Color(0xFFCBD5E1),
+                  color: const Color(0xFF60A5FA).withValues(alpha: 0.45),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD97706).withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      LucideIcons.bookOpen,
-                      color: Color(0xFFD97706),
-                      size: 16,
+                  const CajaYaLogoMark(size: 14),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      'POTENCIADO POR CAJAYA CLOUD POS',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.outfit(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.3,
+                        color: const Color(0xFF93C5FD),
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFF10B981).withValues(alpha: 0.20),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: const Color(0xFF34D399).withValues(alpha: 0.5),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    LucideIcons.gift,
+                    size: 12,
+                    color: Color(0xFF6EE7B7),
+                  ),
+                  const SizedBox(width: 5),
                   Flexible(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'LIBRO DE RECLAMACIONES',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.outfit(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0.4,
-                            color: isDark ? Colors.white : AppTheme.textDark,
-                          ),
+                    child: Text(
+                      '1ER MES GRATIS PLAN PRO',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.outfit(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: const Color(0xFF6EE7B7),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(
+          '¿Tienes una bodega, minimarket o restaurante?',
+          style: GoogleFonts.outfit(
+            fontSize: isTablet ? 20 : 17.5,
+            fontWeight: FontWeight.w900,
+            height: 1.18,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Ten un catálogo web como este conectado en vivo a tu caja registradora, inventario ilimitado y pedidos por WhatsApp.',
+          style: GoogleFonts.plusJakartaSans(
+            fontSize: 12.5,
+            color: const Color(0xFFCBD5E1),
+            height: 1.4,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            featureChip('Pedidos por WhatsApp'),
+            featureChip('Caja rápida + Yape/Plin'),
+            featureChip('Productos ilimitados'),
+            featureChip('Auditoría Ciega y BI'),
+          ],
+        ),
+      ],
+    );
+
+    final Widget ctaBox = Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0F172A).withValues(alpha: 0.82),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ElevatedButton.icon(
+            onPressed: () => RegistroBodegaSheet.show(context),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF2563EB),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            icon: const Icon(LucideIcons.rocket, size: 16),
+            label: Text(
+              'Inscribir mi negocio gratis',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.outfit(
+                fontSize: 13.5,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _mostrarModalCajaYaPos(isDark),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: const Color(0xFFE2E8F0),
+              side: BorderSide(color: Colors.white.withValues(alpha: 0.22)),
+              backgroundColor: Colors.white.withValues(alpha: 0.06),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(11),
+              ),
+            ),
+            icon: const Icon(LucideIcons.sparkles, size: 15),
+            label: Text(
+              'Conocer beneficios y planes',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.outfit(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '30 días gratis en Plan PRO (sin tarjeta). Al vencer, pasa a Plan Básico si no renuevas PRO.',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.plusJakartaSans(
+              fontSize: 10.5,
+              color: const Color(0xFF94A3B8),
+              height: 1.3,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(isTablet ? 20 : 16),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF0B0F19), Color(0xFF162032), Color(0xFF1E3A8A)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: const Color(0xFF263348), width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF0F172A).withValues(alpha: 0.20),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          if (constraints.maxWidth >= 600) {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(flex: 6, child: pitchColumn),
+                const SizedBox(width: 18),
+                Expanded(flex: 5, child: ctaBox),
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [pitchColumn, const SizedBox(height: 14), ctaBox],
+          );
+        },
+      ),
+    );
+  }
+
+  void _mostrarModalCajaYaPos(bool isDark) {
+    final bool isWide = ResponsiveLayout.isTabletOrLarger(context);
+
+    Widget buildPillar({
+      required IconData icon,
+      required String title,
+      required String desc,
+    }) {
+      return Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(11),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF162032) : const Color(0xFFF8FAFC),
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(
+            color: isDark ? const Color(0xFF263348) : const Color(0xFFE2E8F0),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(7),
+              decoration: BoxDecoration(
+                color: const Color(0xFF2563EB).withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: Icon(icon, size: 16, color: const Color(0xFF2563EB)),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: GoogleFonts.outfit(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: isDark ? Colors.white : const Color(0xFF0F172A),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    desc,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 11.5,
+                      color: AppTheme.getAdaptiveMutedText(isDark),
+                      height: 1.35,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    Widget buildLostFeatureLine(String text) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.only(top: 2),
+              child: Icon(LucideIcons.lock, size: 12, color: Color(0xFFD97706)),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                text,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: isDark
+                      ? const Color(0xFFFDE68A)
+                      : const Color(0xFF92400E),
+                  height: 1.3,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    AdaptiveModal.show(
+      context: context,
+      maxWidth: 560,
+      builder: (modalCtx) => Align(
+        alignment: isWide ? Alignment.center : Alignment.bottomCenter,
+        heightFactor: isWide ? 1.0 : null,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: 560,
+            maxHeight: MediaQuery.sizeOf(modalCtx).height * 0.88,
+          ),
+          child: Container(
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF0F172A) : Colors.white,
+              borderRadius: isWide
+                  ? BorderRadius.circular(24)
+                  : const BorderRadius.vertical(top: Radius.circular(26)),
+              border: Border.all(
+                color: isDark
+                    ? const Color(0xFF334155)
+                    : const Color(0xFFE2E8F0),
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFF0B0F19), Color(0xFF1D4ED8)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: isWide
+                        ? const BorderRadius.vertical(top: Radius.circular(24))
+                        : const BorderRadius.vertical(top: Radius.circular(26)),
+                  ),
+                  child: Row(
+                    children: [
+                      const CajaYaLogoMark(size: 30),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'CONOCE CAJAYA CLOUD POS',
+                              style: GoogleFonts.outfit(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.6,
+                                color: const Color(0xFF93C5FD),
+                              ),
+                            ),
+                            Text(
+                              'Digitaliza tu tienda en 2 minutos',
+                              style: GoogleFonts.outfit(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          'Conforme a la normativa INDECOPI - D.S. N° 011-2011-PCM',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 9.5,
-                            color: AppTheme.getAdaptiveMutedText(isDark),
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.pop(modalCtx),
+                        icon: const Icon(
+                          LucideIcons.x,
+                          size: 18,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        buildPillar(
+                          icon: LucideIcons.shoppingBag,
+                          title: 'Catálogo Web Online + Pedidos WhatsApp',
+                          desc: 'Comparte tu enlace propio por WhatsApp o QR y recibe pedidos listos para despachar sin comisiones.',
+                        ),
+                        buildPillar(
+                          icon: LucideIcons.scanBarcode,
+                          title: 'POS Rápido en Mostrador + Yape/Plin',
+                          desc: 'Cobra con lectora de códigos, imprime tickets 58/80mm y controla caja diaria y libreta de fiados.',
+                        ),
+                        buildPillar(
+                          icon: LucideIcons.infinity,
+                          title: 'Productos Ilimitados en Ambos Planes',
+                          desc: 'Arranca con +400 productos del Starter Pack y registra todo tu inventario sin topes de artículos.',
+                        ),
+                        buildPillar(
+                          icon: LucideIcons.shieldCheck,
+                          title: 'Auditoría Ciega, BI y Alertas FIFO',
+                          desc: 'Detecta mercadería hueso, controla mermas y recibe tu cierre de caja auditado por WhatsApp.',
+                        ),
+                        const SizedBox(height: 6),
+                        Container(
+                          padding: const EdgeInsets.all(13),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF451A03)
+                                      .withValues(alpha: 0.35)
+                                : const Color(0xFFFFFBEB),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: const Color(0xFFF59E0B)
+                                  .withValues(alpha: 0.45),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(
+                                    LucideIcons.info,
+                                    size: 16,
+                                    color: Color(0xFFD97706),
+                                  ),
+                                  const SizedBox(width: 7),
+                                  Expanded(
+                                    child: Text(
+                                      'Al terminar tu mes gratis de prueba (30 días)',
+                                      style: GoogleFonts.outfit(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w800,
+                                        color: isDark
+                                            ? const Color(0xFFFCD34D)
+                                            : const Color(0xFF92400E),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'Si accedes al mes de prueba gratuito en Plan Minimarket PRO y luego decides continuar sin renovar PRO (S/ 79/mes), se te asignará el Plan Bodega Básico (S/ 39/mes) manteniendo todos tus productos ilimitados en POS y caja, pero dejarías de tener estas funciones exclusivas PRO:',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 11.5,
+                                  color: isDark
+                                      ? const Color(0xFFFDE68A)
+                                      : const Color(0xFF78350F),
+                                  height: 1.35,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              buildLostFeatureLine(
+                                'Catálogo Web Online y pedidos directos por WhatsApp',
+                              ),
+                              buildLostFeatureLine(
+                                'Promociones, descuentos y combos estratégicos',
+                              ),
+                              buildLostFeatureLine(
+                                'Logotipo propio y paleta de colores personalizada',
+                              ),
+                              buildLostFeatureLine(
+                                'Dashboard BI, márgenes netos, Rotación ABC y Productos Hueso',
+                              ),
+                              buildLostFeatureLine(
+                                'Auditoría Ciega contra robo hormiga y Reporte Z a WhatsApp',
+                              ),
+                              buildLostFeatureLine(
+                                'Más de 2 cajeros activos con PIN (Plan Básico permite máx. 2 cajeros + 1 admin)',
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    LucideIcons.chevronRight,
-                    size: 14,
-                    color: AppTheme.getAdaptiveMutedText(isDark),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // Enlaces Legales
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 16,
-            runSpacing: 8,
-            children: [
-              InkWell(
-                onTap: () => context.push('/terminos'),
-                child: Text(
-                  'Términos y Condiciones',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: _colorMarca,
-                    decoration: TextDecoration.underline,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.pop(modalCtx);
+                        RegistroBodegaSheet.show(context);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF2563EB),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      icon: const Icon(LucideIcons.rocket, size: 17),
+                      label: Text(
+                        'Activar mi mes gratis ahora (Plan PRO)',
+                        style: GoogleFonts.outfit(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              Text(
-                '•',
-                style: TextStyle(color: AppTheme.getAdaptiveHintText(isDark)),
-              ),
-              InkWell(
-                onTap: () => context.push('/privacidad'),
-                child: Text(
-                  'Política de Privacidad',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: _colorMarca,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-
-          Text(
-            'Comercio formalizado bajo la Ley del Bodeguero N° 30877 y Código del Consumidor N° 29571.\nTodos los derechos reservados © 2026 CajaYa.',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 10,
-              color: AppTheme.getAdaptiveHintText(isDark),
-              height: 1.4,
+              ],
             ),
-            textAlign: TextAlign.center,
           ),
-        ],
+        ),
       ),
     );
   }
@@ -4172,7 +4640,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final bool estaFiltrado =
         _categoriaSeleccionada != 'TODAS' ||
         _marcaSeleccionada != 'TODAS' ||
-        _filtroRapido != 'NINGUNO' ||
         _filtroBusqueda.trim().isNotEmpty;
     final marcas = _marcasDisponibles;
     final String tituloActual = _categoriaSeleccionada == 'TODAS'
@@ -4258,7 +4725,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                           setState(() {
                             _categoriaSeleccionada = 'TODAS';
                             _marcaSeleccionada = 'TODAS';
-                            _filtroRapido = 'NINGUNO';
                             _filtroBusqueda = '';
                             _recomputeProductosFiltrados();
                           });

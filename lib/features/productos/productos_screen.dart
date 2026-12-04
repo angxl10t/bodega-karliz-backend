@@ -17,7 +17,6 @@ import '../movimientos/vencimientos_screen.dart';
 import '../movimientos/mermas_screen.dart';
 import '../movimientos/auditoria_ciega_screen.dart';
 import '../../core/widgets/plan_upgrade_modal.dart';
-import '../../core/widgets/pago_yape_modal.dart';
 import '../dashboard/dashboard_bi_screen.dart';
 import '../home/bodega_service.dart';
 import '../auth/auth_service.dart';
@@ -1128,15 +1127,7 @@ class _ProductosScreenState extends State<ProductosScreen>
                   borderRadius: BorderRadius.circular(12),
                   onTap: () {
                     HapticFeedback.selectionClick();
-                    final esBasico =
-                        _bodegaInfo?.plan.toUpperCase() == 'BASICO';
-                    final total = _todosProductos.length;
-                    final limite = _bodegaInfo?.limiteProductos ?? 150;
-                    if (esBasico && total >= limite) {
-                      _mostrarModalLimitePlanBasico(context);
-                    } else {
-                      NuevoProductoSheet.show(context, _cargarProductos);
-                    }
+                    NuevoProductoSheet.show(context, _cargarProductos);
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(
@@ -1485,14 +1476,7 @@ class _ProductosScreenState extends State<ProductosScreen>
                 ),
               ),
               onPressed: () {
-                final esBasico = _bodegaInfo?.plan.toUpperCase() == 'BASICO';
-                final total = _todosProductos.length;
-                final limite = _bodegaInfo?.limiteProductos ?? 150;
-                if (esBasico && total >= limite) {
-                  _mostrarModalLimitePlanBasico(context);
-                } else {
-                  NuevoProductoSheet.show(context, _cargarProductos);
-                }
+                NuevoProductoSheet.show(context, _cargarProductos);
               },
             )
           : null,
@@ -3772,14 +3756,7 @@ class _ProductosScreenState extends State<ProductosScreen>
             ] else if (_esAdmin) ...[
               ElevatedButton.icon(
                 onPressed: () {
-                  final esBasico = _bodegaInfo?.plan.toUpperCase() == 'BASICO';
-                  final total = _todosProductos.length;
-                  final limite = _bodegaInfo?.limiteProductos ?? 150;
-                  if (esBasico && total >= limite) {
-                    _mostrarModalLimitePlanBasico(context);
-                  } else {
-                    NuevoProductoSheet.show(context, _cargarProductos);
-                  }
+                  NuevoProductoSheet.show(context, _cargarProductos);
                 },
                 icon: const Icon(LucideIcons.plus, size: 16),
                 label: Text(
@@ -3834,294 +3811,33 @@ class _ProductosScreenState extends State<ProductosScreen>
     final info = _bodegaInfo;
     if (info == null) return const SizedBox.shrink();
     final isBasico = info.plan.toUpperCase() == 'BASICO';
-    final limite = info.limiteProductos ?? 150;
-    final total = _todosProductos.length;
-    final alcanzado = isBasico && total >= limite;
-    final porLlenar = isBasico && total >= (limite - 10) && !alcanzado;
+    final Color badgeColor = AppTheme.brandPrimary;
 
-    final Color badgeColor = alcanzado
-        ? AppTheme.alertRed
-        : (porLlenar ? const Color(0xFFD97706) : AppTheme.brandPrimary);
-
-    return InkWell(
-      onTap: isBasico ? () => _mostrarModalLimitePlanBasico(context) : null,
-      borderRadius: BorderRadius.circular(6),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
-          color: badgeColor.withValues(alpha: isDark ? 0.22 : 0.1),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isBasico
-                  ? (alcanzado
-                        ? LucideIcons.triangleAlert
-                        : LucideIcons.package)
-                  : LucideIcons.sparkles,
-              size: 11,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: badgeColor.withValues(alpha: isDark ? 0.22 : 0.1),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isBasico ? LucideIcons.infinity : LucideIcons.sparkles,
+            size: 11,
+            color: badgeColor,
+          ),
+          const SizedBox(width: 4),
+          Text(
+            isBasico ? 'Básico Ilimitado' : 'PRO Ilimitado',
+            style: GoogleFonts.outfit(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w800,
               color: badgeColor,
             ),
-            const SizedBox(width: 4),
-            Text(
-              isBasico ? '$total/$limite' : 'PRO Ilimitado',
-              style: GoogleFonts.outfit(
-                fontSize: 10.5,
-                fontWeight: FontWeight.w800,
-                color: badgeColor,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
-  }
-
-  void _mostrarModalLimitePlanBasico(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    AdaptiveModal.show(
-      context: context,
-      maxWidth: 520,
-      builder: (ctx) {
-        final isWide = ResponsiveLayout.isTabletOrLarger(ctx);
-        return Align(
-          alignment: isWide ? Alignment.center : Alignment.bottomCenter,
-          heightFactor: isWide ? 1.0 : null,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
-            child: Container(
-              decoration: BoxDecoration(
-                color: isDark ? AppTheme.cardDarkElevated : Colors.white,
-                borderRadius: isWide
-                    ? BorderRadius.circular(24)
-                    : const BorderRadius.vertical(top: Radius.circular(32)),
-                border: isDark
-                    ? Border.all(color: AppTheme.borderDarkElevated, width: 1.2)
-                    : Border.all(
-                        color: isWide
-                            ? AppTheme.borderLight
-                            : Colors.transparent,
-                        width: 1.0,
-                      ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.25),
-                    blurRadius: isWide ? 30 : 20,
-                    offset: isWide ? const Offset(0, 10) : const Offset(0, -4),
-                  ),
-                ],
-              ),
-              padding: EdgeInsets.fromLTRB(24, isWide ? 20 : 18, 24, 28),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (!isWide) ...[
-                      Center(
-                        child: Container(
-                          width: 44,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? AppTheme.borderDarkElevated
-                                : const Color(0xFFE2E8F0),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                    ],
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: IconButton(
-                        style: IconButton.styleFrom(
-                          padding: const EdgeInsets.all(6),
-                          minimumSize: const Size(32, 32),
-                        ),
-                        icon: Icon(
-                          LucideIcons.x,
-                          size: 18,
-                          color: isDark ? Colors.white70 : Colors.black54,
-                        ),
-                        tooltip: 'Cerrar',
-                        onPressed: () => Navigator.pop(ctx),
-                      ),
-                    ),
-                    Center(
-                      child: Container(
-                        width: 58,
-                        height: 58,
-                        decoration: BoxDecoration(
-                          color: AppTheme.brandPrimary.withValues(alpha: 0.12),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          LucideIcons.crown,
-                          color: AppTheme.brandPrimary,
-                          size: 28,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      'Límite de Catálogo - Plan BÁSICO',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.outfit(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white : AppTheme.textDark,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Has alcanzado el límite de 150 productos activos para el Plan BÁSICO. Pasa al Plan PRO para desbloquear todo el potencial de tu negocio:',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: isDark
-                            ? AppTheme.textDarkSecondary
-                            : const Color(0xFF334155),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: isDark
-                            ? AppTheme.cardDarkSunken
-                            : const Color(0xFFF8FAFC),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: isDark
-                              ? AppTheme.borderDark
-                              : AppTheme.borderLight,
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          _buildVentajaPro(
-                            'Catálogo y Productos Ilimitados',
-                            'Registra todos los SKUs que necesites sin tope de 150 items.',
-                            isDark,
-                          ),
-                          const SizedBox(height: 10),
-                          _buildVentajaPro(
-                            'Mi Bodega Online (WhatsApp)',
-                            'Catálogo digital con link propio para pedidos de clientes por chat.',
-                            isDark,
-                          ),
-                          const SizedBox(height: 10),
-                          _buildVentajaPro(
-                            'Detector de Productos Hueso',
-                            'Alertas de mercadería sin rotación en 30 días para liberar capital.',
-                            isDark,
-                          ),
-                          const SizedBox(height: 10),
-                          _buildVentajaPro(
-                            'Auditoría Rápida por Pasillo',
-                            'Conteo físico anti-robo en solo 5 minutos por estante.',
-                            isDark,
-                          ),
-                          const SizedBox(height: 10),
-                          _buildVentajaPro(
-                            'Termómetro de Meta Diaria & Horas Punta',
-                            'Seguimiento de ventas y afluencia de clientes en tiempo real.',
-                            isDark,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: AppTheme.brandPrimary,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                      onPressed: () {
-                        Navigator.pop(ctx);
-                        PagoYapeModal.show(
-                          context,
-                          planInicial: 'PRO',
-                          onPlanUpdated: _cargarProductos,
-                        );
-                      },
-                      icon: const Icon(LucideIcons.sparkles, size: 18),
-                      label: Text(
-                        'Mejorar a Plan PRO con Yape / Plin (S/ 100 /mes)',
-                        style: GoogleFonts.outfit(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13.5,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: () => Navigator.pop(ctx),
-                      child: Text(
-                        'Continuar con límite de 150 (Plan Básico)',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: isDark
-                              ? AppTheme.textDarkSecondary
-                              : const Color(0xFF64748B),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildVentajaPro(String titulo, String subtitulo, bool isDark) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Icon(
-          LucideIcons.circleCheck,
-          color: AppTheme.accentGreen,
-          size: 16,
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                titulo,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white : AppTheme.textDark,
-                ),
-              ),
-              Text(
-                subtitulo,
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w500,
-                  color: isDark
-                      ? AppTheme.textDarkSecondary
-                      : const Color(0xFF334155),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 

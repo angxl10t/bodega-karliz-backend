@@ -30,10 +30,10 @@ class PlanComparativaTable extends StatelessWidget {
   static const List<_PlanFeatureDiff> _features = [
     _PlanFeatureDiff(
       nombre: 'Capacidad de Productos en Inventario',
-      detalle: 'Límite de catálogo activo en sistema',
-      valorBasico: 'Máx. 150',
-      valorPro: 'ILIMITADO',
-      isProExclusive: true,
+      detalle: 'Catálogo activo de SKUs en tienda sin tope',
+      valorBasico: '✅ Ilimitado',
+      valorPro: '✅ Ilimitado',
+      isProExclusive: false,
     ),
     _PlanFeatureDiff(
       nombre: 'Catálogo Web Online Oficial Propio',
@@ -107,10 +107,10 @@ class PlanComparativaTable extends StatelessWidget {
     ),
     _PlanFeatureDiff(
       nombre: 'Cajeros y Administradores con PIN',
-      detalle: 'Roles y personal ilimitado por tienda',
-      valorBasico: '✅ Ilimitados',
+      detalle: 'Roles diferenciados y turnos en mostrador',
+      valorBasico: 'Máx. 2 cajeros',
       valorPro: '✅ Ilimitados',
-      isProExclusive: false,
+      isProExclusive: true,
     ),
   ];
 

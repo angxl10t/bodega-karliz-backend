@@ -912,13 +912,14 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Layout Desktop 3-Zonas + Vitrinas + Filtros v2 Pro + Canasta Lateral en Vivo
+        // Layout Desktop 3-Zonas + Vitrinas + Header limpio + Canasta Lateral en Vivo
         expect(find.text('Lo más pedido y ofertas'), findsOneWidget);
         expect(find.text('Galletas, Snacks y Antojos'), findsOneWidget);
         expect(find.text('Tu Canasta (0)'), findsOneWidget);
         expect(find.text('EMPIEZA RÁPIDO EN 1 TOQUE'), findsOneWidget);
         expect(find.text('Todas las marcas'), findsOneWidget);
-        expect(find.text('Hasta S/ 2.00'), findsOneWidget);
+        expect(find.text('Hasta S/ 2.00'), findsNothing);
+        expect(find.text('Retornables'), findsNothing);
         expect(find.text('Gaseosas'), findsOneWidget);
         expect(find.text('Gaseosas y Bebidas'), findsNothing);
 
@@ -928,6 +929,32 @@ void main() {
 
         expect(find.text('Tu Canasta (1)'), findsOneWidget);
         expect(find.text('Ver Pedido y Pago (Yape / Plin)'), findsOneWidget);
+
+        // Desplazar hasta el pie del catálogo para verificar el apartado de inscripción a CajaYa POS
+        await tester.drag(
+          find.byType(CustomScrollView).first,
+          const Offset(0, -1400),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('POTENCIADO POR CAJAYA CLOUD POS'), findsOneWidget);
+        expect(find.text('Inscribir mi negocio gratis'), findsOneWidget);
+        expect(find.text('Conocer beneficios y planes'), findsOneWidget);
+
+        // Abrir el modal informativo de CajaYa POS y verificar aviso transparente de mes gratis -> Plan Básico
+        await tester.tap(find.text('Conocer beneficios y planes'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('CONOCE CAJAYA CLOUD POS'), findsOneWidget);
+        expect(
+          find.text('Al terminar tu mes gratis de prueba (30 días)'),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Catálogo Web Online y pedidos directos por WhatsApp'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
       },
     );
   });

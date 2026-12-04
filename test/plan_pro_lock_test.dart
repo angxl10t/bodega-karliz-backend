@@ -56,7 +56,7 @@ void main() {
           find.text('Reporte de Cierre al WhatsApp del Dueño'),
           findsOneWidget,
         );
-        expect(find.text('Catálogo de Productos Ilimitado'), findsOneWidget);
+        expect(find.text('Personal y Cajeros Ilimitados'), findsOneWidget);
 
         // Check action buttons
         expect(

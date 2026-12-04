@@ -63,8 +63,9 @@ void main() {
           find.text('Capacidad de Productos en Inventario'),
           findsOneWidget,
         );
-        expect(find.text('Máx. 150'), findsOneWidget);
-        expect(find.text('ILIMITADO'), findsOneWidget);
+        expect(find.text('✅ Ilimitado'), findsNWidgets(2));
+        expect(find.text('Máx. 2 cajeros'), findsOneWidget);
+        expect(find.text('✅ Ilimitados'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );
@@ -100,8 +101,8 @@ void main() {
 
         expect(find.text('Plan Bodega Básico'), findsOneWidget);
         expect(find.text('Plan PRO'), findsOneWidget);
-        expect(find.textContaining('Máx. 150 productos'), findsOneWidget);
-        expect(find.textContaining('Productos ILIMITADOS'), findsOneWidget);
+        expect(find.textContaining('Productos ILIMITADOS'), findsNWidgets(2));
+        expect(find.textContaining('Máx. 2 cajeros'), findsOneWidget);
         expect(
           find.text('Comparativa detallada (Básico vs PRO)'),
           findsOneWidget,

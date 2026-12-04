@@ -348,7 +348,7 @@ class PagoYapeModal {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        '• Máx. 150 productos\n• POS rápido, caja y fiados\n• Sin Web Online ni BI',
+                                        '• Productos ILIMITADOS\n• POS rápido, caja y fiados\n• Máx. 2 cajeros (sin Web ni BI)',
                                         style: GoogleFonts.plusJakartaSans(
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w600,

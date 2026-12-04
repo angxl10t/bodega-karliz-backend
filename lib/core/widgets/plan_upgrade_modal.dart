@@ -293,10 +293,9 @@ class PlanUpgradeModal extends StatelessWidget {
                       ),
                       const Divider(height: 16),
                       _buildBeneficioRow(
-                        icon: LucideIcons.boxes,
-                        titulo: 'Catálogo de Productos Ilimitado',
-                        descripcion:
-                            'Sin el límite de 150 productos del Plan Básico.',
+                        icon: LucideIcons.users,
+                        titulo: 'Personal y Cajeros Ilimitados',
+                        descripcion: 'Habilita todos los cajeros con PIN y turnos que necesites (Básico: máx. 2 cajeros).',
                         isDark: isDark,
                       ),
                     ],

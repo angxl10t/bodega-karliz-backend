@@ -240,7 +240,7 @@ class _SelectorPlanRegistroModalState extends State<SelectorPlanRegistroModal> {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      'Inicia con 30 días de acceso total al Plan Minimarket PRO sin compromiso, sin ingresar tarjeta de crédito y sin renovación forzosa.',
+                                      'Inicia con 30 días de acceso total al Plan Minimarket PRO sin compromiso ni tarjeta de crédito. Si luego decides continuar sin renovar PRO (S/ 79/mes), se te asignará automáticamente el Plan Bodega Básico (S/ 39/mes) manteniendo todos tus productos ilimitados en POS.',
                                       style: GoogleFonts.plusJakartaSans(
                                         fontSize: 11.5,
                                         color: isDark
@@ -291,11 +291,15 @@ class _SelectorPlanRegistroModalState extends State<SelectorPlanRegistroModal> {
                           subtituloPrecio: '/ mes (o S/ 99 trimestral)',
                           badgeSuperior: '🏪 BODEGAS TRADICIONALES',
                           colorBadge: const Color(0xFF64748B),
-                          descripcion: 'Para pequeños puestos o bodegas con surtido acotado que solo necesitan registrar ventas rápidas de mostrador.',
-                          limiteProductos: 'Hasta 150 productos',
+                          descripcion: 'Productos ilimitados en POS rápido, caja diaria, libreta de fiados y modo offline (máx. 2 cajeros; sin Web Online, Promociones ni BI).',
+                          limiteProductos: 'ILIMITADO (Sin tope)',
                           isDark: isDark,
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 16),
+
+                        // Aviso transparente de qué se pierde del Plan PRO tras el mes gratis
+                        _buildLostProFeaturesCallout(isDark),
+                        const SizedBox(height: 20),
 
                         // Tabla Comparativa Exhaustiva de Funcionalidades
                         PlanComparativaTable(
@@ -533,11 +537,9 @@ class _SelectorPlanRegistroModalState extends State<SelectorPlanRegistroModal> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    isPro ? LucideIcons.infinity : LucideIcons.package,
+                    LucideIcons.infinity,
                     size: 14,
-                    color: isPro
-                        ? AppTheme.accentGreen
-                        : AppTheme.getAdaptiveMutedText(isDark),
+                    color: isPro ? AppTheme.accentGreen : AppTheme.brandPrimary,
                   ),
                   const SizedBox(width: 6),
                   Flexible(
@@ -561,6 +563,94 @@ class _SelectorPlanRegistroModalState extends State<SelectorPlanRegistroModal> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildLostProFeaturesCallout(bool isDark) {
+    const List<String> lostFeatures = [
+      'Catálogo Web Online propio y pedidos directos por WhatsApp',
+      'Promociones, descuentos 3x2 y combos estratégicos',
+      'Personalización de logotipo propio y paleta de colores',
+      'Dashboard BI, márgenes reales en soles, Rotación ABC y Productos Hueso',
+      'Auditoría Ciega de caja e inventario y Reporte Z a WhatsApp',
+      'Personal ilimitado (en Plan Básico: máximo 2 cajeros + 1 admin)',
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isDark
+            ? const Color(0xFF451A03).withValues(alpha: 0.35)
+            : const Color(0xFFFFFBEB),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: const Color(0xFFF59E0B).withValues(alpha: 0.45),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(LucideIcons.info, size: 16, color: Color(0xFFD97706)),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '¿Qué sucede luego de tu mes gratis (30 días)?',
+                  style: GoogleFonts.outfit(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: isDark
+                        ? const Color(0xFFFCD34D)
+                        : const Color(0xFF92400E),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Al concluir el mes de prueba gratis en Plan PRO, si decides seguir usando CajaYa sin renovar PRO se te asignará el Plan Bodega Básico (con todos tus productos ilimitados en POS), perdiendo únicamente estas funciones PRO:',
+            style: GoogleFonts.plusJakartaSans(
+              fontSize: 11.5,
+              color: isDark ? const Color(0xFFFDE68A) : const Color(0xFF78350F),
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: 8),
+          ...lostFeatures.map(
+            (feat) => Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 2),
+                    child: Icon(
+                      LucideIcons.lock,
+                      size: 12,
+                      color: Color(0xFFD97706),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      feat,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: isDark
+                            ? const Color(0xFFFDE68A)
+                            : const Color(0xFF92400E),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
