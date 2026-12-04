@@ -68,10 +68,7 @@ void main() {
         catalogoUrl: urlAuto,
       );
 
-      expect(msg, contains('Bodega KARLIZ'));
-      expect(msg, contains('Combo Lonchera Casino + Cifrut'));
-      expect(msg, contains('S/ 2.80'));
-      expect(msg, contains(urlAuto));
+      expect(msg, equals('📲 Pide directo en nuestro catálogo web:\n$urlAuto'));
     });
 
     testWidgets(
@@ -118,6 +115,9 @@ void main() {
 
         expect(find.text('Compartir en Estado de WhatsApp'), findsOneWidget);
         expect(find.text('BODEGA KARLIZ PRESENTA'), findsOneWidget);
+        expect(find.text('💬 Responde para separarlo'), findsOneWidget);
+        expect(find.text('Promoción vigente • Stock limitado'), findsOneWidget);
+        expect(find.textContaining('delivery'), findsNothing);
         expect(
           find.descendant(
             of: find.byType(CompartirPromoStoryModal),
@@ -207,11 +207,13 @@ void main() {
         expect(capturedFileName, equals('promo_minimarket-el-sol_22.png'));
         expect(
           capturedMsg,
-          contains(
-            'https://cajaya-pos.onrender.com/#/catalogo?tienda=minimarket-el-sol',
+          equals(
+            '📲 Pide directo en nuestro catálogo web:\nhttps://cajaya-pos.onrender.com/#/catalogo?tienda=minimarket-el-sol',
           ),
         );
         expect(copiedClipboardText, equals(capturedMsg));
+        expect(find.text('💬 Responde para separarlo'), findsOneWidget);
+        expect(find.textContaining('delivery'), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );

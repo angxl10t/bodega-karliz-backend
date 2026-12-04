@@ -76,45 +76,13 @@ class CompartirPromoStoryModal extends StatefulWidget {
     return 'https://cajaya-pos.onrender.com/#/catalogo?tienda=$slug';
   }
 
-  /// Construye el mensaje listo para WhatsApp / Estados acompañado del enlace individual de la tienda.
+  /// Construye el mensaje breve para WhatsApp / Estados acompañado del enlace individual de la tienda.
   static String construirMensajeWhatsApp({
     required Promocion promo,
     required String nombreTienda,
     required String catalogoUrl,
   }) {
-    final buffer = StringBuffer();
-    buffer.writeln('🔥 *¡Oferta especial en $nombreTienda!*');
-    buffer.writeln('*${promo.titulo}*');
-    if (promo.descripcion.trim().isNotEmpty) {
-      buffer.writeln(promo.descripcion.trim());
-    }
-    final priceLine = _resumenPrecioTexto(promo);
-    if (priceLine.isNotEmpty) {
-      buffer.writeln('💰 $priceLine');
-    }
-    buffer.writeln('📲 Pide directo en nuestro catálogo web:');
-    buffer.write(catalogoUrl);
-    return buffer.toString();
-  }
-
-  static String _resumenPrecioTexto(Promocion promo) {
-    final badgeImpact = _badgeImpactoCorto(promo);
-    if (promo.precioCombo != null && promo.precioCombo! > 0) {
-      return 'Precio promo: S/ ${promo.precioCombo!.toStringAsFixed(2)} ($badgeImpact)';
-    }
-    if (promo.tipoPromocion == 'TRES_POR_DOS') {
-      return 'Promoción 3x2 (Lleva 3, paga 2)';
-    }
-    if (promo.tipoPromocion == 'DOS_POR_UNO') {
-      return 'Promoción 2x1 (Lleva 2, paga 1)';
-    }
-    if (promo.tipoPromocion == 'PORCENTAJE' && promo.valorDescuento > 0) {
-      return '${promo.valorDescuento.toStringAsFixed(0)}% de descuento';
-    }
-    if (promo.valorDescuento > 0) {
-      return 'Descuento de S/ ${promo.valorDescuento.toStringAsFixed(2)}';
-    }
-    return '';
+    return '📲 Pide directo en nuestro catálogo web:\n$catalogoUrl';
   }
 
   static String _badgeImpactoCorto(Promocion promo) {
@@ -212,7 +180,7 @@ class _CompartirPromoStoryModalState extends State<CompartirPromoStoryModal> {
 
   String _vigenciaCorta(Promocion p) {
     if (p.fechaFin == null || p.fechaFin!.trim().isEmpty) {
-      return 'Promoción vigente • En tienda y delivery';
+      return 'Promoción vigente • Stock limitado';
     }
     final dt = DateTime.tryParse(p.fechaFin!.trim());
     if (dt == null) return 'Promoción vigente • Stock limitado';
@@ -631,7 +599,7 @@ class _CompartirPromoStoryModalState extends State<CompartirPromoStoryModal> {
     final String subPrecio;
     if (p.precioCombo != null && p.precioCombo! > 0) {
       precioHero = 'S/ ${p.precioCombo!.toStringAsFixed(2)}';
-      subPrecio = descLimpia ?? 'En tienda y delivery';
+      subPrecio = descLimpia ?? 'Combo especial disponible hoy';
     } else if (p.tipoPromocion == 'TRES_POR_DOS') {
       precioHero = 'LLEVA 3 PAGA 2';
       subPrecio = descLimpia ?? 'Válido en tienda y catálogo web';
@@ -735,155 +703,180 @@ class _CompartirPromoStoryModalState extends State<CompartirPromoStoryModal> {
 
           const SizedBox(height: 10),
 
-          // Pedestal luminoso central con imagen del/los productos
+          // Propuesta 2 ("Cápsula Mini"): bloque blanco compacto solo para productos + tarjeta oscura de precio
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: Alignment.center,
-                  radius: 0.95,
-                  colors: [
-                    Colors.white,
-                    const Color(0xFFF8FAFC),
-                    const Color(0xFFE2E8F0).withValues(alpha: 0.94),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.25),
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: promoColor.withValues(alpha: 0.28),
-                    blurRadius: 18,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: Stack(
-                clipBehavior: Clip.none,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (esCombo)
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              ProductImageWidget(
-                                imagenUrl: null,
-                                nombre: p.nombreProductoPrincipal ?? p.titulo,
-                                categoria: p.categoriaObjetivo,
-                                size: 74,
-                                borderRadius: 12,
-                                isDark: false,
-                                seamless: true,
-                              ),
-                              Container(
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 4,
+                  FractionallySizedBox(
+                    widthFactor: esCombo ? 0.78 : 0.68,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 112),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 13,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: [
+                          BoxShadow(
+                            color: promoColor.withValues(alpha: 0.34),
+                            blurRadius: 24,
+                            spreadRadius: 1,
+                          ),
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.35),
+                            blurRadius: 16,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        alignment: Alignment.center,
+                        children: [
+                          if (esCombo)
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                ProductImageWidget(
+                                  imagenUrl: null,
+                                  nombre: p.nombreProductoPrincipal ?? p.titulo,
+                                  categoria: p.categoriaObjetivo,
+                                  size: 56,
+                                  borderRadius: 11,
+                                  isDark: false,
+                                  seamless: true,
                                 ),
-                                width: 22,
-                                height: 22,
-                                decoration: BoxDecoration(
-                                  color: promoColor.withValues(alpha: 0.14),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    '+',
-                                    style: GoogleFonts.outfit(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w900,
-                                      color: promoColor,
+                                Container(
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 3,
+                                  ),
+                                  width: 20,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                    color: promoColor.withValues(alpha: 0.14),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      '+',
+                                      style: GoogleFonts.outfit(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w900,
+                                        color: promoColor,
+                                      ),
                                     ),
                                   ),
                                 ),
+                                ProductImageWidget(
+                                  imagenUrl: null,
+                                  nombre:
+                                      p.nombreProductoSecundario ?? p.titulo,
+                                  categoria: p.categoriaObjetivo,
+                                  size: 56,
+                                  borderRadius: 11,
+                                  isDark: false,
+                                  seamless: true,
+                                ),
+                              ],
+                            )
+                          else
+                            ProductImageWidget(
+                              imagenUrl: null,
+                              nombre:
+                                  p.nombreProductoPrincipal ??
+                                  p.marcaObjetivo ??
+                                  p.titulo,
+                              categoria: p.categoriaObjetivo,
+                              size: 86,
+                              borderRadius: 13,
+                              isDark: false,
+                              seamless: true,
+                            ),
+                          Positioned(
+                            top: -18,
+                            right: -12,
+                            child: Transform.rotate(
+                              angle: 0.08,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 9,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: promoColor,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(
+                                        alpha: 0.28,
+                                      ),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: Text(
+                                  impactBadge,
+                                  style: GoogleFonts.outfit(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w900,
+                                    color: Colors.white,
+                                  ),
+                                ),
                               ),
-                              ProductImageWidget(
-                                imagenUrl: null,
-                                nombre: p.nombreProductoSecundario ?? p.titulo,
-                                categoria: p.categoriaObjetivo,
-                                size: 74,
-                                borderRadius: 12,
-                                isDark: false,
-                                seamless: true,
-                              ),
-                            ],
-                          )
-                        else
-                          ProductImageWidget(
-                            imagenUrl: null,
-                            nombre:
-                                p.nombreProductoPrincipal ??
-                                p.marcaObjetivo ??
-                                p.titulo,
-                            categoria: p.categoriaObjetivo,
-                            size: 112,
-                            borderRadius: 14,
-                            isDark: false,
-                            seamless: true,
-                          ),
-                        const SizedBox(height: 10),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            precioHero,
-                            style: GoogleFonts.outfit(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w900,
-                              color: const Color(0xFF0F172A),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          subPrecio,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF475569),
-                            height: 1.25,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                  Positioned(
-                    top: -6,
-                    right: -2,
-                    child: Transform.rotate(
-                      angle: 0.08,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 9,
-                          vertical: 5,
+                  const SizedBox(height: 11),
+                  FractionallySizedBox(
+                    widthFactor: 0.90,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 9,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.09),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.18),
                         ),
-                        decoration: BoxDecoration(
-                          color: promoColor,
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.25),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
+                      ),
+                      child: Column(
+                        children: [
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              precioHero,
+                              style: GoogleFonts.outfit(
+                                fontSize: 23,
+                                fontWeight: FontWeight.w900,
+                                height: 1.05,
+                                color: const Color(0xFF6EE7B7),
+                              ),
                             ),
-                          ],
-                        ),
-                        child: Text(
-                          impactBadge,
-                          style: GoogleFonts.outfit(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
                           ),
-                        ),
+                          const SizedBox(height: 3),
+                          Text(
+                            subPrecio,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 9.8,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0xFFE2E8F0),
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -908,7 +901,7 @@ class _CompartirPromoStoryModalState extends State<CompartirPromoStoryModal> {
             child: Column(
               children: [
                 Text(
-                  '💬 Respóndeme este estado para pedirlo',
+                  '💬 Responde para separarlo',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
