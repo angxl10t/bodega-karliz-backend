@@ -912,11 +912,17 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
 
-        // Vitrina horizontal curada + Canasta Lateral en Vivo
+        // Layout Desktop 3-Zonas + Vitrinas + Filtros v2 Pro + Canasta Lateral en Vivo
         expect(find.text('Lo más pedido y ofertas'), findsOneWidget);
+        expect(find.text('Galletas, Snacks y Antojos'), findsOneWidget);
         expect(find.text('Tu Canasta (0)'), findsOneWidget);
+        expect(find.text('EMPIEZA RÁPIDO EN 1 TOQUE'), findsOneWidget);
+        expect(find.text('Todas las marcas'), findsOneWidget);
+        expect(find.text('Hasta S/ 2.00'), findsOneWidget);
+        expect(find.text('Gaseosas'), findsOneWidget);
+        expect(find.text('Gaseosas y Bebidas'), findsNothing);
 
-        // Agregar desde el botón flotante + actualiza la canasta lateral sin abrir modales
+        // Agregar desde el botón + actualiza la canasta lateral sin abrir modales
         await tester.tap(find.byTooltip('Agregar').first);
         await tester.pumpAndSettle();
 

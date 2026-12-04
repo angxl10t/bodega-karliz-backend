@@ -127,7 +127,11 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
   List<String> _categorias = [];
   List<Map<String, dynamic>> _promociones = [];
   String _categoriaSeleccionada = 'TODAS';
+  String _marcaSeleccionada = 'TODAS';
+  String _filtroRapido = 'NINGUNO'; // 'NINGUNO' | 'HASTA_2' | 'RETORNABLE'
   String _ordenSeleccionado = 'DESTACADOS';
+  int _curatedShelfTab =
+      0; // 0 = Lo más pedido y ofertas, 1 = Galletas, Snacks y Antojos
   String _filtroBusqueda = '';
   List<Map<String, dynamic>> _cachedProductosFiltrados = [];
   Timer? _searchDebounce;
@@ -150,6 +154,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
   final TextEditingController _searchCtrl = TextEditingController();
   final TextEditingController _notasPedidoCtrl = TextEditingController();
   final ScrollController _catScrollCtrl = ScrollController();
+  final ScrollController _promoScrollCtrl = ScrollController();
 
   String get _giroNegocio =>
       (_bodega['giroNegocio']?.toString() ?? 'BODEGA').toUpperCase();
@@ -206,7 +211,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         return 'Buscar platos, menú ejecutivo, entradas, bebidas...';
       case 'BODEGA':
       default:
-        return 'Buscar productos, marcas, bebidas, abarrotes...';
+        return 'Buscar productos, galletas, ofertas...';
     }
   }
 
@@ -339,10 +344,55 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     _searchCtrl.dispose();
     _notasPedidoCtrl.dispose();
     _catScrollCtrl.dispose();
+    _promoScrollCtrl.dispose();
     if (widget.httpClient == null) {
       _client.close();
     }
     super.dispose();
+  }
+
+  void _scrollPromos(double delta) {
+    if (!_promoScrollCtrl.hasClients) return;
+    final target = (_promoScrollCtrl.offset + delta).clamp(
+      0.0,
+      _promoScrollCtrl.position.maxScrollExtent,
+    );
+    _promoScrollCtrl.animateTo(
+      target,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  static final RegExp _netContentRegex = RegExp(
+    r'(\d+(?:[.,]\d+)?\s*(?:ml|lt|l|kg|g|gr|oz|un|u)\b)',
+    caseSensitive: false,
+  );
+
+  String? _extraerContenidoNeto(String nombre) {
+    final m = _netContentRegex.firstMatch(nombre);
+    if (m == null) return null;
+    return m.group(1)?.replaceAll(RegExp(r'\s+'), '').toLowerCase();
+  }
+
+  List<String> get _marcasDisponibles {
+    final counts = <String, int>{};
+    final catUpper = _categoriaSeleccionada.toUpperCase();
+    for (final p in _productos) {
+      if (_categoriaSeleccionada != 'TODAS') {
+        if (_categoriaSeleccionada == 'OFERTAS') {
+          if (p['tienePromocion'] != true) continue;
+        } else if (p['categoria']?.toString().toUpperCase() != catUpper) {
+          continue;
+        }
+      }
+      final raw = p['marca']?.toString().trim() ?? '';
+      if (raw.isEmpty || raw.toLowerCase() == 'general') continue;
+      counts[raw] = (counts[raw] ?? 0) + 1;
+    }
+    final sorted = counts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    return ['TODAS', ...sorted.take(6).map((e) => e.key)];
   }
 
   void _scrollCategorias(double delta) {
@@ -534,6 +584,8 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final query = _filtroBusqueda.trim();
     final queryLower = query.toLowerCase();
 
+    final brandLower = _marcaSeleccionada.trim().toLowerCase();
+
     final filtered = _productos.where((p) {
       bool matchesCat = false;
       if (_categoriaSeleccionada == 'TODAS') {
@@ -544,6 +596,18 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         matchesCat = (p['categoria']?.toString().toUpperCase() == catUpper);
       }
       if (!matchesCat) return false;
+
+      if (_marcaSeleccionada != 'TODAS') {
+        final pm = p['marca']?.toString().trim().toLowerCase() ?? '';
+        if (pm != brandLower) return false;
+      }
+
+      if (_filtroRapido == 'HASTA_2') {
+        if (_precioEfectivoProducto(p) > 2.00) return false;
+      } else if (_filtroRapido == 'RETORNABLE') {
+        if (!_esProductoRetornable(p)) return false;
+      }
+
       if (query.isEmpty) return true;
 
       final nombre = p['nombre']?.toString() ?? '';
@@ -1041,44 +1105,72 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
           ],
         ),
         actions: [
-          if (_esPro && _carrito.isNotEmpty) ...[
-            InkWell(
-              onTap: _mostrarCarritoModal,
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  gradient: _brandGradient,
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
-                    BoxShadow(
-                      color: _colorMarcaProfundo.withValues(alpha: 0.25),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      LucideIcons.shoppingBag,
-                      size: 15,
-                      color: Colors.white,
-                    ),
-                    const SizedBox(width: 5),
-                    Text(
-                      '$_totalUnidadesCarrito',
-                      style: GoogleFonts.outfit(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
+          if (_esPro &&
+              (_esGastronomico || MediaQuery.sizeOf(context).width < 1180)) ...[
+            Tooltip(
+              message: 'Ver tu pedido',
+              child: InkWell(
+                onTap: _mostrarCarritoModal,
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    gradient: _carrito.isNotEmpty ? _brandGradient : null,
+                    color: _carrito.isEmpty
+                        ? (isDark
+                              ? const Color(0xFF1E293B)
+                              : const Color(0xFFF1F5F9))
+                        : null,
+                    borderRadius: BorderRadius.circular(10),
+                    border: _carrito.isEmpty
+                        ? Border.all(
+                            color: isDark
+                                ? const Color(0xFF334155)
+                                : const Color(0xFFE2E8F0),
+                          )
+                        : null,
+                    boxShadow: _carrito.isNotEmpty
+                        ? [
+                            BoxShadow(
+                              color: _colorMarcaProfundo.withValues(
+                                alpha: 0.25,
+                              ),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        LucideIcons.shoppingBag,
+                        size: 15,
+                        color: _carrito.isNotEmpty
+                            ? Colors.white
+                            : (isDark
+                                  ? const Color(0xFFE2E8F0)
+                                  : const Color(0xFF334155)),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 5),
+                      Text(
+                        '$_totalUnidadesCarrito',
+                        style: GoogleFonts.outfit(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w900,
+                          color: _carrito.isNotEmpty
+                              ? Colors.white
+                              : (isDark
+                                    ? const Color(0xFFE2E8F0)
+                                    : const Color(0xFF334155)),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -1460,12 +1552,26 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
+              if (isTablet && _promociones.length > 2) ...[
+                _buildScrollArrowButton(
+                  icon: LucideIcons.chevronLeft,
+                  isDark: isDark,
+                  onTap: () => _scrollPromos(-320),
+                ),
+                const SizedBox(width: 6),
+                _buildScrollArrowButton(
+                  icon: LucideIcons.chevronRight,
+                  isDark: isDark,
+                  onTap: () => _scrollPromos(320),
+                ),
+              ],
             ],
           ),
           SizedBox(height: isTablet ? 8 : 5),
           SizedBox(
-            height: isTablet ? 132 : 112,
+            height: isTablet ? 124 : 108,
             child: ListView.separated(
+              controller: _promoScrollCtrl,
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               itemCount: _promociones.length,
@@ -1786,21 +1892,66 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final regulars = _productos
         .where((p) => p['tienePromocion'] != true)
         .toList();
-    final List<Map<String, dynamic>> shelfItems = [
-      ...regulars.take(2),
-      ...promos.take(4),
-      ...regulars.skip(2),
-    ].take(10).toList();
+
+    // Estante 1: Empieza con regulars.first y alterna categorías/promos para mostrar variedad real
+    final List<Map<String, dynamic>> shelfItems = [];
+    final Set<int> usedIds = {};
+    final Set<String> usedBrands = {};
+
+    void addUnique(Map<String, dynamic> p) {
+      final pid = (p['idProducto'] is num)
+          ? (p['idProducto'] as num).toInt()
+          : p.hashCode;
+      if (usedIds.add(pid)) {
+        shelfItems.add(p);
+      }
+    }
+
+    if (regulars.isNotEmpty) addUnique(regulars.first);
+    for (final p in promos) {
+      if (shelfItems.length >= 6) break;
+      final brand = (p['marca'] ?? '').toString().trim().toLowerCase();
+      if (brand.isEmpty || usedBrands.add('promo_$brand')) {
+        addUnique(p);
+      }
+    }
+    for (final p in [...promos, ...regulars]) {
+      if (shelfItems.length >= 10) break;
+      final cat = (p['categoria'] ?? '').toString().trim().toLowerCase();
+      if (shelfItems.length < 6 || usedBrands.add('cat_$cat')) {
+        addUnique(p);
+      }
+    }
+    for (final p in regulars) {
+      if (shelfItems.length >= 10) break;
+      addUnique(p);
+    }
+
     if (shelfItems.isEmpty) return const SizedBox.shrink();
+
+    // Estante 2: Antojos, Galletas y Snacks (evita mostrar solo bebidas arriba)
+    final snackShelfItems = _productos
+        .where((p) {
+          final cat = (p['categoria'] ?? '').toString().toLowerCase();
+          final nom = (p['nombre'] ?? '').toString().toLowerCase();
+          return cat.contains('golosina') ||
+              cat.contains('snack') ||
+              cat.contains('galleta') ||
+              nom.contains('galleta') ||
+              nom.contains('casino') ||
+              nom.contains('glacitas');
+        })
+        .take(10)
+        .toList();
 
     final shelfConfig = _CatalogoDeviceConfig(
       crossAxisCount: 1,
-      childAspectRatio: 0.70,
-      maxImageSize: isTablet ? 136.0 : 122.0,
+      childAspectRatio: 0.67,
+      maxImageSize: isTablet ? 136.0 : 120.0,
       categoriaFontSize: isTablet ? 10.5 : 10.0,
-      nombreFontSize: isTablet ? 13.5 : 12.5,
-      precioFontSize: isTablet ? 16.5 : 15.0,
-      botonHeight: isTablet ? 36.0 : 32.0,
+      nombreFontSize: isTablet ? 13.0 : 12.0,
+      precioFontSize: isTablet ? 16.0 : 14.5,
+      botonHeight: isTablet ? 34.0 : 30.0,
       botonFontSize: 12.0,
       botonIconSize: 15.0,
       cardPadding: 8.5,
@@ -1808,52 +1959,72 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
       isTablet: isTablet,
     );
 
+    final bool hasSnackTab = snackShelfItems.length >= 3;
+    final int activeTab = hasSnackTab ? _curatedShelfTab.clamp(0, 1) : 0;
+    final List<Map<String, dynamic>> activeItems = activeTab == 1
+        ? snackShelfItems
+        : shelfItems;
+    final String primaryTitle = promos.isNotEmpty
+        ? 'Lo más pedido y ofertas'
+        : 'Lo más pedido en tu tienda';
+
     return Padding(
       padding: EdgeInsets.fromLTRB(
         isTablet ? 20 : 12,
-        isTablet ? 10 : 6,
+        isTablet ? 6 : 4,
         isTablet ? 20 : 12,
-        isTablet ? 8 : 6,
+        isTablet ? 4 : 4,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: _colorPromocion.withValues(
-                    alpha: isDark ? 0.22 : 0.12,
-                  ),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(
-                  LucideIcons.sparkles,
-                  size: 14,
-                  color: _colorPromocion,
-                ),
-              ),
-              const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  promos.isNotEmpty
-                      ? 'Lo más pedido y ofertas'
-                      : 'Lo más pedido en tu tienda',
-                  style: GoogleFonts.outfit(
-                    fontSize: isTablet ? 15 : 13.5,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? Colors.white : const Color(0xFF0F172A),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  child: Row(
+                    children: [
+                      _buildShelfTabPill(
+                        label: primaryTitle,
+                        icon: LucideIcons.sparkles,
+                        iconColor: _colorPromocion,
+                        selected: activeTab == 0,
+                        isDark: isDark,
+                        isTablet: isTablet,
+                        onTap: () {
+                          if (_curatedShelfTab != 0) {
+                            setState(() => _curatedShelfTab = 0);
+                          }
+                        },
+                      ),
+                      if (hasSnackTab) ...[
+                        const SizedBox(width: 8),
+                        _buildShelfTabPill(
+                          label: 'Galletas, Snacks y Antojos',
+                          icon: LucideIcons.cookie,
+                          iconColor: const Color(0xFFF59E0B),
+                          selected: activeTab == 1,
+                          isDark: isDark,
+                          isTablet: isTablet,
+                          onTap: () {
+                            if (_curatedShelfTab != 1) {
+                              setState(() => _curatedShelfTab = 1);
+                            }
+                          },
+                        ),
+                      ],
+                    ],
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              if (_ofertasCount > 0)
+              if (activeTab == 0 && _ofertasCount > 0)
                 TextButton(
                   onPressed: () {
                     setState(() {
                       _categoriaSeleccionada = 'OFERTAS';
+                      _marcaSeleccionada = 'TODAS';
                       _recomputeProductosFiltrados();
                     });
                   },
@@ -1873,21 +2044,50 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                       color: _colorMarcaTexto(isDark),
                     ),
                   ),
+                )
+              else if (activeTab == 1 && snackShelfItems.isNotEmpty)
+                TextButton(
+                  onPressed: () {
+                    final cat =
+                        snackShelfItems.first['categoria']?.toString() ??
+                        'TODAS';
+                    setState(() {
+                      _categoriaSeleccionada = cat;
+                      _marcaSeleccionada = 'TODAS';
+                      _recomputeProductosFiltrados();
+                    });
+                  },
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(
+                    'Ver pasillo →',
+                    style: GoogleFonts.outfit(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: _colorMarcaTexto(isDark),
+                    ),
+                  ),
                 ),
             ],
           ),
           const SizedBox(height: 8),
           SizedBox(
-            height: isTablet ? 244 : 222,
+            height: isTablet ? 266 : 240,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
-              itemCount: shelfItems.length,
+              itemCount: activeItems.length,
               separatorBuilder: (_, _) => const SizedBox(width: 10),
               itemBuilder: (_, index) => SizedBox(
-                width: isTablet ? 168 : 150,
+                width: isTablet ? 180 : 158,
                 child: _buildProductoCard(
-                  shelfItems[index],
+                  activeItems[index],
                   isDark,
                   shelfConfig,
                 ),
@@ -1895,6 +2095,68 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildShelfTabPill({
+    required String label,
+    required IconData icon,
+    required Color iconColor,
+    required bool selected,
+    required bool isDark,
+    required bool isTablet,
+    required VoidCallback onTap,
+  }) {
+    final bgColor = selected
+        ? (isDark ? const Color(0xFF1E293B) : Colors.white)
+        : (isDark
+              ? const Color(0xFF0F172A).withValues(alpha: 0.4)
+              : const Color(0xFFF1F5F9));
+    final borderColor = selected
+        ? _colorMarcaTexto(isDark).withValues(alpha: 0.45)
+        : (isDark ? const Color(0xFF263348) : const Color(0xFFE2E8F0));
+
+    return Material(
+      color: bgColor,
+      borderRadius: BorderRadius.circular(11),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(11),
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: isTablet ? 10 : 8.5,
+            vertical: isTablet ? 5.5 : 4.5,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(color: borderColor, width: selected ? 1.3 : 1.0),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: isDark ? 0.24 : 0.14),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: Icon(icon, size: 13, color: iconColor),
+              ),
+              const SizedBox(width: 7),
+              Text(
+                label,
+                style: GoogleFonts.outfit(
+                  fontSize: isTablet ? 14 : 12.5,
+                  fontWeight: FontWeight.w800,
+                  color: selected
+                      ? (isDark ? Colors.white : const Color(0xFF0F172A))
+                      : AppTheme.getAdaptiveMutedText(isDark),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -1960,13 +2222,17 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                         ),
                       ),
                       Text(
-                        _modalidadEntrega == 'RECOJO'
-                            ? 'Retiro rápido en tienda'
-                            : 'Entrega rápida en tu zona',
+                        !deliveryActivo
+                            ? _textoSoloRetiroLocal
+                            : (_modalidadEntrega == 'RECOJO'
+                                  ? 'Retiro rápido en tienda'
+                                  : 'Entrega rápida en tu zona'),
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: AppTheme.getAdaptiveMutedText(isDark),
+                          color: !deliveryActivo
+                              ? const Color(0xFFF59E0B)
+                              : AppTheme.getAdaptiveMutedText(isDark),
                         ),
                       ),
                     ],
@@ -2066,39 +2332,165 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
 
           Expanded(
             child: items.isEmpty
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            LucideIcons.shoppingCart,
-                            size: 36,
-                            color: AppTheme.getAdaptiveMutedText(isDark),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'Tu canasta está vacía',
-                            style: GoogleFonts.outfit(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w800,
+                ? SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? const Color(0xFF0F172A)
+                                : const Color(0xFFF8FAFC),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
                               color: isDark
-                                  ? Colors.white
-                                  : const Color(0xFF0F172A),
+                                  ? const Color(0xFF1E293B)
+                                  : const Color(0xFFE2E8F0),
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          child: Column(
+                            children: [
+                              Icon(
+                                LucideIcons.shoppingCart,
+                                size: 28,
+                                color: _colorMarcaTexto(isDark),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                'Tu canasta está vacía',
+                                style: GoogleFonts.outfit(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark
+                                      ? Colors.white
+                                      : const Color(0xFF0F172A),
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                'Aceptamos Yape, Plin, Efectivo y Tarjeta al recoger o recibir.',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 11,
+                                  color: AppTheme.getAdaptiveMutedText(isDark),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (_productos.length >= 3) ...[
+                          const SizedBox(height: 14),
                           Text(
-                            'Toca + en cualquier producto para armar tu pedido al instante.',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 11.5,
+                            'EMPIEZA RÁPIDO EN 1 TOQUE',
+                            style: GoogleFonts.outfit(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.6,
                               color: AppTheme.getAdaptiveMutedText(isDark),
                             ),
                           ),
+                          const SizedBox(height: 8),
+                          ..._productos.take(3).map((quickProd) {
+                            final qId = (quickProd['idProducto'] is num)
+                                ? (quickProd['idProducto'] as num).toInt()
+                                : int.tryParse(
+                                        quickProd['idProducto']?.toString() ??
+                                            '',
+                                      ) ??
+                                      0;
+                            final qName =
+                                quickProd['nombre']?.toString() ?? 'Producto';
+                            final qCat =
+                                quickProd['categoria']?.toString() ?? 'General';
+                            final qPrecio = _precioEfectivoProducto(quickProd);
+
+                            return Container(
+                              margin: const EdgeInsets.only(bottom: 8),
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? const Color(0xFF162032)
+                                    : Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: isDark
+                                      ? const Color(0xFF263348)
+                                      : const Color(0xFFE2E8F0),
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  ProductImageWidget(
+                                    imagenUrl:
+                                        quickProd['imagenUrl']?.toString() ??
+                                        '',
+                                    nombre: qName,
+                                    codigoBarras:
+                                        quickProd['codigoBarras']?.toString() ??
+                                        '',
+                                    categoria: qCat,
+                                    size: 36,
+                                    borderRadius: 8,
+                                    isDark: false,
+                                    seamless: true,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          qName,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: GoogleFonts.outfit(
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: isDark
+                                                ? Colors.white
+                                                : const Color(0xFF0F172A),
+                                          ),
+                                        ),
+                                        Text(
+                                          'S/ ${qPrecio.toStringAsFixed(2)}',
+                                          style: GoogleFonts.outfit(
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w900,
+                                            color: _colorMarcaTexto(isDark),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () => _modificarCantidad(qId, 1),
+                                    borderRadius: BorderRadius.circular(999),
+                                    child: Container(
+                                      width: 26,
+                                      height: 26,
+                                      decoration: BoxDecoration(
+                                        gradient: _brandGradient,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        LucideIcons.plus,
+                                        size: 14,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
                         ],
-                      ),
+                      ],
                     ),
                   )
                 : ListView.separated(
@@ -2427,7 +2819,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final bool showDesktopSidebar = screenWidth >= 1180;
 
     final nombreBodega = _bodega['nombreComercial']?.toString() ?? 'Bodega';
-    final lema = _bodega['lemaComercial']?.toString() ?? '';
     final direccion = _bodega['direccion']?.toString() ?? '';
     final prods = _productosFiltrados;
     final bool estaAbierto =
@@ -2435,13 +2826,56 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final bool deliveryActivo = _bodega['deliveryActivo'] != false;
     final bool showCuratedShelf =
         _categoriaSeleccionada == 'TODAS' &&
+        _marcaSeleccionada == 'TODAS' &&
+        _filtroRapido == 'NINGUNO' &&
         _filtroBusqueda.trim().isEmpty &&
         _productos.length >= 6;
+
+    Widget buildQuickFilterChip({
+      required String label,
+      required bool active,
+      required VoidCallback onTap,
+      Color? activeColor,
+    }) {
+      final color = activeColor ?? _colorMarca;
+      return InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: active
+                ? color
+                : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9)),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: active
+                  ? color
+                  : (isDark
+                        ? const Color(0xFF334155)
+                        : const Color(0xFFE2E8F0)),
+            ),
+          ),
+          child: Text(
+            label,
+            style: GoogleFonts.outfit(
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+              color: active
+                  ? Colors.white
+                  : (isDark
+                        ? const Color(0xFFE2E8F0)
+                        : const Color(0xFF334155)),
+            ),
+          ),
+        ),
+      );
+    }
 
     final Widget catalogScroll = CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
-        // Header Q-Commerce Compacto (Estilo Tambo / Rappi Turbo: productos visibles arriba)
+        // Cabecera Operativa Unificada + Buscador + Filtros Rápidos (Sin doble título redundante)
         SliverToBoxAdapter(
           child: Container(
             margin: EdgeInsets.fromLTRB(
@@ -2453,7 +2887,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: isDark ? const Color(0xFF111827) : Colors.white,
-              borderRadius: BorderRadius.circular(isTablet ? 20 : 18),
+              borderRadius: BorderRadius.circular(isTablet ? 18 : 16),
               border: Border.all(
                 color: isDark
                     ? const Color(0xFF1F2937)
@@ -2463,246 +2897,82 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
               boxShadow: [
                 BoxShadow(
                   color: isDark
-                      ? Colors.black.withValues(alpha: 0.35)
-                      : const Color(0xFF0F172A).withValues(alpha: 0.05),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
+                      ? Colors.black.withValues(alpha: 0.30)
+                      : const Color(0xFF0F172A).withValues(alpha: 0.04),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Cabecera compacta de marca con indicadores esenciales
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: isDark
-                          ? [
-                              const Color(0xFF0F172A),
-                              _colorMarcaProfundo,
-                              _colorMarca.withValues(alpha: 0.85),
-                            ]
-                          : [
-                              _colorMarcaProfundo,
-                              Color.lerp(
-                                    _colorMarcaProfundo,
+                if (!isShortHeight)
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isTablet ? 16 : 12,
+                      vertical: isTablet ? 10 : 8,
+                    ),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: isDark
+                            ? [
+                                const Color(0xFF0F172A),
+                                _colorMarcaProfundo.withValues(alpha: 0.85),
+                              ]
+                            : [
+                                _colorMarcaProfundo,
+                                Color.lerp(
+                                      _colorMarcaProfundo,
+                                      _colorMarca,
+                                      0.60,
+                                    ) ??
                                     _colorMarca,
-                                    0.68,
-                                  ) ??
-                                  _colorMarca,
-                            ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
+                              ],
+                      ),
                     ),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      isShortHeight ? 12 : (isTablet ? 18 : 12),
-                      isShortHeight ? 8 : (isTablet ? 14 : 10),
-                      isShortHeight ? 12 : (isTablet ? 18 : 12),
-                      isShortHeight ? 8 : (isTablet ? 14 : 10),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Row(
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            // Avatar / Logo compacto
-                            Container(
-                              width: isShortHeight ? 38 : (isTablet ? 52 : 42),
-                              height: isShortHeight ? 38 : (isTablet ? 52 : 42),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(
-                                  isShortHeight ? 10 : (isTablet ? 14 : 12),
-                                ),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.42),
-                                  width: 1.3,
-                                ),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(
-                                  isShortHeight ? 9 : (isTablet ? 13 : 11),
-                                ),
-                                child:
-                                    (_bodega['logoUrl'] != null &&
-                                        _bodega['logoUrl']
-                                            .toString()
-                                            .trim()
-                                            .isNotEmpty)
-                                    ? Image.network(
-                                        _bodega['logoUrl'].toString().trim(),
-                                        fit: BoxFit.cover,
-                                        cacheWidth: 240,
-                                        cacheHeight: 240,
-                                        errorBuilder: (_, _, _) => Center(
-                                          child: Icon(
-                                            LucideIcons.store,
-                                            size: isShortHeight
-                                                ? 19
-                                                : (isTablet ? 24 : 21),
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      )
-                                    : Center(
-                                        child: Icon(
-                                          LucideIcons.store,
-                                          size: isShortHeight
-                                              ? 19
-                                              : (isTablet ? 24 : 21),
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          nombreBodega,
-                                          style: GoogleFonts.outfit(
-                                            fontSize: isShortHeight
-                                                ? 16
-                                                : (isTablet ? 21 : 17.5),
-                                            fontWeight: FontWeight.w900,
-                                            letterSpacing: -0.3,
-                                            color: Colors.white,
-                                          ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 7,
-                                          vertical: 2.5,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: const Color(0xFF065F46),
-                                          borderRadius: BorderRadius.circular(
-                                            20,
-                                          ),
-                                          border: Border.all(
-                                            color: const Color(0xFF34D399),
-                                            width: 0.9,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(
-                                              LucideIcons.badgeCheck,
-                                              size: 11,
-                                              color: Color(0xFF6EE7B7),
-                                            ),
-                                            const SizedBox(width: 3),
-                                            Text(
-                                              _badgeTipoCatalogo,
-                                              style: GoogleFonts.outfit(
-                                                fontSize: 9.5,
-                                                fontWeight: FontWeight.w900,
-                                                letterSpacing: 0.4,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  if (lema.isNotEmpty && !isShortHeight) ...[
-                                    const SizedBox(height: 1.5),
-                                    Text(
-                                      lema,
-                                      style: GoogleFonts.plusJakartaSans(
-                                        fontSize: isTablet ? 12 : 11,
-                                        fontWeight: FontWeight.w500,
-                                        color: Colors.white.withValues(
-                                          alpha: 0.88,
-                                        ),
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                            if (_bodega['telefono'] != null &&
-                                _bodega['telefono']
-                                    .toString()
-                                    .trim()
-                                    .isNotEmpty) ...[
-                              const SizedBox(width: 6),
-                              Tooltip(
-                                message: 'Escribir por WhatsApp',
-                                child: InkWell(
-                                  onTap: () =>
-                                      _abrirWhatsAppTienda(nombreBodega),
-                                  borderRadius: BorderRadius.circular(20),
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: isTablet ? 11 : 9,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFF16A34A),
-                                      borderRadius: BorderRadius.circular(20),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withValues(
-                                            alpha: 0.20,
-                                          ),
-                                          blurRadius: 6,
-                                          offset: const Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(
-                                          LucideIcons.messageCircle,
-                                          size: 13,
-                                          color: Colors.white,
-                                        ),
-                                        if (isTablet) ...[
-                                          const SizedBox(width: 5),
-                                          Text(
-                                            'WhatsApp',
-                                            style: GoogleFonts.outfit(
-                                              fontSize: 11.5,
-                                              fontWeight: FontWeight.w800,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        if (!isShortHeight) ...[
-                          const SizedBox(height: 8),
-                          Wrap(
+                        Expanded(
+                          child: Wrap(
                             spacing: 6,
                             runSpacing: 5,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                  vertical: 2.5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF065F46),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: const Color(0xFF34D399),
+                                    width: 0.9,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      LucideIcons.badgeCheck,
+                                      size: 11,
+                                      color: Color(0xFF6EE7B7),
+                                    ),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      _badgeTipoCatalogo,
+                                      style: GoogleFonts.outfit(
+                                        fontSize: 9.5,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: 0.4,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                               _buildHeaderMicroChip(
                                 icon: LucideIcons.star,
                                 iconColor: const Color(0xFFFACC15),
@@ -2788,23 +3058,67 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                 ),
                             ],
                           ),
+                        ),
+                        if (_bodega['telefono'] != null &&
+                            _bodega['telefono']
+                                .toString()
+                                .trim()
+                                .isNotEmpty) ...[
+                          const SizedBox(width: 8),
+                          Tooltip(
+                            message: 'Escribir por WhatsApp',
+                            child: InkWell(
+                              onTap: () => _abrirWhatsAppTienda(nombreBodega),
+                              borderRadius: BorderRadius.circular(20),
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: isTablet ? 10 : 8,
+                                  vertical: 5,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF16A34A),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      LucideIcons.messageCircle,
+                                      size: 13,
+                                      color: Colors.white,
+                                    ),
+                                    if (isTablet) ...[
+                                      const SizedBox(width: 5),
+                                      Text(
+                                        'WhatsApp',
+                                        style: GoogleFonts.outfit(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w800,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
                         ],
                       ],
                     ),
                   ),
-                ),
 
-                // Buscador Instantáneo + Atajos de Búsqueda Rápida (Q-Commerce)
+                // Buscador + Filtros de Intención Rápida
                 Padding(
                   padding: EdgeInsets.all(
-                    isShortHeight ? 8 : (isTablet ? 14 : 10),
+                    isShortHeight ? 8 : (isTablet ? 12 : 10),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       if (!estaAbierto) ...[
                         Container(
-                          margin: EdgeInsets.only(bottom: isTablet ? 10 : 8),
+                          margin: EdgeInsets.only(bottom: isTablet ? 8 : 6),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 8,
@@ -2892,7 +3206,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                           ),
                           prefixIcon: Icon(
                             LucideIcons.search,
-                            size: isTablet ? 19 : 17,
+                            size: isTablet ? 18 : 17,
                             color: _colorMarcaTexto(isDark),
                           ),
                           suffixIcon: _filtroBusqueda.isNotEmpty
@@ -2917,7 +3231,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                               : const Color(0xFFF8FAFC),
                           contentPadding: EdgeInsets.symmetric(
                             horizontal: isTablet ? 14 : 12,
-                            vertical: isShortHeight ? 8 : (isTablet ? 12 : 9.5),
+                            vertical: isShortHeight ? 8 : (isTablet ? 11 : 9),
                           ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -2946,6 +3260,62 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                           ),
                         ),
                       ),
+                      if (!isShortHeight && _productos.length >= 4) ...[
+                        const SizedBox(height: 8),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          physics: const BouncingScrollPhysics(),
+                          child: Row(
+                            children: [
+                              if (_ofertasCount > 0) ...[
+                                buildQuickFilterChip(
+                                  label: 'Ofertas ($_ofertasCount)',
+                                  active: _categoriaSeleccionada == 'OFERTAS',
+                                  activeColor: _colorPromocion,
+                                  onTap: () {
+                                    setState(() {
+                                      _categoriaSeleccionada =
+                                          _categoriaSeleccionada == 'OFERTAS'
+                                          ? 'TODAS'
+                                          : 'OFERTAS';
+                                      _marcaSeleccionada = 'TODAS';
+                                      _recomputeProductosFiltrados();
+                                    });
+                                  },
+                                ),
+                                const SizedBox(width: 6),
+                              ],
+                              buildQuickFilterChip(
+                                label: 'Hasta S/ 2.00',
+                                active: _filtroRapido == 'HASTA_2',
+                                onTap: () {
+                                  setState(() {
+                                    _filtroRapido = _filtroRapido == 'HASTA_2'
+                                        ? 'NINGUNO'
+                                        : 'HASTA_2';
+                                    _recomputeProductosFiltrados();
+                                  });
+                                },
+                              ),
+                              const SizedBox(width: 6),
+                              buildQuickFilterChip(
+                                label: 'Retornables',
+                                active: _filtroRapido == 'RETORNABLE',
+                                activeColor: const Color(0xFF0284C7),
+                                onTap: () {
+                                  setState(() {
+                                    _filtroRapido =
+                                        _filtroRapido == 'RETORNABLE'
+                                        ? 'NINGUNO'
+                                        : 'RETORNABLE';
+                                    _recomputeProductosFiltrados();
+                                  });
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -2954,19 +3324,20 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
           ),
         ),
 
-        // Carrusel Hero de Promociones Activas
+        // Carrusel Hero de Promociones Activas (con flechas en Tablet/Desktop)
         SliverToBoxAdapter(
           child: _buildPromocionesHeroBanner(isDark, isTablet),
         ),
 
-        // Pasillos / Categorías Circulares Destacadas
-        SliverToBoxAdapter(child: _buildStoriesRow(isDark, isTablet)),
+        // En Móvil y Tablet (< 1180px): Pills limpias de pasillos; en Desktop van al Sidebar Izquierdo
+        if (!showDesktopSidebar)
+          SliverToBoxAdapter(child: _buildStoriesRow(isDark, isTablet)),
 
-        // Vitrina Horizontal Curada ("Lo más pedido") estilo Tambo / Rappi Turbo
+        // Vitrina Multi-Estante Curada (Ofertas + Galletas/Antojos)
         if (showCuratedShelf)
           SliverToBoxAdapter(child: _buildCuratedShelf(isDark, isTablet)),
 
-        // Barra de Resultados y Ordenamiento
+        // Barra de Resultados, Filtro de Marca y Ordenamiento
         SliverToBoxAdapter(
           child: _buildResultsAndSortBar(prods.length, isDark, isTablet),
         ),
@@ -3046,11 +3417,12 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1440),
+        constraints: const BoxConstraints(maxWidth: 1460),
         child: showDesktopSidebar
             ? Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  _buildDesktopAisleSidebar(isDark),
                   Expanded(child: catalogScroll),
                   _buildDesktopLiveCartSidebar(isDark, deliveryActivo),
                 ],
@@ -3060,23 +3432,20 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     );
   }
 
-  Widget _buildStoriesRow(bool isDark, bool isTablet) {
-    if (_productos.isEmpty) return const SizedBox.shrink();
-
+  List<_ResolvedStory> _resolverPasillosCatalogo() {
+    if (_productos.isEmpty) return const [];
     final activeStories = <_ResolvedStory>[];
 
-    // 1. Siempre incluir círculo principal "Todos" o "Carta"
     final String todosLabel = _esGastronomico ? 'Carta' : 'Todos';
     final IconData todosIcon = _esGastronomico
         ? LucideIcons.utensils
         : LucideIcons.layoutGrid;
-    final List<Color> todosGradient = [_colorMarcaProfundo, _colorMarca];
     activeStories.add(
       _ResolvedStory(
         config: _StoryConfig(
           label: todosLabel,
           icon: todosIcon,
-          gradient: todosGradient,
+          gradient: [_colorMarcaProfundo, _colorMarca],
           directCategory: 'TODAS',
         ),
         targetCategory: 'TODAS',
@@ -3084,7 +3453,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
       ),
     );
 
-    // 2. Círculo "Ofertas" si hay promociones vigentes
     if (_ofertasCount > 0) {
       activeStories.add(
         _ResolvedStory(
@@ -3100,7 +3468,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
       );
     }
 
-    // 3. Presets canónicos temáticos según giro de negocio
     final List<_StoryConfig> presets = _esGastronomico
         ? const [
             _StoryConfig(
@@ -3206,15 +3573,17 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         if (matchingPreset != null) break;
       }
 
-      if (matchingPreset != null &&
-          presetLabelsUsados.add(matchingPreset.label.toUpperCase())) {
-        activeStories.add(
-          _ResolvedStory(
-            config: matchingPreset,
-            targetCategory: cat,
-            count: count,
-          ),
-        );
+      if (matchingPreset != null) {
+        // Evita duplicar pasillos equivalentes (ej. "Gaseosas" y "Gaseosas y Bebidas")
+        if (presetLabelsUsados.add(matchingPreset.label.toUpperCase())) {
+          activeStories.add(
+            _ResolvedStory(
+              config: matchingPreset,
+              targetCategory: cat,
+              count: count,
+            ),
+          );
+        }
       } else {
         final catColor = CategoryHelper.getColor(cat, false);
         activeStories.add(
@@ -3233,10 +3602,130 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
       categoriasUsadas.add(catKey);
     }
 
+    return activeStories;
+  }
+
+  Widget _buildDesktopAisleSidebar(bool isDark) {
+    final aisles = _resolverPasillosCatalogo();
+    if (aisles.isEmpty) return const SizedBox.shrink();
+
+    return Container(
+      width: 204,
+      margin: const EdgeInsets.fromLTRB(16, 10, 0, 16),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF111827) : Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: isDark ? const Color(0xFF1F2937) : const Color(0xFFE2E8F0),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+            child: Text(
+              'PASILLOS DE LA TIENDA',
+              style: GoogleFonts.outfit(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 0.7,
+                color: AppTheme.getAdaptiveMutedText(isDark),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(8, 2, 8, 12),
+              itemCount: aisles.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 3),
+              itemBuilder: (_, idx) {
+                final item = aisles[idx];
+                final isSelected =
+                    _categoriaSeleccionada.toUpperCase() ==
+                    item.targetCategory.toUpperCase();
+                final accent = item.config.gradient.first;
+
+                return Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      setState(() {
+                        if (isSelected && item.targetCategory != 'TODAS') {
+                          _categoriaSeleccionada = 'TODAS';
+                        } else {
+                          _categoriaSeleccionada = item.targetCategory;
+                        }
+                        _marcaSeleccionada = 'TODAS';
+                        _recomputeProductosFiltrados();
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isSelected ? _colorMarca : Colors.transparent,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            item.config.icon,
+                            size: 15,
+                            color: isSelected ? Colors.white : accent,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              item.config.label,
+                              style: GoogleFonts.outfit(
+                                fontSize: 12.5,
+                                fontWeight: isSelected
+                                    ? FontWeight.w800
+                                    : FontWeight.w600,
+                                color: isSelected
+                                    ? Colors.white
+                                    : (isDark
+                                          ? const Color(0xFFE2E8F0)
+                                          : const Color(0xFF1E293B)),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Text(
+                            '${item.count}',
+                            style: GoogleFonts.outfit(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: isSelected
+                                  ? Colors.white.withValues(alpha: 0.85)
+                                  : AppTheme.getAdaptiveMutedText(isDark),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStoriesRow(bool isDark, bool isTablet) {
+    final activeStories = _resolverPasillosCatalogo();
     if (activeStories.isEmpty) return const SizedBox.shrink();
 
     return Container(
-      margin: EdgeInsets.only(top: isTablet ? 6 : 2, bottom: isTablet ? 6 : 2),
+      margin: EdgeInsets.only(top: isTablet ? 4 : 2, bottom: isTablet ? 6 : 4),
       padding: EdgeInsets.symmetric(horizontal: isTablet ? 20 : 12),
       child: Row(
         children: [
@@ -3244,7 +3733,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
             _buildScrollArrowButton(
               icon: LucideIcons.chevronLeft,
               isDark: isDark,
-              onTap: () => _scrollCategorias(-320),
+              onTap: () => _scrollCategorias(-280),
             ),
             const SizedBox(width: 8),
           ],
@@ -3258,13 +3747,12 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                   final isSelected =
                       _categoriaSeleccionada.toUpperCase() ==
                       resolved.targetCategory.toUpperCase();
-                  final double ringSize = isTablet ? 56 : 50;
-                  final double iconSize = isTablet ? 23 : 20;
+                  final accent = resolved.config.gradient.first;
 
                   return Padding(
-                    padding: EdgeInsets.only(right: isTablet ? 14 : 10),
+                    padding: EdgeInsets.only(right: isTablet ? 10 : 8),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(24),
                       onTap: () {
                         HapticFeedback.selectionClick();
                         setState(() {
@@ -3274,76 +3762,62 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                           } else {
                             _categoriaSeleccionada = resolved.targetCategory;
                           }
+                          _marcaSeleccionada = 'TODAS';
                           _recomputeProductosFiltrados();
                         });
                       },
-                      child: SizedBox(
-                        width: isTablet ? 86 : 74,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: ringSize,
-                              height: ringSize,
-                              padding: const EdgeInsets.all(2.4),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                gradient: LinearGradient(
-                                  colors: resolved.config.gradient,
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                boxShadow: [
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isTablet ? 13 : 11,
+                          vertical: isTablet ? 8 : 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? accent
+                              : (isDark
+                                    ? const Color(0xFF111827)
+                                    : Colors.white),
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(
+                            color: isSelected
+                                ? accent
+                                : (isDark
+                                      ? const Color(0xFF263348)
+                                      : const Color(0xFFE2E8F0)),
+                            width: isSelected ? 1.4 : 1.0,
+                          ),
+                          boxShadow: isSelected
+                              ? [
                                   BoxShadow(
-                                    color: resolved.config.gradient.first
-                                        .withValues(
-                                          alpha: isSelected ? 0.45 : 0.20,
-                                        ),
-                                    blurRadius: isSelected ? 8 : 4,
+                                    color: accent.withValues(alpha: 0.28),
+                                    blurRadius: 8,
                                     offset: const Offset(0, 2),
                                   ),
-                                ],
-                              ),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: isSelected
-                                      ? resolved.config.gradient.first
-                                      : (isDark
-                                            ? const Color(0xFF0F172A)
-                                            : Colors.white),
-                                ),
-                                child: Center(
-                                  child: Icon(
-                                    resolved.config.icon,
-                                    size: iconSize,
-                                    color: isSelected
-                                        ? Colors.white
-                                        : (isDark
-                                              ? Colors.white
-                                              : const Color(0xFF1E293B)),
-                                  ),
-                                ),
-                              ),
+                                ]
+                              : null,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              resolved.config.icon,
+                              size: isTablet ? 15 : 14,
+                              color: isSelected ? Colors.white : accent,
                             ),
-                            const SizedBox(height: 5),
+                            const SizedBox(width: 6),
                             Text(
                               resolved.config.label,
                               style: GoogleFonts.outfit(
-                                fontSize: isTablet ? 11 : 10,
-                                height: 1.15,
+                                fontSize: isTablet ? 12 : 11.5,
                                 fontWeight: isSelected
                                     ? FontWeight.w900
                                     : FontWeight.w700,
                                 color: isSelected
-                                    ? _colorMarcaTexto(isDark)
+                                    ? Colors.white
                                     : (isDark
                                           ? const Color(0xFFE2E8F0)
-                                          : const Color(0xFF334155)),
+                                          : const Color(0xFF1E293B)),
                               ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
                             ),
                           ],
                         ),
@@ -3359,7 +3833,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
             _buildScrollArrowButton(
               icon: LucideIcons.chevronRight,
               isDark: isDark,
-              onTap: () => _scrollCategorias(320),
+              onTap: () => _scrollCategorias(280),
             ),
           ],
         ],
@@ -3566,20 +4040,24 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
 
     if (isTabletDevice) {
       if (isLandscape) {
-        // Tablet en Horizontal (4 cols) o Desktop ancho (5 cols)
-        final int cols = width >= 1300 ? 5 : (width >= 960 ? 4 : 3);
+        // Desktop 3-Zonas (740px centro = 4 cols compactas) o Tablet Horizontal (4 cols en >= 960px)
+        final int cols = width >= 1300
+            ? 5
+            : ((mediaQuery.size.width >= 1180 && width >= 680) || width >= 960
+                  ? 4
+                  : 3);
         return _CatalogoDeviceConfig(
           crossAxisCount: cols,
-          childAspectRatio: 0.78,
-          maxImageSize: 185.0,
-          categoriaFontSize: 11.0,
-          nombreFontSize: 14.0,
-          precioFontSize: 18.0,
+          childAspectRatio: 0.74,
+          maxImageSize: 168.0,
+          categoriaFontSize: 10.5,
+          nombreFontSize: 13.5,
+          precioFontSize: 17.5,
           botonHeight: 36.0,
           botonFontSize: 13.0,
           botonIconSize: 16.0,
-          cardPadding: 10.0,
-          gridSpacing: 14.0,
+          cardPadding: 9.5,
+          gridSpacing: 12.0,
           isTablet: true,
         );
       } else {
@@ -3587,11 +4065,11 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         final int cols = width >= 680 ? 3 : 2;
         return _CatalogoDeviceConfig(
           crossAxisCount: cols,
-          childAspectRatio: 0.76,
-          maxImageSize: 185.0,
+          childAspectRatio: 0.73,
+          maxImageSize: 172.0,
           categoriaFontSize: 11.0,
-          nombreFontSize: 14.0,
-          precioFontSize: 18.0,
+          nombreFontSize: 13.5,
+          precioFontSize: 17.5,
           botonHeight: 36.0,
           botonFontSize: 13.0,
           botonIconSize: 16.0,
@@ -3605,11 +4083,11 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
       final int cols = width >= 760 ? 4 : 3;
       return _CatalogoDeviceConfig(
         crossAxisCount: cols,
-        childAspectRatio: 0.80,
-        maxImageSize: 135.0,
+        childAspectRatio: 0.76,
+        maxImageSize: 132.0,
         categoriaFontSize: 10.5,
-        nombreFontSize: 13.5,
-        precioFontSize: 17.0,
+        nombreFontSize: 13.0,
+        precioFontSize: 16.5,
         botonHeight: 34.0,
         botonFontSize: 12.5,
         botonIconSize: 15.0,
@@ -3618,14 +4096,14 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
         isTablet: false,
       );
     } else {
-      // Celular en Vertical (Q-Commerce limpio con botón flotante + sobre el packshot)
+      // Celular en Vertical (Imagen protagonista sin botón superpuesto)
       return const _CatalogoDeviceConfig(
         crossAxisCount: 2,
-        childAspectRatio: 0.67,
+        childAspectRatio: 0.65,
         maxImageSize: 152.0,
         categoriaFontSize: 10.0,
-        nombreFontSize: 13.0,
-        precioFontSize: 16.0,
+        nombreFontSize: 12.5,
+        precioFontSize: 15.5,
         botonHeight: 34.0,
         botonFontSize: 12.0,
         botonIconSize: 15.0,
@@ -3692,7 +4170,11 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     bool isTablet,
   ) {
     final bool estaFiltrado =
-        _categoriaSeleccionada != 'TODAS' || _filtroBusqueda.trim().isNotEmpty;
+        _categoriaSeleccionada != 'TODAS' ||
+        _marcaSeleccionada != 'TODAS' ||
+        _filtroRapido != 'NINGUNO' ||
+        _filtroBusqueda.trim().isNotEmpty;
+    final marcas = _marcasDisponibles;
     final String tituloActual = _categoriaSeleccionada == 'TODAS'
         ? (_esGastronomico ? 'Carta completa' : 'Catálogo completo')
         : (_categoriaSeleccionada == 'OFERTAS'
@@ -3713,157 +4195,234 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        isTablet ? 20 : 16,
+        isTablet ? 20 : 12,
         4,
-        isTablet ? 20 : 16,
+        isTablet ? 20 : 12,
         2,
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: activeColor.withValues(alpha: isDark ? 0.20 : 0.12),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(activeIcon, size: 14, color: activeColor),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text(
-                  tituloActual,
-                  style: GoogleFonts.outfit(
-                    fontSize: isTablet ? 15 : 13.5,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? Colors.white : const Color(0xFF0F172A),
-                  ),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: activeColor.withValues(alpha: isDark ? 0.20 : 0.12),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
+                child: Icon(activeIcon, size: 14, color: activeColor),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      tituloActual,
+                      style: GoogleFonts.outfit(
+                        fontSize: isTablet ? 15 : 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: isDark ? Colors.white : const Color(0xFF0F172A),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF1E293B)
+                            : const Color(0xFFE2E8F0).withValues(alpha: 0.7),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        '$totalMostrados ${totalMostrados == 1 ? "disponible" : "disponibles"}',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: isDark
+                              ? const Color(0xFFCBD5E1)
+                              : const Color(0xFF334155),
+                        ),
+                      ),
+                    ),
+                    if (estaFiltrado)
+                      InkWell(
+                        onTap: () {
+                          _searchDebounce?.cancel();
+                          _searchCtrl.clear();
+                          setState(() {
+                            _categoriaSeleccionada = 'TODAS';
+                            _marcaSeleccionada = 'TODAS';
+                            _filtroRapido = 'NINGUNO';
+                            _filtroBusqueda = '';
+                            _recomputeProductosFiltrados();
+                          });
+                        },
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2.5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: _colorMarcaTexto(isDark)
+                                .withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                LucideIcons.x,
+                                size: 11,
+                                color: _colorMarcaTexto(isDark),
+                              ),
+                              const SizedBox(width: 3),
+                              Text(
+                                'Limpiar filtro',
+                                style: GoogleFonts.plusJakartaSans(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: _colorMarcaTexto(isDark),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              PopupMenuButton<String>(
+                initialValue: _ordenSeleccionado,
+                tooltip: 'Ordenar productos',
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                onSelected: (val) {
+                  setState(() {
+                    _ordenSeleccionado = val;
+                    _recomputeProductosFiltrados();
+                  });
+                },
+                itemBuilder: (context) => const [
+                  PopupMenuItem(value: 'DESTACADOS', child: Text('Destacados')),
+                  PopupMenuItem(
+                    value: 'PRECIO_ASC',
+                    child: Text('Menor precio'),
+                  ),
+                  PopupMenuItem(
+                    value: 'PRECIO_DESC',
+                    child: Text('Mayor precio'),
+                  ),
+                  PopupMenuItem(value: 'NOMBRE_AZ', child: Text('Nombre A-Z')),
+                ],
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: isTablet ? 12 : 9,
+                    vertical: isTablet ? 7 : 6,
                   ),
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? const Color(0xFF1E293B)
-                        : const Color(0xFFE2E8F0).withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    '$totalMostrados ${totalMostrados == 1 ? "disponible" : "disponibles"}',
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
+                    color: isDark ? const Color(0xFF1E293B) : Colors.white,
+                    borderRadius: BorderRadius.circular(11),
+                    border: Border.all(
                       color: isDark
-                          ? const Color(0xFFCBD5E1)
-                          : const Color(0xFF334155),
+                          ? const Color(0xFF334155)
+                          : const Color(0xFFCBD5E1),
                     ),
                   ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        LucideIcons.arrowUpDown,
+                        size: 13.5,
+                        color: _colorMarcaTexto(isDark),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        _ordenLabel,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: isTablet ? 12 : 11,
+                          fontWeight: FontWeight.w700,
+                          color: isDark
+                              ? Colors.white
+                              : const Color(0xFF1E293B),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                if (estaFiltrado)
-                  InkWell(
+              ),
+            ],
+          ),
+          if (marcas.length > 2) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 28,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                itemCount: marcas.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 6),
+                itemBuilder: (_, idx) {
+                  final marca = marcas[idx];
+                  final isSelected =
+                      _marcaSeleccionada.toUpperCase() == marca.toUpperCase();
+                  final label = marca == 'TODAS' ? 'Todas las marcas' : marca;
+
+                  return InkWell(
                     onTap: () {
-                      _searchDebounce?.cancel();
-                      _searchCtrl.clear();
                       setState(() {
-                        _categoriaSeleccionada = 'TODAS';
-                        _filtroBusqueda = '';
+                        _marcaSeleccionada = marca;
                         _recomputeProductosFiltrados();
                       });
                     },
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(8),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 2.5,
+                        horizontal: 10,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: _colorMarcaTexto(isDark).withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(20),
+                        color: isSelected
+                            ? _colorMarca.withValues(alpha: 0.16)
+                            : (isDark ? const Color(0xFF111827) : Colors.white),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: isSelected
+                              ? _colorMarca
+                              : (isDark
+                                    ? const Color(0xFF263348)
+                                    : const Color(0xFFE2E8F0)),
+                        ),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            LucideIcons.x,
-                            size: 11,
-                            color: _colorMarcaTexto(isDark),
+                      child: Center(
+                        child: Text(
+                          label,
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 11,
+                            fontWeight: isSelected
+                                ? FontWeight.w800
+                                : FontWeight.w600,
+                            color: isSelected
+                                ? _colorMarcaTexto(isDark)
+                                : AppTheme.getAdaptiveMutedText(isDark),
                           ),
-                          const SizedBox(width: 3),
-                          Text(
-                            'Limpiar filtro',
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w700,
-                              color: _colorMarcaTexto(isDark),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          PopupMenuButton<String>(
-            initialValue: _ordenSeleccionado,
-            tooltip: 'Ordenar productos',
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            onSelected: (val) {
-              setState(() {
-                _ordenSeleccionado = val;
-                _recomputeProductosFiltrados();
-              });
-            },
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 'DESTACADOS', child: Text('Destacados')),
-              PopupMenuItem(value: 'PRECIO_ASC', child: Text('Menor precio')),
-              PopupMenuItem(value: 'PRECIO_DESC', child: Text('Mayor precio')),
-              PopupMenuItem(value: 'NOMBRE_AZ', child: Text('Nombre A-Z')),
-            ],
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: isTablet ? 12 : 9,
-                vertical: isTablet ? 7 : 6,
-              ),
-              decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : Colors.white,
-                borderRadius: BorderRadius.circular(11),
-                border: Border.all(
-                  color: isDark
-                      ? const Color(0xFF334155)
-                      : const Color(0xFFCBD5E1),
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    LucideIcons.arrowUpDown,
-                    size: 13.5,
-                    color: _colorMarcaTexto(isDark),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    _ordenLabel,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: isTablet ? 12 : 11,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white : const Color(0xFF1E293B),
-                    ),
-                  ),
-                ],
+                  );
+                },
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -3924,6 +4483,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final int cantidadEnCarrito = _cantidadDeProductoEnCarrito(id);
     final bool isTablet = config.isTablet;
     final catColor = CategoryHelper.getColor(categoria, isDark);
+    final String? netContent = _extraerContenidoNeto(nombre);
     final String? marcaStr =
         (prod['marca'] != null &&
             prod['marca'].toString().trim().isNotEmpty &&
@@ -3935,10 +4495,10 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
     final double textScale = MediaQuery.textScalerOf(context)
         .scale(1.0)
         .clamp(1.0, 1.25);
-    final double priceBoxHeight = (isTablet ? 26.0 : 23.0) * textScale;
     final double titleBoxHeight =
         ((config.nombreFontSize * 1.2 * 2 + 2.0) * textScale).ceilToDouble();
-    final double metaRowHeight = (isTablet ? 18.0 : 16.0) * textScale;
+    final double metaRowHeight = (isTablet ? 20.0 : 18.0) * textScale;
+    final double actionRowHeight = (isTablet ? 40.0 : 36.0) * textScale;
 
     void onQuickAddTap() {
       if (GastronomiaHelper.esProductoConPresa(nombre, categoria)) {
@@ -3963,7 +4523,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
             color: cantidadEnCarrito > 0
                 ? _colorMarcaProfundo.withValues(alpha: isDark ? 0.28 : 0.16)
                 : (isDark
-                      ? Colors.black.withValues(alpha: 0.24)
+                      ? Colors.black.withValues(alpha: 0.22)
                       : const Color(0xFF0F172A).withValues(alpha: 0.04)),
             blurRadius: isTablet ? 12 : 8,
             offset: const Offset(0, 3),
@@ -3978,18 +4538,18 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Escenario limpio con botón flotante Quick-Add (+ / - N +)
+              // Escenario limpio del packshot (sin botón + encimado sobre etiquetas del producto)
               Expanded(
                 child: Container(
                   margin: EdgeInsets.fromLTRB(
-                    isTablet ? 7 : 5,
-                    isTablet ? 7 : 5,
-                    isTablet ? 7 : 5,
-                    isTablet ? 5 : 4,
+                    isTablet ? 6 : 5,
+                    isTablet ? 6 : 5,
+                    isTablet ? 6 : 5,
+                    isTablet ? 4 : 3,
                   ),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(isTablet ? 14 : 12),
+                    borderRadius: BorderRadius.circular(isTablet ? 13 : 11),
                     border: isDark
                         ? null
                         : Border.all(
@@ -4014,7 +4574,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                               codigoBarras: codigoBarras,
                               categoria: categoria,
                               size: effectiveSize,
-                              borderRadius: isTablet ? 12 : 10,
+                              borderRadius: isTablet ? 11 : 9,
                               isDark: false,
                               seamless: true,
                             ),
@@ -4036,8 +4596,8 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                               boxShadow: [
                                 BoxShadow(
                                   color: _parseColorBadge(prod['colorBadge'])
-                                      .withValues(alpha: 0.32),
-                                  blurRadius: 6,
+                                      .withValues(alpha: 0.30),
+                                  blurRadius: 5,
                                   offset: const Offset(0, 2),
                                 ),
                               ],
@@ -4066,6 +4626,38 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                                   ),
                                 ),
                               ],
+                            ),
+                          ),
+                        ),
+                      if (cantidadEnCarrito > 0)
+                        Positioned(
+                          top: 6,
+                          right: 6,
+                          child: Container(
+                            width: 24,
+                            height: 24,
+                            decoration: BoxDecoration(
+                              gradient: _brandGradient,
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: _colorMarcaProfundo.withValues(
+                                    alpha: 0.35,
+                                  ),
+                                  blurRadius: 5,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: Center(
+                              child: Text(
+                                '$cantidadEnCarrito',
+                                style: GoogleFonts.outfit(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w900,
+                                  color: Colors.white,
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -4108,119 +4700,12 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                             ),
                           ),
                         ),
-                      // Quick-Add Flotante (estilo Tambo / Rappi Turbo)
-                      Positioned(
-                        bottom: 6,
-                        right: 6,
-                        child: Semantics(
-                          label: 'Agregar',
-                          button: true,
-                          child: cantidadEnCarrito == 0
-                              ? Material(
-                                  color: Colors.transparent,
-                                  child: InkWell(
-                                    onTap: onQuickAddTap,
-                                    borderRadius: BorderRadius.circular(999),
-                                    child: Tooltip(
-                                      message: 'Agregar',
-                                      child: Container(
-                                        width: isTablet ? 36 : 34,
-                                        height: isTablet ? 36 : 34,
-                                        decoration: BoxDecoration(
-                                          gradient: _brandGradient,
-                                          shape: BoxShape.circle,
-                                          boxShadow: [
-                                            BoxShadow(
-                                              color: _colorMarcaProfundo
-                                                  .withValues(alpha: 0.35),
-                                              blurRadius: 8,
-                                              offset: const Offset(0, 3),
-                                            ),
-                                          ],
-                                        ),
-                                        child: Icon(
-                                          LucideIcons.plus,
-                                          size: isTablet ? 18 : 17,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              : Container(
-                                  height: isTablet ? 34 : 32,
-                                  decoration: BoxDecoration(
-                                    gradient: _brandGradient,
-                                    borderRadius: BorderRadius.circular(999),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: _colorMarcaProfundo.withValues(
-                                          alpha: 0.32,
-                                        ),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 3),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      InkWell(
-                                        onTap: () => _modificarCantidad(id, -1),
-                                        borderRadius: BorderRadius.circular(
-                                          999,
-                                        ),
-                                        child: Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: isTablet ? 9 : 8,
-                                            vertical: 6,
-                                          ),
-                                          child: const Icon(
-                                            LucideIcons.minus,
-                                            size: 14,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                      Text(
-                                        '$cantidadEnCarrito',
-                                        style: GoogleFonts.outfit(
-                                          fontSize: isTablet ? 13 : 12.5,
-                                          fontWeight: FontWeight.w900,
-                                          fontFeatures: const [
-                                            FontFeature.tabularFigures(),
-                                          ],
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                      InkWell(
-                                        onTap: onQuickAddTap,
-                                        borderRadius: BorderRadius.circular(
-                                          999,
-                                        ),
-                                        child: Padding(
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: isTablet ? 9 : 8,
-                                            vertical: 6,
-                                          ),
-                                          child: const Icon(
-                                            LucideIcons.plus,
-                                            size: 14,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
               ),
 
-              // Datos Q-Commerce limpios y uniformes: Precio primero -> Título -> Categoría/Marca
+              // Bloque inferior uniforme: Título -> Contenido neto/Marca -> Fila Precio + Acción (+)
               Padding(
                 padding: EdgeInsets.fromLTRB(
                   config.cardPadding,
@@ -4233,99 +4718,6 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SizedBox(
-                      height: priceBoxHeight,
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: tienePromoValida
-                              ? Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'S/ ${promoPrice.toStringAsFixed(2)}',
-                                      style: GoogleFonts.outfit(
-                                        fontSize: config.precioFontSize,
-                                        fontWeight: FontWeight.w900,
-                                        fontFeatures: const [
-                                          FontFeature.tabularFigures(),
-                                        ],
-                                        color: _colorPromocion,
-                                        letterSpacing: -0.3,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 5),
-                                    Text(
-                                      'S/ ${precio.toStringAsFixed(2)}',
-                                      style: GoogleFonts.outfit(
-                                        fontSize: (config.precioFontSize * 0.72)
-                                            .clamp(10.0, 13.0),
-                                        fontWeight: FontWeight.w700,
-                                        decoration: TextDecoration.lineThrough,
-                                        fontFeatures: const [
-                                          FontFeature.tabularFigures(),
-                                        ],
-                                        color: isDark
-                                            ? const Color(0xFF94A3B8)
-                                            : const Color(0xFF64748B),
-                                      ),
-                                    ),
-                                    if (descuentoPct > 0) ...[
-                                      const SizedBox(width: 4),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 4.5,
-                                          vertical: 1.5,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: _colorPromocion.withValues(
-                                            alpha: 0.14,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            5,
-                                          ),
-                                          border: Border.all(
-                                            color: _colorPromocion.withValues(
-                                              alpha: 0.35,
-                                            ),
-                                            width: 0.8,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          '-$descuentoPct%',
-                                          style: GoogleFonts.outfit(
-                                            fontSize:
-                                                (config.precioFontSize * 0.54)
-                                                    .clamp(8.5, 11.0),
-                                            fontWeight: FontWeight.w900,
-                                            color: _colorPromocion,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ],
-                                )
-                              : Text(
-                                  'S/ ${precio.toStringAsFixed(2)}',
-                                  style: GoogleFonts.outfit(
-                                    fontSize: config.precioFontSize,
-                                    fontWeight: FontWeight.w900,
-                                    fontFeatures: const [
-                                      FontFeature.tabularFigures(),
-                                    ],
-                                    color: isDark
-                                        ? Colors.white
-                                        : const Color(0xFF0F172A),
-                                    letterSpacing: -0.3,
-                                  ),
-                                ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: isTablet ? 4 : 3),
-                    SizedBox(
                       height: titleBoxHeight,
                       child: Align(
                         alignment: Alignment.topLeft,
@@ -4333,7 +4725,7 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                           nombre,
                           style: GoogleFonts.outfit(
                             fontSize: config.nombreFontSize,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w800,
                             color: isDark
                                 ? Colors.white
                                 : const Color(0xFF0F172A),
@@ -4344,33 +4736,245 @@ class _CatalogoPublicoScreenState extends State<CatalogoPublicoScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: isTablet ? 3 : 2),
+                    const SizedBox(height: 3),
                     SizedBox(
                       height: metaRowHeight,
                       child: Row(
                         children: [
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: catColor,
-                              shape: BoxShape.circle,
+                          if (netContent != null) ...[
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 1.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isDark
+                                    ? const Color(0xFF1E293B)
+                                    : const Color(0xFFF1F5F9),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Text(
+                                netContent,
+                                style: GoogleFonts.outfit(
+                                  fontSize: 9.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: isDark
+                                      ? const Color(0xFFCBD5E1)
+                                      : const Color(0xFF334155),
+                                ),
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 5),
+                            const SizedBox(width: 5),
+                          ] else ...[
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: catColor,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                          ],
                           Expanded(
                             child: Text(
-                              marcaStr != null
-                                  ? '$categoria · $marcaStr'
-                                  : categoria,
+                              marcaStr ?? categoria,
                               style: GoogleFonts.plusJakartaSans(
-                                fontSize: isTablet ? 11 : 10,
+                                fontSize: isTablet ? 10.5 : 10,
                                 fontWeight: FontWeight.w600,
                                 color: AppTheme.getAdaptiveMutedText(isDark),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Container(
+                      height: 1,
+                      color: isDark
+                          ? const Color(0xFF1E293B)
+                          : const Color(0xFFF1F5F9),
+                    ),
+                    const SizedBox(height: 4),
+                    SizedBox(
+                      height: actionRowHeight,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: tienePromoValida
+                                    ? Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              Text(
+                                                'S/ ${promoPrice.toStringAsFixed(2)}',
+                                                style: GoogleFonts.outfit(
+                                                  fontSize:
+                                                      config.precioFontSize,
+                                                  fontWeight: FontWeight.w900,
+                                                  fontFeatures: const [
+                                                    FontFeature.tabularFigures(),
+                                                  ],
+                                                  color: _colorPromocion,
+                                                  letterSpacing: -0.3,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Text(
+                                                'S/ ${precio.toStringAsFixed(2)}',
+                                                style: GoogleFonts.outfit(
+                                                  fontSize:
+                                                      (config.precioFontSize *
+                                                              0.68)
+                                                          .clamp(9.5, 12.0),
+                                                  fontWeight: FontWeight.w700,
+                                                  decoration: TextDecoration
+                                                      .lineThrough,
+                                                  fontFeatures: const [
+                                                    FontFeature.tabularFigures(),
+                                                  ],
+                                                  color: isDark
+                                                      ? const Color(0xFF94A3B8)
+                                                      : const Color(0xFF64748B),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          if (descuentoPct > 0)
+                                            Text(
+                                              '-$descuentoPct%',
+                                              style: GoogleFonts.outfit(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w900,
+                                                color: _colorPromocion,
+                                              ),
+                                            ),
+                                        ],
+                                      )
+                                    : Text(
+                                        'S/ ${precio.toStringAsFixed(2)}',
+                                        style: GoogleFonts.outfit(
+                                          fontSize: config.precioFontSize,
+                                          fontWeight: FontWeight.w900,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                          color: isDark
+                                              ? Colors.white
+                                              : const Color(0xFF0F172A),
+                                          letterSpacing: -0.3,
+                                        ),
+                                      ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Semantics(
+                            label: 'Agregar',
+                            button: true,
+                            child: cantidadEnCarrito == 0
+                                ? Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      onTap: onQuickAddTap,
+                                      borderRadius: BorderRadius.circular(999),
+                                      child: Tooltip(
+                                        message: 'Agregar',
+                                        child: Container(
+                                          width: isTablet ? 34 : 32,
+                                          height: isTablet ? 34 : 32,
+                                          decoration: BoxDecoration(
+                                            gradient: _brandGradient,
+                                            shape: BoxShape.circle,
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: _colorMarcaProfundo
+                                                    .withValues(alpha: 0.28),
+                                                blurRadius: 6,
+                                                offset: const Offset(0, 2),
+                                              ),
+                                            ],
+                                          ),
+                                          child: Icon(
+                                            LucideIcons.plus,
+                                            size: isTablet ? 17 : 16,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : Container(
+                                    height: isTablet ? 32 : 30,
+                                    decoration: BoxDecoration(
+                                      gradient: _brandGradient,
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        InkWell(
+                                          onTap: () =>
+                                              _modificarCantidad(id, -1),
+                                          borderRadius: BorderRadius.circular(
+                                            999,
+                                          ),
+                                          child: const Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 7,
+                                              vertical: 5,
+                                            ),
+                                            child: Icon(
+                                              LucideIcons.minus,
+                                              size: 13,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                        Text(
+                                          '$cantidadEnCarrito',
+                                          style: GoogleFonts.outfit(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w900,
+                                            fontFeatures: const [
+                                              FontFeature.tabularFigures(),
+                                            ],
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        InkWell(
+                                          onTap: onQuickAddTap,
+                                          borderRadius: BorderRadius.circular(
+                                            999,
+                                          ),
+                                          child: const Padding(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 7,
+                                              vertical: 5,
+                                            ),
+                                            child: Icon(
+                                              LucideIcons.plus,
+                                              size: 13,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                           ),
                         ],
                       ),
