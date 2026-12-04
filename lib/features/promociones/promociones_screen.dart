@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/plan_upgrade_modal.dart';
 import '../../core/widgets/product_image_widget.dart';
+import 'compartir_promo_story_modal.dart';
 import 'crear_promocion_sheet.dart';
 import 'promocion_model.dart';
 import 'promocion_service.dart';
@@ -873,32 +874,42 @@ class _PromocionesScreenState extends State<PromocionesScreen>
                 ),
               ),
               const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color(0xFF0F172A)
-                      : const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  p.alcance == 'CATEGORIA'
-                      ? 'Categoría: ${p.categoriaObjetivo ?? ""}'
-                      : (p.alcance == 'MARCA'
-                            ? 'Marca: ${p.marcaObjetivo ?? ""}'
-                            : (p.alcance == 'COMBO'
-                                  ? 'Combo Especial'
-                                  : (p.nombreProductoPrincipal != null
-                                        ? 'Producto: ${p.nombreProductoPrincipal}'
-                                        : 'Producto Individual'))),
-                  style: GoogleFonts.outfit(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white70 : AppTheme.textDark,
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? const Color(0xFF0F172A)
+                          : const Color(0xFFF1F5F9),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      p.alcance == 'CATEGORIA'
+                          ? 'Categoría: ${p.categoriaObjetivo ?? ""}'
+                          : (p.alcance == 'MARCA'
+                                ? 'Marca: ${p.marcaObjetivo ?? ""}'
+                                : (p.alcance == 'COMBO'
+                                      ? 'Combo Especial'
+                                      : (p.nombreProductoPrincipal != null
+                                            ? 'Producto: ${p.nombreProductoPrincipal}'
+                                            : 'Producto Individual'))),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.outfit(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white70 : AppTheme.textDark,
+                      ),
+                    ),
                   ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 6),
               Switch(
                 value: p.activo,
                 activeTrackColor: const Color(0xFF10B981)
@@ -1056,8 +1067,63 @@ class _PromocionesScreenState extends State<PromocionesScreen>
             child: Row(
               children: [
                 Expanded(child: _buildVigenciaRow(p, isDark)),
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      CompartirPromoStoryModal.show(
+                        context,
+                        promocion: p,
+                        nombreBodega: widget.nombreBodega,
+                      );
+                    },
+                    borderRadius: BorderRadius.circular(10),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF10B981).withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: const Color(0xFF10B981)
+                              .withValues(alpha: 0.45),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            LucideIcons.share2,
+                            size: 13.5,
+                            color: Color(0xFF059669),
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            'Compartir',
+                            style: GoogleFonts.outfit(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w800,
+                              color: isDark
+                                  ? const Color(0xFF6EE7B7)
+                                  : const Color(0xFF047857),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
                 IconButton(
                   tooltip: 'Editar Promoción',
+                  padding: const EdgeInsets.all(6),
+                  constraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
                   icon: const Icon(LucideIcons.pencil, size: 15),
                   onPressed: () {
                     CrearPromocionSheet.show(
@@ -1069,6 +1135,11 @@ class _PromocionesScreenState extends State<PromocionesScreen>
                 ),
                 IconButton(
                   tooltip: 'Eliminar Promoción',
+                  padding: const EdgeInsets.all(6),
+                  constraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
                   icon: const Icon(
                     LucideIcons.trash2,
                     size: 15,
@@ -1845,12 +1916,18 @@ class _PromocionesScreenState extends State<PromocionesScreen>
             color: isDark ? Colors.white70 : const Color(0xFF1E293B),
           ),
           const SizedBox(width: 5),
-          Text(
-            'Sin fecha límite (Permanente)',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 11,
-              color: isDark ? const Color(0xFFF1F5F9) : const Color(0xFF1E293B),
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              'Sin fecha límite (Permanente)',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 11,
+                color: isDark
+                    ? const Color(0xFFF1F5F9)
+                    : const Color(0xFF1E293B),
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -1914,15 +1991,19 @@ class _PromocionesScreenState extends State<PromocionesScreen>
           color: isDark ? Colors.white70 : const Color(0xFF1E293B),
         ),
         const SizedBox(width: 5),
-        Text(
-          vigenciaTexto,
-          style: GoogleFonts.plusJakartaSans(
-            fontSize: 11,
-            color: isDark ? Colors.white : AppTheme.textDark,
-            fontWeight: FontWeight.w700,
+        Flexible(
+          child: Text(
+            vigenciaTexto,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.plusJakartaSans(
+              fontSize: 11,
+              color: isDark ? Colors.white : AppTheme.textDark,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 6),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           decoration: BoxDecoration(
