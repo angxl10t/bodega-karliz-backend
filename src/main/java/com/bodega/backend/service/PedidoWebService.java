@@ -5,8 +5,11 @@ import com.bodega.backend.entity.Bodega;
 import com.bodega.backend.entity.PedidoWeb;
 import com.bodega.backend.entity.PedidoWebDetalle;
 import com.bodega.backend.entity.Producto;
+import com.bodega.backend.entity.Promocion;
 import com.bodega.backend.repository.PedidoWebRepository;
 import com.bodega.backend.repository.ProductoRepository;
+import com.bodega.backend.repository.PromocionRepository;
+import com.bodega.backend.util.PromocionComboUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
@@ -29,6 +32,7 @@ public class PedidoWebService {
     private final PedidoWebRepository pedidoWebRepository;
     private final ProductoRepository productoRepository;
     private final NotificacionService notificacionService;
+    private final PromocionRepository promocionRepository;
 
     // Control de revisiones en memoria ultraligero:
     // Evita consultas a PostgreSQL cuando no hay nuevos pedidos (0% DB overhead en sondeo POS)
@@ -38,16 +42,24 @@ public class PedidoWebService {
 
     public PedidoWebService(PedidoWebRepository pedidoWebRepository,
                             ProductoRepository productoRepository) {
-        this(pedidoWebRepository, productoRepository, null);
+        this(pedidoWebRepository, productoRepository, null, null);
+    }
+
+    public PedidoWebService(PedidoWebRepository pedidoWebRepository,
+                            ProductoRepository productoRepository,
+                            NotificacionService notificacionService) {
+        this(pedidoWebRepository, productoRepository, notificacionService, null);
     }
 
     @org.springframework.beans.factory.annotation.Autowired
     public PedidoWebService(PedidoWebRepository pedidoWebRepository,
                             ProductoRepository productoRepository,
-                            @org.springframework.beans.factory.annotation.Autowired(required = false) NotificacionService notificacionService) {
+                            @org.springframework.beans.factory.annotation.Autowired(required = false) NotificacionService notificacionService,
+                            @org.springframework.beans.factory.annotation.Autowired(required = false) PromocionRepository promocionRepository) {
         this.pedidoWebRepository = pedidoWebRepository;
         this.productoRepository = productoRepository;
         this.notificacionService = notificacionService;
+        this.promocionRepository = promocionRepository;
     }
 
     /**
@@ -134,6 +146,7 @@ public class PedidoWebService {
         }
 
         BigDecimal totalRecalculado = BigDecimal.ZERO;
+        Map<Long, Integer> cantidadesEnteras = new HashMap<>();
         for (PedidoWebDetalleCreacionDTO itemDto : dto.getItems()) {
             BigDecimal cantidad = itemDto.getCantidad() != null ? itemDto.getCantidad() : BigDecimal.ONE;
             if (cantidad.compareTo(BigDecimal.ZERO) <= 0 || cantidad.compareTo(new BigDecimal("1000")) > 0) {
@@ -174,6 +187,13 @@ public class PedidoWebService {
             BigDecimal subtotalServidor = precioUnitarioServidor.multiply(cantidad).setScale(2, java.math.RoundingMode.HALF_UP);
             totalRecalculado = totalRecalculado.add(subtotalServidor);
 
+            if (prod != null && prod.getIdProducto() != null) {
+                int cantEnt = cantidad.intValue();
+                if (cantEnt > 0) {
+                    cantidadesEnteras.merge(prod.getIdProducto(), cantEnt, Integer::sum);
+                }
+            }
+
             PedidoWebDetalle det = PedidoWebDetalle.builder()
                     .producto(prod)
                     .nombreProducto(nombreFinal)
@@ -186,11 +206,30 @@ public class PedidoWebService {
             pedido.agregarDetalle(det);
         }
 
-        // Respetar ahorro de promociones acotado sin permitir totales negativos o por debajo del 50% arbitrario desde el cliente
+        // Validar ahorro de promociones en el servidor: los combos exigen ambos productos emparejados
         BigDecimal ahorroAplicado = BigDecimal.ZERO;
         if (dto.getAhorroPromociones() != null && dto.getAhorroPromociones().compareTo(BigDecimal.ZERO) > 0) {
-            BigDecimal maxAhorro = totalRecalculado.multiply(new BigDecimal("0.60")).setScale(2, java.math.RoundingMode.HALF_UP);
-            ahorroAplicado = dto.getAhorroPromociones().setScale(2, java.math.RoundingMode.HALF_UP).min(maxAhorro);
+            BigDecimal ahorroSolicitado = dto.getAhorroPromociones().setScale(2, java.math.RoundingMode.HALF_UP);
+            if (promocionRepository != null && bodega.getIdBodega() != null) {
+                java.time.LocalDate hoy = java.time.LocalDate.now();
+                List<Promocion> promocionesActivas = promocionRepository
+                        .findByBodega_IdBodegaAndActivoTrue(bodega.getIdBodega())
+                        .stream()
+                        .filter(pr -> {
+                            if (pr.getFechaInicio() != null && hoy.isBefore(pr.getFechaInicio())) return false;
+                            if (pr.getFechaFin() != null && hoy.isAfter(pr.getFechaFin())) return false;
+                            return true;
+                        })
+                        .collect(Collectors.toList());
+                BigDecimal ahorroMaximoServidor = PromocionComboUtil.calcularAhorroMaximoPedido(
+                        productosPorId, cantidadesEnteras, promocionesActivas
+                );
+                ahorroAplicado = ahorroSolicitado.min(ahorroMaximoServidor).min(totalRecalculado);
+            } else {
+                BigDecimal maxAhorro = totalRecalculado.multiply(new BigDecimal("0.60"))
+                        .setScale(2, java.math.RoundingMode.HALF_UP);
+                ahorroAplicado = ahorroSolicitado.min(maxAhorro);
+            }
         }
         pedido.setAhorroPromociones(ahorroAplicado);
         pedido.setTotal(totalRecalculado.subtract(ahorroAplicado).max(BigDecimal.ZERO).setScale(2, java.math.RoundingMode.HALF_UP));

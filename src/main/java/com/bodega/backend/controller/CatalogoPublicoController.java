@@ -10,6 +10,7 @@ import com.bodega.backend.dto.PedidoWebCreacionDTO;
 import com.bodega.backend.dto.PedidoWebDTO;
 import com.bodega.backend.service.PedidoWebService;
 import com.bodega.backend.util.MarcaDetectorUtil;
+import com.bodega.backend.util.PromocionComboUtil;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -195,49 +196,19 @@ public class CatalogoPublicoController {
             boolean disponible = p.getStockActual() != null && p.getStockActual().compareTo(BigDecimal.ZERO) > 0;
             item.put("disponible", disponible);
 
-            // Evaluar promociones aplicables a este producto con tolerancia total a variantes
-            Promocion promoAplicable = null;
-            for (Promocion promo : promocionesActivas) {
-                if ("PRODUCTO".equalsIgnoreCase(promo.getAlcance()) && promo.getIdProductoPrincipal() != null) {
-                    if (promo.getIdProductoPrincipal().equals(p.getIdProducto())) {
-                        promoAplicable = promo;
-                        break;
-                    }
-                } else if ("MARCA".equalsIgnoreCase(promo.getAlcance()) && promo.getMarcaObjetivo() != null) {
-                    if (MarcaDetectorUtil.coincideMarca(promo.getMarcaObjetivo(), p.getMarca(), p.getNombre())) {
-                        promoAplicable = promo;
-                        break;
-                    }
-                } else if ("CATEGORIA".equalsIgnoreCase(promo.getAlcance()) && promo.getCategoriaObjetivo() != null) {
-                    if (promo.getCategoriaObjetivo().trim().equalsIgnoreCase(catNombre.trim())) {
-                        promoAplicable = promo;
-                        break;
-                    }
-                } else if ("COMBO".equalsIgnoreCase(promo.getAlcance())) {
-                    if ((promo.getIdProductoPrincipal() != null && promo.getIdProductoPrincipal().equals(p.getIdProducto())) ||
-                        (promo.getIdProductoSecundario() != null && promo.getIdProductoSecundario().equals(p.getIdProducto()))) {
-                        promoAplicable = promo;
-                        break;
-                    }
-                }
-            }
+            // Evaluar promociones INDIVIDUALES aplicables (los COMBO requieren par en carrito y NO rebajan el producto suelto)
+            Promocion promoAplicable = PromocionComboUtil.buscarPromocionIndividualAplicable(
+                    p, catNombre, promocionesActivas
+            );
 
             if (promoAplicable != null && p.getPrecioVenta() != null) {
                 BigDecimal precioOriginal = p.getPrecioVenta();
-                BigDecimal precioPromo = precioOriginal;
+                BigDecimal precioPromo = PromocionComboUtil.calcularPrecioPromocionalIndividual(precioOriginal, promoAplicable);
                 int descPct = 0;
 
                 if ("PORCENTAJE".equalsIgnoreCase(promoAplicable.getTipoPromocion()) && promoAplicable.getValorDescuento() != null) {
-                    BigDecimal factor = BigDecimal.ONE.subtract(
-                            promoAplicable.getValorDescuento().divide(new BigDecimal("100"), 4, RoundingMode.HALF_UP)
-                    );
-                    precioPromo = precioOriginal.multiply(factor).setScale(2, RoundingMode.HALF_UP);
                     descPct = promoAplicable.getValorDescuento().intValue();
-                } else if ("MONTO_FIJO".equalsIgnoreCase(promoAplicable.getTipoPromocion()) && promoAplicable.getValorDescuento() != null) {
-                    precioPromo = precioOriginal.subtract(promoAplicable.getValorDescuento()).setScale(2, RoundingMode.HALF_UP);
-                    if (precioPromo.compareTo(new BigDecimal("0.50")) < 0) {
-                        precioPromo = new BigDecimal("0.50");
-                    }
+                } else if ("MONTO_FIJO".equalsIgnoreCase(promoAplicable.getTipoPromocion())) {
                     if (precioOriginal.compareTo(BigDecimal.ZERO) > 0) {
                         descPct = precioOriginal.subtract(precioPromo)
                                 .multiply(new BigDecimal("100"))
@@ -245,19 +216,9 @@ public class CatalogoPublicoController {
                                 .intValue();
                     }
                 } else if ("DOS_POR_UNO".equalsIgnoreCase(promoAplicable.getTipoPromocion())) {
-                    precioPromo = precioOriginal.divide(new BigDecimal("2"), 2, RoundingMode.HALF_UP);
                     descPct = 50;
                 } else if ("TRES_POR_DOS".equalsIgnoreCase(promoAplicable.getTipoPromocion())) {
-                    precioPromo = precioOriginal.multiply(new BigDecimal("2")).divide(new BigDecimal("3"), 2, RoundingMode.HALF_UP);
                     descPct = 33;
-                } else if ("COMBO".equalsIgnoreCase(promoAplicable.getTipoPromocion()) || "COMBO_HUESO".equalsIgnoreCase(promoAplicable.getTipoPromocion())) {
-                    if (promoAplicable.getValorDescuento() != null && promoAplicable.getValorDescuento().compareTo(BigDecimal.ZERO) > 0) {
-                        BigDecimal factor = BigDecimal.ONE.subtract(
-                                promoAplicable.getValorDescuento().divide(new BigDecimal("100"), 4, RoundingMode.HALF_UP)
-                        );
-                        precioPromo = precioOriginal.multiply(factor).setScale(2, RoundingMode.HALF_UP);
-                        descPct = promoAplicable.getValorDescuento().intValue();
-                    }
                 }
 
                 item.put("tienePromocion", true);
@@ -275,6 +236,11 @@ public class CatalogoPublicoController {
                 item.put("tituloPromocion", null);
             }
 
+            Promocion comboInfo = PromocionComboUtil.buscarComboInformativoParaProducto(p.getIdProducto(), promocionesActivas);
+            item.put("enCombo", comboInfo != null);
+            item.put("comboTitulo", comboInfo != null ? comboInfo.getTitulo() : null);
+            item.put("comboBadge", comboInfo != null ? comboInfo.getBadgeTexto() : null);
+
             return item;
         }).collect(Collectors.toList());
 
@@ -285,7 +251,7 @@ public class CatalogoPublicoController {
                 .sorted()
                 .collect(Collectors.toList());
 
-        // Mapear promociones llamativas para el Hero Banner Carousel del catálogo
+        // Mapear promociones llamativas para el Hero Banner Carousel y el motor de combos del catálogo
         List<Map<String, Object>> promosDto = promocionesActivas.stream().map(pr -> {
             Map<String, Object> pm = new LinkedHashMap<>();
             pm.put("idPromocion", pr.getIdPromocion());
@@ -296,7 +262,9 @@ public class CatalogoPublicoController {
             pm.put("valorDescuento", pr.getValorDescuento());
             pm.put("categoriaObjetivo", pr.getCategoriaObjetivo());
             pm.put("marcaObjetivo", pr.getMarcaObjetivo());
+            pm.put("idProductoPrincipal", pr.getIdProductoPrincipal());
             pm.put("nombreProductoPrincipal", pr.getNombreProductoPrincipal());
+            pm.put("idProductoSecundario", pr.getIdProductoSecundario());
             pm.put("nombreProductoSecundario", pr.getNombreProductoSecundario());
             pm.put("precioCombo", pr.getPrecioCombo());
             pm.put("badgeTexto", pr.getBadgeTexto() != null ? pr.getBadgeTexto() : "🔥 OFERTA");

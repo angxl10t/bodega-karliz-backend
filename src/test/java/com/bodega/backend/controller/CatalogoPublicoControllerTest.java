@@ -207,4 +207,59 @@ class CatalogoPublicoControllerTest {
         PedidoWebDTO resDto = (PedidoWebDTO) resp.getBody();
         assertEquals("#W-1234", resDto.getCodigoPedido());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void testComboNoDescuentaProductoIndividualYExponeIdsPareja() {
+        Producto prod2 = new Producto();
+        prod2.setIdProducto(102L);
+        prod2.setCodigo("7750106002");
+        prod2.setNombre("Galleta Casino 68g");
+        prod2.setPrecioVenta(new BigDecimal("2.50"));
+        prod2.setStockActual(new BigDecimal("15.0"));
+        prod2.setCategoria(prod1.getCategoria());
+        prod2.setEstado(true);
+
+        com.bodega.backend.entity.Promocion combo50 = com.bodega.backend.entity.Promocion.builder()
+                .idPromocion(77L)
+                .bodega(bodegaPro)
+                .titulo("Combo 50% Inca + Casino")
+                .descripcion("Llevando ambos productos")
+                .tipoPromocion("PORCENTAJE")
+                .alcance("COMBO")
+                .valorDescuento(new BigDecimal("50"))
+                .idProductoPrincipal(101L)
+                .nombreProductoPrincipal("Inca Kola 500ml")
+                .idProductoSecundario(102L)
+                .nombreProductoSecundario("Galleta Casino 68g")
+                .badgeTexto("🤝 COMBO -50%")
+                .activo(true)
+                .build();
+
+        when(bodegaRepository.findFirstByOrderByIdBodegaAsc()).thenReturn(Optional.of(bodegaPro));
+        when(productoRepository.findByBodega_IdBodegaAndEstadoTrue(1L)).thenReturn(List.of(prod1, prod2));
+        when(promocionRepository.findByBodega_IdBodegaAndActivoTrue(1L)).thenReturn(List.of(combo50));
+
+        ResponseEntity<Map<String, Object>> response = controller.obtenerCatalogoPorParam(null);
+        assertEquals(200, response.getStatusCode().value());
+
+        Map<String, Object> body = response.getBody();
+        assertNotNull(body);
+        List<Map<String, Object>> prods = (List<Map<String, Object>>) body.get("productos");
+        assertEquals(2, prods.size());
+
+        // Ningún producto individual debe venir con descuento aplicado por un COMBO
+        for (Map<String, Object> p : prods) {
+            assertEquals(Boolean.FALSE, p.get("tienePromocion"));
+            assertNull(p.get("precioPromocional"));
+            assertEquals(0, p.get("descuentoPorcentaje"));
+            assertEquals(Boolean.TRUE, p.get("enCombo"));
+        }
+
+        // La lista de promociones debe incluir los IDs emparejados
+        List<Map<String, Object>> promos = (List<Map<String, Object>>) body.get("promociones");
+        assertEquals(1, promos.size());
+        assertEquals(101L, promos.get(0).get("idProductoPrincipal"));
+        assertEquals(102L, promos.get(0).get("idProductoSecundario"));
+    }
 }

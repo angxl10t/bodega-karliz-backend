@@ -4,8 +4,10 @@ import com.bodega.backend.dto.*;
 import com.bodega.backend.entity.Bodega;
 import com.bodega.backend.entity.PedidoWeb;
 import com.bodega.backend.entity.Producto;
+import com.bodega.backend.entity.Promocion;
 import com.bodega.backend.repository.PedidoWebRepository;
 import com.bodega.backend.repository.ProductoRepository;
+import com.bodega.backend.repository.PromocionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -263,5 +265,77 @@ class PedidoWebServiceTest {
         assertEquals(new BigDecimal("2.80"), res.getTotal());
         assertEquals(new BigDecimal("3.50"), res.getItems().get(0).getPrecioUnitario());
         assertEquals(new BigDecimal("7.00"), res.getItems().get(0).getSubtotal());
+    }
+
+    @Test
+    void testComboEnPedidoWebExigeProductosEmparejados() {
+        PromocionRepository promoRepoMock = mock(PromocionRepository.class);
+        PedidoWebService serviceConPromos = new PedidoWebService(
+                pedidoWebRepository, productoRepository, notificacionService, promoRepoMock
+        );
+
+        producto.setBodega(bodega);
+        producto.setEstado(true);
+        producto.setStockActual(new BigDecimal("20"));
+        producto.setPrecioVenta(new BigDecimal("10.00"));
+
+        Producto producto2 = new Producto();
+        producto2.setIdProducto(200L);
+        producto2.setBodega(bodega);
+        producto2.setNombre("Galleta Casino");
+        producto2.setEstado(true);
+        producto2.setStockActual(new BigDecimal("20"));
+        producto2.setPrecioVenta(new BigDecimal("6.00"));
+
+        Promocion combo50 = Promocion.builder()
+                .idPromocion(55L)
+                .bodega(bodega)
+                .titulo("Combo 50%")
+                .tipoPromocion("PORCENTAJE")
+                .alcance("COMBO")
+                .valorDescuento(new BigDecimal("50"))
+                .idProductoPrincipal(100L)
+                .idProductoSecundario(200L)
+                .activo(true)
+                .build();
+
+        when(promoRepoMock.findByBodega_IdBodegaAndActivoTrue(1L)).thenReturn(List.of(combo50));
+        when(pedidoWebRepository.save(any(PedidoWeb.class))).thenAnswer(inv -> {
+            PedidoWeb saved = inv.getArgument(0);
+            saved.setIdPedidoWeb(88L);
+            return saved;
+        });
+
+        // Caso 1: Sólo lleva producto 100L (sin pareja 200L) e intenta reclamar ahorro de S/ 5.00
+        when(productoRepository.findAllById(anyIterable())).thenReturn(List.of(producto));
+        PedidoWebCreacionDTO soloUno = PedidoWebCreacionDTO.builder()
+                .nombreCliente("Cliente Suelto")
+                .ahorroPromociones(new BigDecimal("5.00"))
+                .items(List.of(
+                        PedidoWebDetalleCreacionDTO.builder()
+                                .idProducto(100L)
+                                .cantidad(BigDecimal.ONE)
+                                .build()
+                ))
+                .build();
+
+        PedidoWebDTO resSoloUno = serviceConPromos.registrarPedidoWebPublico(bodega, soloUno);
+        assertEquals(new BigDecimal("0.00"), resSoloUno.getAhorroPromociones());
+        assertEquals(new BigDecimal("10.00"), resSoloUno.getTotal());
+
+        // Caso 2: Lleva 2x producto 100L + 1x producto 200L -> solo 1 par emparejado obtiene 50% (ahorro S/ 8.00 sobre S/ 26.00 = S/ 18.00)
+        when(productoRepository.findAllById(anyIterable())).thenReturn(List.of(producto, producto2));
+        PedidoWebCreacionDTO dosYUno = PedidoWebCreacionDTO.builder()
+                .nombreCliente("Cliente Combo")
+                .ahorroPromociones(new BigDecimal("13.00"))
+                .items(List.of(
+                        PedidoWebDetalleCreacionDTO.builder().idProducto(100L).cantidad(new BigDecimal("2")).build(),
+                        PedidoWebDetalleCreacionDTO.builder().idProducto(200L).cantidad(BigDecimal.ONE).build()
+                ))
+                .build();
+
+        PedidoWebDTO resDosYUno = serviceConPromos.registrarPedidoWebPublico(bodega, dosYUno);
+        assertEquals(new BigDecimal("8.00"), resDosYUno.getAhorroPromociones());
+        assertEquals(new BigDecimal("18.00"), resDosYUno.getTotal());
     }
 }
